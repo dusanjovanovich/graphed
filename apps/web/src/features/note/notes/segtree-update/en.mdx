@@ -1,0 +1,31 @@
+When one value of the array changes, a segment tree doesn't rebuild: only the nodes whose ranges contain that index can change, and they lie on one path from its leaf up to the root.
+
+## The idea
+
+Each node covers a range, and only the ranges that contain index `i` hold anything that depends on it: its leaf, its leaf's parent, and so on up. That's one node per level.
+
+So set the new value in the leaf, then walk back up, recomputing each node from its two children. Every other node keeps its value.
+
+## How it works
+
+1. **Set** the value in index `i`'s leaf.
+2. **Go up:** recompute each node on the way from its two halves.
+3. **At the root,** the whole array's answer is up to date.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+One node per level, `log n` levels.
+
+## When to use it
+
+- **Live data:** prices, scores or counts that change while questions keep coming.
+- **Together with range queries,** both in `O(log n)`, where an array alone answers queries slowly and prefix sums update slowly.
+
+## Watch out
+
+- Changing a whole range at once needs lazy propagation: nodes keep a pending change for their children.
+- The update and the queries must agree on the operation: a sum tree can't answer minimum questions.
+
+<TryIt preset="six" />

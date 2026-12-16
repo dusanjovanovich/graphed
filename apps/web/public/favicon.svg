@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Graphed: a breadth-first search one step in. Square, like the app;
+       the current node in flame, a frontier node dashed in amber, tree
+       edges in violet. Colors are the tokens' ink-1000, violet-400,
+       flame-500, amber-400 and ink-300. Rendered to PNG by pnpm icons. -->
+  <rect width="32" height="32" fill="#0b0916"/>
+  <path d="M7 8 16 15 25 8M16 15v11" stroke="#a88dff" stroke-width="2.4" fill="none"/>
+  <circle cx="7" cy="8" r="3.1" fill="#0b0916" stroke="#bdbcca" stroke-width="1.6"/>
+  <circle cx="25" cy="8" r="3.1" fill="#0b0916" stroke="#ffb42f" stroke-width="1.6" stroke-dasharray="2.2 1.5"/>
+  <circle cx="16" cy="26.5" r="3.1" fill="#0b0916" stroke="#ffb42f" stroke-width="1.6" stroke-dasharray="2.2 1.5"/>
+  <circle cx="16" cy="15" r="4.2" fill="#ff582d"/>
+</svg>

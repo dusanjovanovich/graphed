@@ -1,0 +1,32 @@
+Obilazak po nivoima posećuje stablo nivo po nivo: koren, pa njegovu decu, pa njihovu decu, svaki nivo sleva nadesno.
+
+## Ideja
+
+To je pretraga u širinu na stablu. **Red** drži čvorove koji tek dolaze: uzmi najstariji, ispiši ga i stavi njegovu decu na kraj. Pošto deca uvek staju iza svega što već čeka, jedan nivo se završi pre nego što sledeći počne.
+
+## Kako radi
+
+1. **Stavi** koren u red.
+2. **Dok** red nije prazan:
+   1. **Izvadi** čvor i ispiši ga.
+   2. **Stavi** u red njegovo levo dete, ako ga ima.
+   3. **Stavi** u red njegovo desno dete, ako ga ima.
+
+## Cena
+
+<Complexity time="O(n)" space="O(w)" />
+
+Svaki čvor jednom ulazi u red i jednom se ispiše. Red drži najviše otprilike jedan nivo, pa mu je veličina širina stabla `w`: do oko `n / 2` u poslednjem nivou punog stabla.
+
+## Kada se koristi
+
+- **Nivoi:** dubina svakog čvora, ili čvorovi na jednoj dubini.
+- **Najbliže nešto:** prvi pronađeni čvor odozgo je najplići.
+- **Čuvanje hipa ili kompletnog stabla** u nizu: redosled po nivoima je redosled niza.
+
+## Pazi
+
+- Na širokom, punom stablu red odjednom drži pola stabla.
+- Nema rekurzije, pa ni ograničenja dubine; ali red troši memoriju.
+
+<TryIt preset="bst" />

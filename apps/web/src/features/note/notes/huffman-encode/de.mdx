@@ -1,0 +1,31 @@
+Ist der Huffman-Baum eines Textes gebaut, ist Codieren ein Gang pro Buchstabe: von der Wurzel hinab zum Blatt des Buchstaben, 0 für jeden Schritt nach links, 1 für jeden nach rechts.
+
+## Die Idee
+
+Jeder Buchstabe ist ein Blatt, also hat jeder Buchstabe genau einen Weg ab der Wurzel, und dieser Weg ist sein Code. Die Codes hintereinander geschrieben ergeben den codierten Text.
+
+Zurücklesen ist derselbe Gang umgekehrt: an der Wurzel beginnen, jedem Bit folgen, und erreicht man ein Blatt, ist das ein Buchstabe; dann wieder an der Wurzel beginnen.
+
+## So funktioniert es
+
+1. **Den Baum** für den Text bauen (siehe Huffman-Code bilden).
+2. **Für jeden Buchstaben** von der Wurzel zu seinem Blatt hinabgehen.
+3. **Die Bits** dieses Weges schreiben.
+
+## Aufwand
+
+<Complexity time="O(n · h)" space="O(n · h)" />
+
+`n` Buchstaben, jeder ein Weg von höchstens `h` Schritten. Eine Tabelle von jedem Buchstaben zu seinem Code, einmal aus dem Baum gelesen, macht jeden Buchstaben zu einem Nachschlagen.
+
+## Wann man es nimmt
+
+- **Einen Text komprimieren,** dessen Buchstaben ungleich oft vorkommen: Häufige kosten weniger Bits.
+- **Vergleichen** mit 8 Bits je Buchstabe zeigt, was der Code spart.
+
+## Vorsicht
+
+- Die Bits allein reichen zum Decodieren nicht: Der Baum oder die Anzahlen, die ihn wieder aufbauen, müssen mitreisen.
+- Ein gekipptes Bit kann alles danach verstümmeln, bis der Leser zufällig wieder auf einem Blatt landet.
+
+<TryIt preset="abracadabra" />

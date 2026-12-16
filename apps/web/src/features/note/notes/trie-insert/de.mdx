@@ -1,0 +1,33 @@
+Ein Wort in einen Trie einzufügen heißt, seinen Buchstaben von der Wurzel hinab zu folgen, soweit der Trie sie schon hat, für jeden fehlenden Buchstaben einen Knoten hinzuzufügen und den letzten Knoten als Wortende zu markieren.
+
+## Die Idee
+
+Ein Trie hält jedes Wort als Weg aus Buchstaben ab der Wurzel. Ein neues Wort, das wie vorhandene beginnt, nutzt deren Weg mit: Nur die Buchstaben nach dem gemeinsamen Anfang brauchen neue Knoten.
+
+Ist das Wort ein Präfix eines vorhandenen, „te“ in einen Trie mit „tea“, kommt gar kein Knoten hinzu: Sein Knoten existiert, nur seine Endmarkierung ist neu.
+
+## So funktioniert es
+
+Für jedes Wort:
+
+1. **Seinen Buchstaben folgen,** ab der Wurzel, solange der Trie sie hat.
+2. **Einen Knoten hinzufügen** für jeden übrigen Buchstaben, jeweils als Kind des vorigen.
+3. **Den letzten Knoten markieren:** Hier endet ein Wort.
+
+## Aufwand
+
+<Complexity time="O(L)" space="O(L)" />
+
+`L` Buchstaben zu folgen und höchstens `L` neue Knoten.
+
+## Wann man es nimmt
+
+- **Ein Wörterbuch aufbauen,** Wort für Wort, für Suche und Autovervollständigung.
+- **Wörter oder Präfixe zählen,** mit einem Zähler an jedem Knoten statt einer Markierung.
+
+## Vorsicht
+
+- Ein schon vorhandenes Wort einzufügen ändert nichts.
+- Löschen ist die Umkehrung: Das Ende entmarkieren, dann Knoten von unten entfernen, solange sie keine Kinder und keine Markierung haben.
+
+<TryIt preset="tea" />

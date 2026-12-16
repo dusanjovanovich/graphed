@@ -1,0 +1,33 @@
+Taking the root out of a heap gives the key that comes first. The **last** item moves up to fill the root, then **sinks** past its children until it comes before them all.
+
+## The idea
+
+The root is the only item known to come first, so that's the one a priority queue hands out. Removing it leaves a hole at the top, but the array must stay full from the left. So the last item, the one whose slot can go, moves into the root, and the tree keeps its shape.
+
+That item is probably out of place at the top. It swaps with the child that comes **first** (so the new parent comes before its sibling too), again and again, until it comes before all its children or reaches the bottom.
+
+## How it works
+
+As many times as asked:
+
+1. **Take** the root's key out.
+2. **Move** the last item into the root.
+3. **While** a child comes before it: swap it with the child that comes first.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The item sinks at most the tree's height, about `log_d n` levels, but each level compares up to `d` children: `O(d log_d n)` in all. Binary heaps sink further, wider heaps compare more per level.
+
+## When to use it
+
+- **Priority queues:** the next task, the next event, the nearest node in Dijkstra's algorithm.
+- **The smallest few:** take `k` roots for the `k` smallest keys in `O(k log n)`.
+
+## Watch out
+
+- Swap with the child that comes first, not just any child that comes before: the other child must end up below a parent that comes before it.
+- The keys come out in order: smallest first from a min-heap. Heap sort is exactly that.
+
+<TryIt preset="min-heap" />

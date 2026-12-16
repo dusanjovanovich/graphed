@@ -1,0 +1,32 @@
+Searching a search tree compares the key with one node per level: smaller goes left, larger goes right, until the key turns up or the path runs out.
+
+## The idea
+
+A **search tree** keeps one rule at every node: every key in its left subtree is smaller, every key in its right subtree larger. So one comparison tells you which half the key must be in, and the other half never needs looking at.
+
+## How it works
+
+For each key:
+
+1. **Start** at the root.
+2. **Compare** the key with the node. Smaller: go left. Larger: go right.
+3. **Equal:** found it.
+4. **An empty slot:** the key isn't in the tree, and that slot is exactly where it would go.
+
+## Cost
+
+<Complexity time="O(h)" space="O(1)" />
+
+One node per level, so the cost is the tree's height `h`. A balanced tree of `n` keys is about `log n` tall (a million keys in 20 steps); a tree built from sorted keys is a chain, `n` tall.
+
+## When to use it
+
+- **Lookups in a sorted set or map** that changes: insert and delete keep the order without sorting again.
+- **The nearest key:** where a search fails is next to the closest keys on either side.
+
+## Watch out
+
+- The speed depends on the shape. Keys inserted in order make a chain, and search becomes a list scan; balanced trees (AVL, red-black) prevent that.
+- Only a search tree can be searched this way; on any other tree, one comparison says nothing.
+
+<TryIt preset="bst" />

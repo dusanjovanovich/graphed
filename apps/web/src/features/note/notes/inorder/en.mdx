@@ -1,0 +1,34 @@
+An in-order traversal visits a node between its subtrees: the whole left subtree, then the node, then the whole right subtree.
+
+## The idea
+
+At each node there are three things to do: walk the left subtree, output the node, walk the right one. In-order does the node **in the middle**. On a search tree, where everything on the left is smaller and everything on the right larger, that means the keys come out **sorted**.
+
+## How it works
+
+1. **Start** at the root.
+2. **Go left** and finish the whole left subtree.
+3. **Output** the node.
+4. **Go right** and finish the right subtree.
+5. **Return** to the parent.
+
+The call stack holds the nodes waiting for their left subtree to finish.
+
+## Cost
+
+<Complexity time="O(n)" space="O(h)" />
+
+Each node is output once; the stack is as deep as the tree is tall.
+
+## When to use it
+
+- **Sorted output** from a search tree, without sorting.
+- **Checking a search tree:** a tree is a search tree exactly when its in-order keys rise strictly.
+- **Infix notation:** an expression tree in in-order reads `3 + 4 * 5` (with brackets where needed).
+
+## Watch out
+
+- On a tree that isn't a search tree, in-order is just an order; it sorts nothing.
+- A chain (keys inserted already sorted) is as deep as it is long: the stack grows to `n`.
+
+<TryIt preset="bst" />

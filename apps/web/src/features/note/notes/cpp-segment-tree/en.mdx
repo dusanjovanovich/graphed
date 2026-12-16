@@ -1,0 +1,51 @@
+You'll build a segment tree: a binary tree over an array of values in which every node holds the sum, the minimum or the maximum of a range. A query over any range then combines a few nodes instead of every value. The tree is kept in an array, as a heap is, in one header-only template. This page shows the layout, building and querying; an update is yours.
+
+<CopyStarter />
+
+## The array
+
+Node `k` covers a range `lo` to `hi` of the values. Its two halves are nodes `2k` (from `lo` to the middle) and `2k + 1` (the rest), and the root is node 1, over the whole array. A leaf covers one value.
+
+<Code file="segmentTree.h" section="class" lines="13-21" />
+
+`tree` has room for `4n` nodes. The tree isn't always full, so some numbers in between go unused, and `4n` is enough for any `n`.
+
+## The algorithms
+
+<AlgorithmHeading id="segtree-build" />
+
+A leaf takes its value. Any other node builds its two halves first and combines what they hold.
+
+<Code file="segmentTree.h" section="segtree-build" />
+
+`combine` adds two values for a `SUM` tree and keeps the smaller or the larger for `MIN` and `MAX`, as `kind` says. Each node is built once, so building takes `O(n)`.
+
+<RunLink id="segtree-build" />
+
+<AlgorithmHeading id="segtree-query" />
+
+A node is asked for the part of `lo` to `hi` inside its own range `a` to `b`. Outside it, it gives nothing. Wholly inside, it gives its value without looking further. Partly inside, it asks both halves and combines their answers.
+
+<Code file="segmentTree.h" section="segtree-query" lines="63-82" />
+
+The `bool` says whether a half gave anything. Without it, a half outside the range would need a neutral value: `0` works for a sum, but a minimum would need "infinity". The public `query` checks the range and calls `ask(1, 0, n - 1, lo, hi, result)`.
+
+<RunLink id="segtree-query" />
+
+## Your turn
+
+This is left for you in the starter, the collection's `starters/segment-trees/segmentTree.h`. Fill it in, run `make check-starter-segment-trees` (or `ctest -L starters` for every starter), and compare the nodes with Graphed's on the same values.
+
+<CopyStarter />
+
+<AlgorithmHeading id="segtree-update" />
+
+Write `update`: change one value, and keep `values[index]` in step (`std::out_of_range` when the index isn't `0` to `n - 1`). Walk down from the root to its leaf, the way build does but into one half only, set the leaf, and recompute each node on the way back up from its two halves.
+
+Hint: write the walk as a recursive helper over a node and its range, like build. Only the nodes on that one path change, so an update takes `O(log n)`.
+
+<RunLink id="segtree-update" />
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. Graphed's own notes on each algorithm explain the idea behind the code.

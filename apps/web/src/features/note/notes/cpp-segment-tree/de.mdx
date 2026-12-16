@@ -1,0 +1,51 @@
+Du baust einen Segmentbaum: einen Binärbaum über einem Array von Werten, in dem jeder Knoten die Summe, das Minimum oder das Maximum eines Bereichs hält. Eine Abfrage über einen beliebigen Bereich verbindet dann ein paar Knoten statt jedes Werts. Der Baum liegt in einem Array, wie ein Heap, in einem reinen Header-Template. Diese Seite zeigt die Anordnung, den Aufbau und die Abfrage; eine Änderung ist deine.
+
+<CopyStarter />
+
+## Das Array
+
+Knoten `k` deckt einen Bereich `lo` bis `hi` der Werte ab. Seine zwei Hälften sind die Knoten `2k` (von `lo` bis zur Mitte) und `2k + 1` (der Rest), und die Wurzel ist Knoten 1, über dem ganzen Array. Ein Blatt deckt einen Wert ab.
+
+<Code file="segmentTree.h" section="class" lines="13-21" />
+
+`tree` hat Platz für `4n` Knoten. Der Baum ist nicht immer voll, also bleiben manche Nummern dazwischen ungenutzt, und `4n` reicht für jedes `n`.
+
+## Die Algorithmen
+
+<AlgorithmHeading id="segtree-build" />
+
+Ein Blatt nimmt seinen Wert. Jeder andere Knoten baut zuerst seine zwei Hälften und verbindet, was sie halten.
+
+<Code file="segmentTree.h" section="segtree-build" />
+
+`combine` addiert zwei Werte bei einem `SUM`-Baum und behält bei `MIN` und `MAX` den kleineren oder den größeren, wie `kind` es sagt. Jeder Knoten wird einmal gebaut, also braucht der Aufbau `O(n)`.
+
+<RunLink id="segtree-build" />
+
+<AlgorithmHeading id="segtree-query" />
+
+Ein Knoten wird nach dem Teil von `lo` bis `hi` gefragt, der in seinem eigenen Bereich `a` bis `b` liegt. Liegt er außerhalb, gibt er nichts. Liegt er ganz innerhalb, gibt er seinen Wert, ohne weiterzusuchen. Liegt er teilweise innerhalb, fragt er beide Hälften und verbindet ihre Antworten.
+
+<Code file="segmentTree.h" section="segtree-query" lines="63-82" />
+
+Das `bool` sagt, ob eine Hälfte etwas gegeben hat. Ohne es bräuchte eine Hälfte außerhalb des Bereichs einen neutralen Wert: `0` geht für eine Summe, aber ein Minimum bräuchte „unendlich“. Das öffentliche `query` prüft den Bereich und ruft `ask(1, 0, n - 1, lo, hi, result)` auf.
+
+<RunLink id="segtree-query" />
+
+## Du bist dran
+
+Das lässt die Vorlage für dich offen, `starters/segment-trees/segmentTree.h` in der Sammlung. Fülle sie aus, führe `make check-starter-segment-trees` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche die Knoten mit Graphed bei denselben Werten.
+
+<CopyStarter />
+
+<AlgorithmHeading id="segtree-update" />
+
+Schreibe `update`: einen Wert ändern und `values[index]` mitführen (`std::out_of_range`, wenn der Index nicht zwischen `0` und `n - 1` liegt). Geh von der Wurzel hinab zu seinem Blatt, wie beim Aufbau, aber nur in eine Hälfte, setze das Blatt und berechne jeden Knoten auf dem Rückweg aus seinen zwei Hälften neu.
+
+Tipp: Schreibe den Abstieg als rekursive Hilfsfunktion über einen Knoten und seinen Bereich, wie beim Aufbau. Nur die Knoten auf diesem einen Weg ändern sich, also braucht eine Änderung `O(log n)`.
+
+<RunLink id="segtree-update" />
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

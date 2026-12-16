@@ -1,0 +1,34 @@
+A trie stores words letter by letter: each node is a prefix, and each link adds one letter. Searching it never compares whole words, it only follows letters.
+
+## The idea
+
+The root stands for the empty prefix. Its children are the first letters of the words, their children the second letters, and so on, so every word is a path down from the root. Words that start alike share the start of their path.
+
+Not every node is a word: "te" is on the way to "tea" and "ten" without being one. So a node carries a mark when a word ends there.
+
+## How it works
+
+For each word:
+
+1. **Start** at the root.
+2. **Follow** the link for each letter in turn.
+3. **A letter with no link:** the word isn't there.
+4. **At the last letter:** found if a word ends at this node, not found if it's only a prefix.
+
+## Cost
+
+<Complexity time="O(L)" space="O(1)" />
+
+`L` is the word's length. The time doesn't depend on how many words the trie holds, only on how long the one you look for is.
+
+## When to use it
+
+- **Dictionaries and spell checkers,** where many words share their starts.
+- **Autocomplete,** since everything under a node starts with its prefix.
+
+## Watch out
+
+- Reaching the last letter isn't enough: check the end mark, or "te" would count as a word.
+- A trie with a link for every letter at every node uses a lot of memory; links kept in a map, as here, cost only what's there.
+
+<TryIt preset="tea" />

@@ -1,0 +1,33 @@
+Union-Find hält Elemente in disjunkten Mengen, als Wald: Jedes Element zeigt auf einen Elternknoten, und das Element oben im Baum, seine Wurzel, benennt die Menge. Zwei Mengen zu vereinigen heißt, eine Wurzel unter die andere zu hängen.
+
+## Die Idee
+
+Zwei Elemente sind in einer Menge, wenn sie zur selben Wurzel hinaufführen. Um ihre Mengen zu vereinigen, beide Wurzeln finden und eine auf die andere zeigen lassen: Jedes Element dieses Baums führt nun zur neuen Wurzel.
+
+Welche Wurzel unter welche kommt, zählt. Hängt man einen hohen Baum unter einen niedrigen, wird jedes Finden langsamer. Deshalb hat jede Wurzel einen Rang, eine obere Schranke für die Höhe ihres Baums, und die Wurzel mit niedrigerem Rang kommt unter die andere. Nur bei gleichen Rängen wächst das Ergebnis, um eins.
+
+## So funktioniert es
+
+Für jedes Paar:
+
+1. **Die Wurzel** jedes Elements finden, die Eltern hinauf.
+2. **Eine Wurzel:** Sie sind schon in einer Menge; nichts zu tun.
+3. **Sonst** die Wurzel mit niedrigerem Rang unter die andere hängen. Bei Gleichstand geht beides (hier die erste unter die zweite), und der Rang der neuen Wurzel wächst um eins.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Vereinigung nach Rang hält die Höhe jedes Baums unter `log n`, also sind beide Aufstiege kurz. Mit Pfadkompression (siehe Finden) sind die Kosten je Operation fast konstant.
+
+## Wann man es nimmt
+
+- **Kruskals Algorithmus,** um zu erkennen, ob eine Kante zwei getrennte Bäume verbindet.
+- **Zusammenhangskomponenten,** die nur wachsen: Netze, Bildregionen, gleichwertige Namen.
+
+## Vorsicht
+
+- Union-Find vereinigt Mengen, trennt sie aber nie.
+- Ränge können die Höhe überschätzen, sobald Wege komprimiert sind; sie halten Bäume trotzdem niedrig.
+
+<TryIt preset="chain" />

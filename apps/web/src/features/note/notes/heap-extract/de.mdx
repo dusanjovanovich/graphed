@@ -1,0 +1,33 @@
+Die Wurzel aus einem Heap zu nehmen liefert den Schlüssel, der zuerst kommt. Das **letzte** Element rückt hoch, um die Wurzel zu füllen, und **sinkt** dann an seinen Kindern vorbei, bis es vor allen kommt.
+
+## Die Idee
+
+Die Wurzel ist das einzige Element, von dem man weiß, dass es zuerst kommt, also gibt eine Prioritätswarteschlange genau sie heraus. Sie zu entfernen hinterlässt oben eine Lücke, aber das Array muss von links her voll bleiben. Also rückt das letzte Element, dessen Stelle wegfallen kann, an die Wurzel, und der Baum behält seine Form.
+
+Dieses Element steht oben wahrscheinlich falsch. Es tauscht mit dem Kind, das **zuerst** kommt (damit der neue Elternknoten auch vor dessen Geschwister kommt), immer wieder, bis es vor allen seinen Kindern kommt oder unten ankommt.
+
+## So funktioniert es
+
+So oft wie verlangt:
+
+1. **Den Schlüssel der Wurzel** herausnehmen.
+2. **Das letzte Element** an die Wurzel setzen.
+3. **Solange** ein Kind davor kommt: mit dem Kind tauschen, das zuerst kommt.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Das Element sinkt höchstens so tief, wie der Baum hoch ist, etwa `log_d n` Ebenen, vergleicht aber auf jeder Ebene bis zu `d` Kinder: insgesamt `O(d log_d n)`. Binäre Heaps sinken tiefer, breitere vergleichen mehr pro Ebene.
+
+## Wann man es nimmt
+
+- **Prioritätswarteschlangen:** die nächste Aufgabe, das nächste Ereignis, der nächste Knoten in Dijkstras Algorithmus.
+- **Die kleinsten paar:** `k` Wurzeln nehmen ergibt die `k` kleinsten Schlüssel in `O(k log n)`.
+
+## Vorsicht
+
+- Mit dem Kind tauschen, das zuerst kommt, nicht mit irgendeinem, das davor kommt: Das andere Kind muss unter einem Elternknoten landen, der vor ihm kommt.
+- Die Schlüssel kommen in Ordnung heraus: der kleinste zuerst aus einem Min-Heap. Genau das ist Heapsort.
+
+<TryIt preset="min-heap" />

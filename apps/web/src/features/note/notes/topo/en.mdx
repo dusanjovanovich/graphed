@@ -1,0 +1,30 @@
+A topological order lists the nodes of a directed graph so that every edge points forward: if there is an edge from `u` to `v`, then `u` comes before `v`.
+
+## The idea
+
+Kahn's algorithm builds the order from the front. A node with no incoming edges can safely go first, since nothing has to come before it. Remove it, and some other nodes may lose their last incoming edge. Those can go next.
+
+## How it works
+
+1. **Count** each node's incoming edges, its in-degree.
+2. **Enqueue** every node whose in-degree is `0`.
+3. **While the queue isn't empty**, dequeue a node `u` and append it to the order.
+4. **For each edge** from `u` to `v`, remove it: decrease `v`'s in-degree by one. If it reaches `0`, `v` is **ready**, so enqueue it.
+5. If every node made it into the order, that is a topological order.
+
+## Cost
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+## When to use it
+
+- **Dependencies**: build steps, course prerequisites, spreadsheet formulas, task scheduling. Anything where some things must happen before others.
+- **Cycle detection**: a directed graph has a topological order exactly when it has no cycle.
+
+## Watch out
+
+- **A cycle stops it.** On a cycle, every node waits for another, so none of them ever reaches in-degree `0`. The queue runs dry early. The nodes left over are on a cycle, or behind one, and Graphed marks them in the last step.
+- An order is usually not unique. Which ready node goes first is a choice; Graphed takes them in label order.
+- Undirected graphs have no topological order; the algorithm needs directed edges.
+
+<TryIt preset="weighted-directed" />

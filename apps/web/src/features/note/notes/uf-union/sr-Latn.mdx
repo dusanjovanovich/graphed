@@ -1,0 +1,33 @@
+Unija-nalaženje drži elemente u disjunktnim skupovima, kao šumu: svaki element pokazuje na roditelja, a element na vrhu stabla, njegov koren, imenuje skup. Spajanje dva skupa je kačenje jednog korena ispod drugog.
+
+## Ideja
+
+Dva elementa su u istom skupu kad vode do istog korena. Da spojiš njihove skupove, nađi oba korena i neka jedan pokazuje na drugi: svaki element tog stabla sada vodi do novog korena.
+
+Važno je koji koren ide ispod kog. Okačiš li visoko stablo ispod niskog, svako nalaženje je sporije. Zato svaki koren čuva rang, gornju granicu visine svog stabla, i koren nižeg ranga ide ispod drugog. Samo kad su rangovi jednaki, rezultat raste, za jedan.
+
+## Kako radi
+
+Za svaki par:
+
+1. **Nađi** koren svakog elementa penjući se po roditeljima.
+2. **Jedan koren:** već su u istom skupu; nema posla.
+3. **Inače** okači koren nižeg ranga ispod drugog. Kod izjednačenja radi i jedno i drugo (ovde prvi ispod drugog), a rang novog korena raste za jedan.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Unija po rangu drži visinu svakog stabla ispod `log n`, pa su oba penjanja kratka. Sa sažimanjem puta (vidi Nalaženje) cena po operaciji je skoro konstantna.
+
+## Kada se koristi
+
+- **Kruskalov algoritam,** da se vidi spaja li grana dva odvojena stabla.
+- **Komponente povezanosti** koje samo rastu: mreže, oblasti slike, istovetna imena.
+
+## Pazi
+
+- Unija-nalaženje spaja skupove, ali ih nikad ne deli.
+- Rangovi mogu precenjivati visinu kad su putevi sažeti; i dalje drže stabla niskim.
+
+<TryIt preset="chain" />

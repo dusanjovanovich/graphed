@@ -1,0 +1,31 @@
+A segment tree answers questions about any range of an array (its sum, its smallest, its largest) in a few steps, by keeping the answer for many ranges ready in advance.
+
+## The idea
+
+The root covers the whole array. Each node splits its range in two at the middle and hands each half to a child, down to leaves that cover one index each. Every node holds the answer for its own range: the sum, the minimum or the maximum, whichever the tree is for.
+
+A node's answer comes from its children's: the sum of two sums, the smaller of two minimums. So the tree is built from the bottom up: leaves first, then each node as soon as both its halves are done.
+
+## How it works
+
+1. **A node over one index** holds that index's value.
+2. **Any other node:** build its left half, build its right half, then combine their values.
+3. **Start at the root,** over every index.
+
+## Cost
+
+<Complexity time="O(n)" space="O(n)" />
+
+`n` leaves and `n − 1` nodes above them, each built once from two others.
+
+## When to use it
+
+- **Many range questions** on an array that also changes: totals over a window, the lowest price in a period.
+- **Anything that combines like a sum:** the operation only needs to be associative (gcd, products, counts).
+
+## Watch out
+
+- Stored as an array, node `k`'s children are `2k` and `2k + 1`; for `n` values the array needs up to `4n` places.
+- A segment tree pays off when values change between questions; for a fixed array, prefix sums answer sums with less.
+
+<TryIt preset="six" />

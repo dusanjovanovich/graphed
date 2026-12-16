@@ -1,0 +1,29 @@
+Heapify macht aus jedem Array an Ort und Stelle einen Heap, von unten nach oben: Jeder Elternknoten, vom letzten zurück zur Wurzel, **sinkt** an seinen Platz. Das braucht nur `O(n)`, weniger als die Schlüssel einzeln einzufügen.
+
+## Die Idee
+
+Ein Blatt ist für sich ein Heap, und die Hälfte des Arrays (oder mehr) sind Blätter. Vom letzten Elternknoten rückwärts: Wenn ein Elternknoten an der Reihe ist, sind die Teilbäume darunter schon Heaps, also macht es den ganzen Teilbaum zum Heap, nur ihn absinken zu lassen, wie nach dem Entnehmen der Wurzel. Ist die Wurzel dran gewesen, ist das Array ein Heap.
+
+## So funktioniert es
+
+Für jeden Elternknoten, vom letzten (`(n − 2) / d`) zurück zur Wurzel:
+
+1. **Solange** ein Kind davor kommt: mit dem Kind tauschen, das zuerst kommt.
+
+## Aufwand
+
+<Complexity time="O(n)" space="O(1)" />
+
+Die meisten Elemente sind unten und sinken nur wenig: Die Hälfte sind Blätter und bewegt sich nicht, ein Viertel sinkt höchstens eine Ebene, ein Achtel höchstens zwei. Zusammengezählt sind das weniger als `n` Tausche für einen binären Heap. Die Schlüssel einzeln einzufügen kostete `O(n log n)`.
+
+## Wann man es nimmt
+
+- **Eine Prioritätswarteschlange bauen** aus Schlüsseln, die man schon hat.
+- **Die erste Hälfte von Heapsort.**
+
+## Vorsicht
+
+- Vorwärts (Wurzel zuerst) geht es nicht: Die Teilbäume eines Elternknotens müssen Heaps sein, bevor er sinkt.
+- Heapify behält jeden Schlüssel, aber nicht ihre Reihenfolge: Es bewegt nur so viel wie nötig.
+
+<TryIt preset="shuffled" />

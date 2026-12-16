@@ -1,0 +1,30 @@
+Heap sort sorts an array in place in `O(n log n)`: heapify it, then take the root out again and again, putting each one in the slot the shrinking heap gives up at the end.
+
+## The idea
+
+After heapify, the key that comes first is at the root. Swap it with the heap's last item: the root's key is now at the end, where it belongs, and the heap is one item shorter. The item that moved up sinks into place, as after any extract, and the next key that comes first is at the root again.
+
+Repeat until the heap is empty. The sorted part grows from the end of the array, so a **min-heap** sorts **largest first** (its smallest key is the first to reach the end), and a **max-heap** sorts **smallest first**.
+
+## How it works
+
+1. **Heapify** the array.
+2. **While** the heap has items: swap the root with the heap's last item, which leaves the heap, and sink the new root.
+
+## Cost
+
+<Complexity time="O(n log n)" space="O(1)" />
+
+Heapify is `O(n)`; each of the `n` extractions sinks at most `log n` levels. No extra array: the heap and the sorted part share one.
+
+## When to use it
+
+- **A guaranteed `O(n log n)`** with no extra memory, where quicksort's worst case can't be risked.
+- **The `k` best of many:** stop after `k` rounds.
+
+## Watch out
+
+- It isn't stable: equal keys can trade places.
+- It jumps around the array, so in practice it's often slower than quicksort or merge sort on large arrays.
+
+<TryIt preset="shuffled" />

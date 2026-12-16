@@ -1,0 +1,33 @@
+Inserting a word into a trie walks its letters down from the root as far as the trie already has them, adds a node for each letter it doesn't, and marks the last node as a word's end.
+
+## The idea
+
+A trie holds every word as a path of letters from the root. A new word that starts like words already there reuses their path: only the letters past the shared start need new nodes.
+
+If the word is a prefix of one already there, "te" into a trie with "tea", no node is added at all: its node exists, and only its end mark is new.
+
+## How it works
+
+For each word:
+
+1. **Follow** its letters from the root while the trie has them.
+2. **Add** a node for each remaining letter, each a child of the one before.
+3. **Mark** the last node: a word ends here.
+
+## Cost
+
+<Complexity time="O(L)" space="O(L)" />
+
+`L` letters to follow, and at most `L` new nodes.
+
+## When to use it
+
+- **Building a dictionary** word by word, for search and autocomplete.
+- **Counting words or prefixes,** by keeping a count on each node instead of a mark.
+
+## Watch out
+
+- Inserting a word that's there already changes nothing.
+- Deleting is the reverse: unmark the end, then remove nodes from the bottom up while they have no children and no mark.
+
+<TryIt preset="tea" />

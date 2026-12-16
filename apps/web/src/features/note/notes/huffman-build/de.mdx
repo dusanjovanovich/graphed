@@ -1,0 +1,35 @@
+Ein Huffman-Code gibt jedem Buchstaben eine eigene Bitfolge: kurz für häufige Buchstaben, lang für seltene. Er ist der kürzeste solche Code für einen Text, und er wird von unten aufgebaut, die seltensten Buchstaben zuerst.
+
+## Die Idee
+
+Jeder Buchstabe beginnt als eigener Baum, ein Blatt, gewichtet mit seiner Häufigkeit. Die zwei leichtesten Bäume nehmen, unter einen neuen Knoten mit ihrer Summe hängen und zurücklegen. Wiederholen, bis ein Baum bleibt.
+
+Der Code eines Buchstaben ist sein Weg ab der Wurzel: 0 für jeden Schritt nach links, 1 für jeden nach rechts. Seltene Buchstaben wurden früh verbunden und landen tief, mit langen Codes; häufige kommen spät dazu und bleiben nahe der Wurzel.
+
+Kein Code ist der Anfang eines anderen, denn jeder Buchstabe ist ein Blatt: Liest man Bits ab der Wurzel, weiß man, dass ein Buchstabe endet, sobald man eines erreicht.
+
+## So funktioniert es
+
+1. **Jeden Buchstaben** im Text zählen.
+2. **Alle Buchstaben** nach ihrer Anzahl in eine Prioritätswarteschlange legen.
+3. **Die zwei kleinsten herausnehmen,** unter einem Knoten mit ihrer Summe **verbinden** und zurücklegen.
+4. **Wiederholen,** bis ein Baum bleibt; dann den Code jedes Buchstaben ab der Wurzel **ablesen**.
+
+## Aufwand
+
+<Complexity time="O(k log k)" space="O(k)" />
+
+`k` verschiedene Buchstaben: `k − 1` Verbindungen, jede ein paar Operationen der Warteschlange.
+
+## Wann man es nimmt
+
+- **Kompression:** in DEFLATE (zip, gzip, PNG), JPEG und MP3, meist nach einem anderen Schritt.
+- **Jedes Alphabet mit ungleichen Häufigkeiten:** Je ungleicher, desto größer die Ersparnis.
+
+## Vorsicht
+
+- Gleichstände lassen sich beliebig brechen: Die Codes unterscheiden sich, die Gesamtlänge ist immer dieselbe, und optimal.
+- Der Decoder braucht denselben Baum, also reist der Code (oder die Anzahlen) mit den Bits.
+- Ein Text aus einem Buchstaben braucht trotzdem ein Bit je Buchstabe: sein Code ist 0.
+
+<TryIt preset="abracadabra" />

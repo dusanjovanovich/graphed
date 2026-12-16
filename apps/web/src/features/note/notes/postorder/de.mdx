@@ -1,0 +1,32 @@
+Eine Postorder-Traversierung besucht einen Knoten nach allem, was unter ihm liegt: den ganzen linken Teilbaum, dann den ganzen rechten, dann den Knoten.
+
+## Die Idee
+
+Von den drei Dingen an jedem Knoten (links durchlaufen, rechts durchlaufen, den Knoten ausgeben) gibt Postorder den Knoten **zuletzt** aus. So kommt jedes Kind vor seinem Elternknoten, und die Wurzel ganz am Schluss.
+
+## So funktioniert es
+
+1. **Beginne** bei der Wurzel.
+2. **Geh nach links** und erledige den ganzen linken Teilbaum.
+3. **Geh nach rechts** und erledige den rechten Teilbaum.
+4. **Gib** den Knoten **aus**.
+5. **Kehr** zum Elternknoten **zurück**.
+
+## Kosten
+
+<Complexity time="O(n)" space="O(h)" />
+
+Jeder Knoten wird einmal ausgegeben; der Stapel ist so tief, wie der Baum hoch ist.
+
+## Wann man es nimmt
+
+- **Einen Baum löschen:** zuerst die Kinder freigeben, dann den Elternknoten, der auf sie zeigt.
+- **Von den Blättern her rechnen:** Größe, Höhe oder Summe eines Teilbaums brauchen erst die der Kinder.
+- **Postfixnotation:** Ein Ausdrucksbaum in Postorder liest sich `3 4 5 * +`, bereit für einen Stapelrechner.
+
+## Vorsicht
+
+- Die Wurzel kommt zuletzt, eine Postorder-Ausgabe ist also erst am Ende vollständig nutzbar.
+- Wie bei jedem rekursiven Durchlauf braucht ein sehr tiefer Baum einen expliziten Stapel.
+
+<TryIt preset="bst" />

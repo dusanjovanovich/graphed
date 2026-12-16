@@ -1,0 +1,57 @@
+Du baust einen Huffman-Code: einen Binärbaum, dessen Blätter die Buchstaben eines Texts sind, häufige nahe der Wurzel und seltene tief unten. Der Code eines Buchstabens ist sein Weg von der Wurzel, also bekommen häufige Buchstaben kurze Codes. Zwei Header, keine Container der STL. Diese Seite zeigt den Knoten, die Warteschlange und den Aufbau des Baums; Codieren und Decodieren sind deine.
+
+<CopyStarter />
+
+## Der Knoten
+
+Ein Blatt hält einen Buchstaben und wie oft er vorkommt. Ein innerer Knoten hält keinen Buchstaben, nur die Summe der Zähler seiner beiden Teilbäume.
+
+<Code file="huffmanTree.h" section="node" lines="11-16" />
+
+Der zweite Konstruktor macht aus zwei Bäumen einen inneren Knoten. Sein Zähler ist ihre Summe, also ist der Zähler der Wurzel die Länge des Texts.
+
+<Code file="huffmanTree.h" section="node" lines="24-29" />
+
+## Die Warteschlange
+
+Den Baum zu bauen heißt, immer wieder die zwei kleinsten Bäume zu nehmen. `huffmanQueue` ist eine Prioritätswarteschlange als sortiertes Array: `enqueue` geht vom Ende zurück und rückt jeden größeren Zähler einen Platz nach hinten, um Platz zu machen.
+
+<Code file="huffmanTree.h" section="queue" lines="76-86" />
+
+Das `>` (nicht `>=`) stellt einen Baum hinter alle Bäume mit demselben Zähler. Gleiche Zähler gehen in der Reihenfolge, in der sie kamen, also ergibt derselbe Text immer denselben Baum.
+
+## Die Algorithmen
+
+<AlgorithmHeading id="huffman-build" />
+
+Zähle die Buchstaben, reihe ein Blatt pro Buchstabe ein und verbinde dann die zwei kleinsten Bäume unter einem neuen Knoten, bis ein Baum übrig ist. Der zuerst herausgenommene kommt nach links.
+
+<Code file="huffman.h" section="huffman-build" lines="11-33" />
+
+`k` verschiedene Buchstaben ergeben `k` Blätter und `k - 1` verbundene Bäume. Die Warteschlange verwendet keine Stelle wieder, die sie einmal herausgegeben hat, also braucht sie Platz für `2 * k`.
+
+<RunLink id="huffman-build" />
+
+## Du bist dran
+
+Diese Teile lässt die Vorlage für dich offen, `starters/compression/huffman.h` in der Sammlung. Fülle sie aus, führe `make check-starter-compression` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche deine Codes mit denen in Graphed beim selben Text.
+
+<CopyStarter />
+
+<AlgorithmHeading id="huffman-encode" />
+
+Schreibe `huffmanEncode`: den Text mit jedem Buchstaben als seinem Code, ein String aus `0` und `1`. Die Vorlage behält `assignCodes`, das den Baum durchgeht und jedem Blatt seinen Weg in `codes` gibt, links eine `0` und rechts eine `1`.
+
+Tipp: `codes[(unsigned char)letter]` ist der Code eines Buchstabens. Ein Text mit nur einem verschiedenen Buchstaben bekommt trotzdem einen Code von einem Bit.
+
+<RunLink id="huffman-encode" />
+
+### Decodieren
+
+Schreibe `huffmanDecode`: Lies die Bits von der Wurzel hinab, links bei `0`, rechts bei `1`. Jedes Blatt, das du erreichst, ist ein Buchstabe; schreibe ihn und fang wieder an der Wurzel an.
+
+Tipp: Kein Code ist der Anfang eines anderen (jeder endet an einem Blatt), also musst du nie vorausschauen. Prüfe, dass das Decodieren des codierten Texts den Text zurückgibt.
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

@@ -1,0 +1,135 @@
+Du baust einen binären Suchbaum aus verketteten Knoten, dann einen AVL-Baum und einen Rot-Schwarz-Baum, die sich mit Rotationen selbst im Gleichgewicht halten. Alles ist von Grund auf geschrieben, als reine Header-Templates über den Schlüsseltyp, ohne Container der STL. Diese Seite zeigt den Knoten, Suchen, Einfügen, die Traversierungen und das Einfügen im AVL- und im Rot-Schwarz-Baum; die drei Löschungen sind deine.
+
+<CopyStarter />
+
+## Der Knoten
+
+Ein Knoten ist ein Schlüssel und zwei Zeiger auf Kinder. Der Baum selbst merkt sich nur die Wurzel und eine Anzahl; alles andere folgt den Zeigern nach unten.
+
+<Code file="binaryTree.h" section="node" lines="9-14" />
+
+Die Regel, die ihn zum Suchbaum macht: Jeder Schlüssel im linken Teilbaum eines Knotens ist kleiner als der Schlüssel des Knotens, und jeder Schlüssel im rechten Teilbaum ist nicht kleiner.
+
+## Die Algorithmen
+
+Einfügen und Löschen sind Methoden von `binaryTree`. Suchen und die Traversierungen sind freie Funktions-Templates in `treeAlgorithms.h`, also funktionieren sie auf jedem Baum, dessen Knoten `key`, `left` und `right` haben: dem einfachen Baum, dem AVL-Baum und dem Rot-Schwarz-Baum.
+
+<AlgorithmHeading id="bst-search" />
+
+Jeder Vergleich schickt die Suche in einen Teilbaum und schließt den anderen aus. Sie hält beim Schlüssel oder an einer leeren Stelle.
+
+<Code file="treeAlgorithms.h" section="bst-search" lines="98-107" />
+
+Mit `auto*` läuft dieselbe Funktion über einen AVL-Knoten wie über einen Rot-Schwarz-Knoten.
+
+<RunLink id="bst-search" />
+
+<AlgorithmHeading id="bst-insert" />
+
+Einfügen geht hinab wie die Suche, merkt sich aber den Knoten, von dem es kommt. Fällt es aus dem Baum, ist dieser Knoten der Elternknoten des neuen Schlüssels.
+
+<Code file="binaryTree.h" section="bst-insert" />
+
+Ein gleicher Schlüssel geht nach links (`isLower` ist falsch), Duplikate sind hier also erlaubt.
+
+<RunLink id="bst-insert" />
+
+<AlgorithmHeading id="inorder" />
+
+Inorder besucht den linken Teilbaum, dann den Knoten, dann den rechten Teilbaum. Auf einem Suchbaum ergibt das die Schlüssel aufsteigend.
+
+<Code file="treeAlgorithms.h" section="inorder" lines="35-49" />
+
+`count` wird als Referenz übergeben, also schreibt jeder Aufruf in die nächste freie Stelle von `keys`.
+
+<RunLink id="inorder" />
+
+<AlgorithmHeading id="preorder" />
+
+`preOrderVisit` ist `inOrderVisit` mit einer verschobenen Zeile: Es schreibt den Schlüssel des Knotens, bevor es in einen der Teilbäume geht.
+
+<RunLink id="preorder" />
+
+<AlgorithmHeading id="postorder" />
+
+`postOrderVisit` schreibt den Schlüssel nach beiden Teilbäumen. In dieser Reihenfolge wird ein Baum freigegeben, Kinder vor ihrem Elternknoten.
+
+<RunLink id="postorder" />
+
+<AlgorithmHeading id="levelorder" />
+
+`levelOrderFrom` geht stattdessen Ebene für Ebene, von links nach rechts, mit der `Queue` aus `Queues.h`: einen Knoten herausnehmen, seinen Schlüssel schreiben, seine Kinder einreihen. Die Warteschlange ist so groß wie die Zahl der Knoten, die `returnSize()` liefert.
+
+<RunLink id="levelorder" />
+
+## Ein AVL-Baum
+
+Ein Suchbaum ist nur so schnell, wie er niedrig ist, und Schlüssel, die sortiert ankommen, ergeben eine Kette. Ein AVL-Baum hält die Höhen der beiden Teilbäume jedes Knotens höchstens eins auseinander. Dafür speichert jeder Knoten seine Höhe:
+
+<Code file="avlTree.h" section="node" lines="11-17" />
+
+Unterscheiden sich die beiden Seiten eines Knotens um zwei, rückt eine Rotation das höhere Kind an die Stelle des Knotens. Die Schlüssel bleiben in Ordnung; nur die Form ändert sich.
+
+<Code file="avlTree.h" section="rotations" lines="96-104" />
+
+`rotateRight` ist das Spiegelbild. `rebalance` wählt die Rotation: eine, wenn das schwere Kind in dieselbe Richtung neigt wie sein Elternknoten, zwei, wenn es andersherum neigt.
+
+<Code file="avlTree.h" section="rebalance" />
+
+<AlgorithmHeading id="avl-insert" />
+
+Einfügen ist das einfache rekursive Einfügen mit einem Unterschied: Auf dem Weg zurück nach oben geht jeder Knoten des Wegs durch `rebalance`, und die Funktion gibt den Knoten zurück, der jetzt oben im Teilbaum steht.
+
+<Code file="avlTree.h" section="avl-insert" lines="157-171" />
+
+Der Aufrufer speichert den zurückgegebenen Knoten (`node->left = insert(...)`); so erreicht eine Rotation weiter unten ihren Elternknoten.
+
+<RunLink id="avl-insert" />
+
+## Ein Rot-Schwarz-Baum
+
+Ein Rot-Schwarz-Baum hält sich mit einer Farbe an jedem Knoten im Gleichgewicht statt mit einer Höhe: Kein roter Knoten hat ein rotes Kind, und jeder Weg von einem Knoten hinab zu einer leeren Stelle kommt an gleich vielen schwarzen Knoten vorbei. Seine Knoten haben außerdem einen Zeiger `parent`, also laufen seine Korrekturen in einer Schleife hinauf statt rekursiv.
+
+<AlgorithmHeading id="rb-insert" />
+
+Einfügen setzt den neuen Knoten rot dort ein, wo ein Suchbaum ihn hinsetzen würde, dann behebt `insertFixup` ein rotes Kind unter einem roten Elternknoten. Unter einem roten Onkel färbt es um und schiebt das Problem zwei Ebenen hinauf; unter einem schwarzen rotiert es am Großelternknoten und färbt um, und damit ist es fertig.
+
+<Code file="redBlackTree.h" section="rb-insert" lines="164-181" />
+
+Ist der Elternknoten ein rechtes Kind, geschieht dasselbe gespiegelt. Am Ende wird die Wurzel schwarz.
+
+<RunLink id="rb-insert" />
+
+## Du bist dran
+
+Die drei Löschungen lässt die Vorlage für dich offen, `starters/trees/` in der Sammlung (der Knopf kopiert die drei Dateien, jede unter einer Zeile, die ihren Platz nennt). Fülle sie aus, führe `make check-starter-trees` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche deine Ausgabe mit Graphed bei denselben Schlüsseln. Diese Prüfung testet auch die Vorlagen des Heaps und des B-Baums, die ebenfalls in `trees/` liegen; achte also auf die Ergebnisse von `test_binaryTree`, `test_avlTree` und `test_redBlackTree`.
+
+<CopyStarter />
+
+<AlgorithmHeading id="bst-delete" />
+
+Schreibe `deleteByCopyingSuccessor`. Ein Knoten ohne Kind oder mit einem Kind wird durch dieses Kind ersetzt. Ein Knoten mit zwei Kindern übernimmt den Schlüssel seines Inorder-Nachfolgers, des Knotens ganz links in seinem rechten Teilbaum, und dieser Knoten wird stattdessen entfernt.
+
+Tipp: `deleteByCopying`, direkt darüber, tut dasselbe mit dem Vorgänger. Merke dir beim Abstieg den Elternknoten, denn dessen Verweis änderst du; die Wurzel hat keinen.
+
+<RunLink id="bst-delete" />
+
+<AlgorithmHeading id="avl-delete" />
+
+Schreibe das `remove` des AVL-Baums, das rekursive, das die neue Spitze des Teilbaums zurückgibt. Es löscht wie der einfache Baum und gibt auf dem Weg zurück `rebalance(node)` zurück, wie beim Einfügen.
+
+Tipp: Anders als beim Einfügen kann ein Löschen Rotationen auf mehreren Ebenen brauchen, also hör nach der ersten nicht auf.
+
+<RunLink id="avl-delete" />
+
+<AlgorithmHeading id="rb-delete" />
+
+Schreibe `removeFixup`, die Korrektur nach dem Löschen im Rot-Schwarz-Baum. Das `remove` der Vorlage löscht wie ein Suchbaum und ruft sie auf, wenn der entfernte Knoten schwarz war; dann fehlt den Wegen durch seine Stelle ein schwarzer Knoten. Sieh dir das Geschwister an und färbe um oder rotiere, bis die Zahl wieder stimmt.
+
+Tipp: Die beiden Seiten sind Spiegelbilder, also schreibe den Fall, in dem der Knoten ein linkes Kind ist, und tausche dann die Seiten. Das ist die längste Übung auf der Seite; teste sie Schritt für Schritt am Rot-Schwarz-Beispiel in Graphed.
+
+<RunLink id="rb-delete" />
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

@@ -1,0 +1,31 @@
+Svaka reč ispod čvora prefiksnog stabla počinje prefiksom tog čvora. Zato je nabrajanje reči sa prefiksom spuštanje do njegovog čvora, pa obilazak svega ispod.
+
+## Ideja
+
+Put do čvora sriče njegov prefiks, a svaki put kroz njega nastavlja taj prefiks. Ispod čvora za „te“ su tačno reči koje počinju sa „te“, i ništa drugo.
+
+Obilazak dece po redu slova nabraja reči abecedno, kraću reč pre dužih koje njome počinju.
+
+## Kako radi
+
+1. **Spusti se** niz slova prefiksa od korena. Nedostaje slovo: nijedna reč ne počinje tako.
+2. **Obiđi** čvor prefiksa i sve ispod njega, u dubinu, decu po redu slova.
+3. **U svakom čvoru** u kom se završava reč, zapiši je.
+
+## Cena
+
+<Complexity time="O(p + n)" space="O(h)" />
+
+`p` slova do čvora prefiksa, pa `n` čvorova ispod njega; obilazak drži jedan put visine `h` odjednom.
+
+## Kada se koristi
+
+- **Automatsko dopunjavanje:** reči koje počinju onim što je dosad ukucano.
+- **Sortiran ispis:** sa praznim prefiksom nabraja sve reči redom.
+
+## Pazi
+
+- Sam prefiks se nabraja ako je reč.
+- Ispod kratkog prefiksa obilazak može proći većinu stabla.
+
+<TryIt preset="tea" />

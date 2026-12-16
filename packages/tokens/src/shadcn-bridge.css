@@ -1,0 +1,19 @@
+/*
+ * shadcn/ui's variable names, mapped onto our semantic tokens. Vendored
+ * components keep their class names (bg-background, bg-muted, …) and still
+ * follow the theme. Changing what shadcn names mean happens only here.
+ */
+:root {
+  --background: var(--surface-2);
+  --card: var(--surface-2);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-3);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--hover);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--hover);
+  --accent: var(--hover);
+  --accent-foreground: var(--foreground);
+  --border: var(--border-subtle);
+  --input: var(--border-strong);
+}

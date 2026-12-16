@@ -1,0 +1,34 @@
+Breadth-first search explores a graph in rings: first the start node, then every node one edge away, then every node two edges away, and so on.
+
+## The idea
+
+BFS keeps a **queue** of nodes it has found but not yet explored. Because a queue is first in, first out, nodes are explored in the order they were found, so nearer nodes always come before farther ones.
+
+## How it works
+
+1. **Enqueue the start** and mark it visited.
+2. **While the queue isn't empty**, dequeue the node at the front, `u`.
+3. **For each neighbour** `v` of `u`: if `v` is already visited, skip it. Otherwise mark it visited, remember `u` as its parent, and enqueue it.
+4. When the queue is empty, every node reachable from the start has been visited.
+
+Marking a node when it is _enqueued_, not when it is dequeued, keeps it from entering the queue twice.
+
+## Cost
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+Every reachable node is enqueued once, and every edge is looked at once from each end.
+
+## When to use it
+
+- **Fewest edges.** On an unweighted graph, the parents BFS records form shortest paths: following them back from any node gives a path with the fewest possible edges.
+- **Levels.** Anything organised in layers: friends of friends, the minimum number of moves in a puzzle, the nodes within `k` steps.
+- **Connectivity.** Which nodes can be reached at all, and whether the graph is in one piece.
+
+## Watch out
+
+- On a **weighted** graph, the fewest edges is not the cheapest path. Use Dijkstra instead.
+- BFS only sees the start's component. Nodes it never reaches stay unvisited; run it again from one of them to explore the rest.
+- The queue can hold a large part of the graph at once on wide graphs.
+
+<TryIt />

@@ -1,0 +1,14 @@
+/*
+ * @graphed/tokens: the design tokens in three tiers.
+ *   1. primitives.css   raw OKLCH ramps
+ *   2. themes/*.css     the semantic contract, one file per theme
+ *   3. tailwind.css     scales and Tailwind utilities
+ * Import this from the app's Tailwind entry, after 'tailwindcss'.
+ */
+@import './fonts.css';
+@import './primitives.css';
+@import './themes/dark.css';
+@import './themes/light.css';
+@import './viz.css';
+@import './shadcn-bridge.css';
+@import './tailwind.css';

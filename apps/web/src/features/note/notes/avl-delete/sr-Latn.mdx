@@ -1,0 +1,30 @@
+Brisanje iz AVL stabla je brisanje kao u stablu pretrage, posle kog sledi isti povratak nagore kao kod ubacivanja: svakom čvoru usput se proverava balans, a onaj koji dođe do `±2` rotira se nazad.
+
+## Ideja
+
+Uklanjanje čvora može da skrati jednu stranu svakog čvora iznad njega. **Balans** svakog od tih čvorova (desna visina minus leva, prikazan kao oznaka) može pasti na `±2`, što krši AVL pravilo. Rotacije to popravljaju kao i posle ubacivanja, uz jednu razliku: rotacija posle brisanja može da skrati to podstablo, pa i čvor iznad sada može biti van balansa. Brisanje može da rotira na **više** mesta na putu nagore.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Obriši** ga kao u stablu pretrage: list odlazi, jedino dete se penje, a čvor sa dvoje dece preuzima sledeći veći ključ, čiji čvor odlazi umesto njega.
+2. **Vrati se nagore** od mesta gde je čvor napustio stablo do korena, računajući svaki balans.
+3. **Balans ±2:** rotiraj ka lakšoj strani; ako je teže dete nagnuto na drugu stranu, prvo njega. Pa nastavi nagore.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Stablo je visoko `O(log n)`, a svakom čvoru na putu nagore trebaju najviše dve rotacije.
+
+## Kada se koristi
+
+- **Skupovi i mape koji se smanjuju koliko i rastu,** a pretrage moraju ostati brze.
+
+## Pazi
+
+- Kod dvoje dece odlazi čvor **sledećeg većeg ključa**, dublje dole; balansiranje počinje tamo, a ne gde je ključ bio.
+- Teže dete sa balansom `0` (moguće samo posle brisanja) traži samo jednu rotaciju.
+
+<TryIt preset="avl" />

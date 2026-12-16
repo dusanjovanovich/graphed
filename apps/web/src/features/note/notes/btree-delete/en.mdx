@@ -1,0 +1,38 @@
+Deleting from a B-tree takes a key out of a leaf, then makes sure no node is left less than half full: a node that is short **borrows** a key from a sibling with keys to spare, or **merges** with a sibling.
+
+## The idea
+
+Every node but the root holds at least `⌈m/2⌉ − 1` keys. A key in an inner node is first replaced by its **predecessor** (the largest key under the child before it), which always sits in a leaf; so a delete always takes a key out of a leaf.
+
+If that leaf is now short:
+
+- **Borrow:** a sibling with more than the minimum lends a key through the parent. The parent's key between them comes down into the short node, and the sibling's nearest key goes up in its place.
+- **Merge:** if neither sibling can spare one, the short node and a sibling join, with the parent's key between them coming down. The parent loses a key and may now be short itself, so the fix moves up.
+
+When the root loses its last key, its only child becomes the root: that is the only way a B-tree gets shorter.
+
+## How it works
+
+For each key:
+
+1. **Go down** to the node holding the key. Not there: done.
+2. **In a leaf:** take it out. **In an inner node:** replace it by its predecessor, and take that out of its leaf.
+3. **While a node is short:** borrow from the left sibling, else from the right; else merge with a sibling and move up to the parent.
+4. **A root with no keys** gives way to its child.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The walk down and the fixes on the way back up are both `O(log_m n)` levels; a borrow ends the fix at once.
+
+## When to use it
+
+- **Databases and file systems,** where deletes must keep the index as short as inserts do.
+
+## Watch out
+
+- Try to borrow before merging: a merge can ripple up to the root, a borrow never does.
+- Which sibling to try first is a choice; here the left one, for borrowing and for merging.
+
+<TryIt preset="two-three" />

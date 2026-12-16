@@ -1,0 +1,33 @@
+# Git hooks. Installed by `pnpm install` (the root `prepare` script).
+# `pnpm verify` before a pull request is marked ready is the full gate, and CI
+# runs it again. gitleaks on what is staged stands in for GitHub's push
+# protection, and pre-push refuses main and tags, which a free private
+# repository can't protect.
+# Skip in an emergency with LEFTHOOK=0 git commit ... (or git push), never as
+# a habit.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: '*.{ts,tsx,js,mjs,cjs,json,md,css,yml,yaml,html}'
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: '*.{ts,tsx,js,mjs,cjs}'
+      # a commit of only ignored files (generated ones) has nothing to lint
+      run: pnpm exec oxlint --deny-warnings --no-error-on-unmatched-pattern {staged_files}
+    - name: secrets
+      # the gitleaks the Release workflow runs (brew install gitleaks)
+      run: gitleaks git --pre-commit --staged --redact --no-banner --log-level warn
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: main and tags
+      run: node scripts/pre-push.mjs
+      use_stdin: true

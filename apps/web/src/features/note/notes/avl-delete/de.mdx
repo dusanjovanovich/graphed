@@ -1,0 +1,30 @@
+Löschen aus einem AVL-Baum ist ein Löschen wie im Suchbaum, gefolgt vom selben Weg zurück nach oben wie beim Einfügen: Bei jedem Knoten unterwegs wird die Balance geprüft, und wer `±2` erreicht, wird zurückrotiert.
+
+## Die Idee
+
+Einen Knoten zu entfernen kann eine Seite jedes Knotens darüber verkürzen. Die **Balance** jedes dieser Knoten (rechte Höhe minus linke, als Abzeichen gezeigt) kann auf `±2` fallen, was die AVL-Regel verletzt. Rotationen beheben das wie nach einem Einfügen, mit einem Unterschied: Eine Rotation nach dem Löschen kann diesen Teilbaum niedriger machen, sodass der Knoten darüber nun auch aus dem Gleichgewicht sein kann. Ein Löschen kann auf dem Weg nach oben an **mehreren** Stellen rotieren.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Löschen** wie im Suchbaum: Ein Blatt geht, ein einzelnes Kind rückt auf, und ein Knoten mit zwei Kindern übernimmt den nächstgrößeren Schlüssel, dessen eigener Knoten stattdessen geht.
+2. **Zurück hinauf** von dort, wo ein Knoten den Baum verlassen hat, bis zur Wurzel, mit jeder Balance.
+3. **Eine Balance von ±2:** zur leichteren Seite rotieren; neigt das schwere Kind andersherum, zuerst das Kind. Dann weiter nach oben.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Der Baum ist `O(log n)` hoch, und jeder Knoten auf dem Weg nach oben braucht höchstens zwei Rotationen.
+
+## Wann man es nimmt
+
+- **Mengen und Maps, die schrumpfen wie wachsen** und ihre Suchen schnell halten müssen.
+
+## Vorsicht
+
+- Bei zwei Kindern geht der Knoten des **nächstgrößeren Schlüssels**, weiter unten; das Ausgleichen beginnt dort, nicht wo der Schlüssel war.
+- Ein schweres Kind mit Balance `0` (nur nach einem Löschen möglich) braucht nur eine Rotation.
+
+<TryIt preset="avl" />

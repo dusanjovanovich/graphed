@@ -1,0 +1,33 @@
+Vađenje korena iz hipa daje ključ koji dolazi prvi. **Poslednji** element se penje da popuni koren, pa **tone** pored svoje dece dok ne dođe pre svih njih.
+
+## Ideja
+
+Koren je jedini element za koji se zna da dolazi prvi, pa njega red sa prioritetom daje. Kad se ukloni, na vrhu ostaje rupa, a niz mora ostati pun sleva. Zato se poslednji element, čije mesto može da nestane, penje u koren, i stablo zadržava oblik.
+
+Taj element je na vrhu verovatno na pogrešnom mestu. Menja se sa detetom koje dolazi **prvo** (da bi novi roditelj došao i pre njegovog brata), opet i opet, dok ne dođe pre sve svoje dece ili ne stigne do dna.
+
+## Kako radi
+
+Onoliko puta koliko je traženo:
+
+1. **Izvadi** ključ iz korena.
+2. **Premesti** poslednji element u koren.
+3. **Dok** neko dete dolazi pre njega: zameni ga sa detetom koje dolazi prvo.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Element tone najviše onoliko koliko je stablo visoko, oko `log_d n` nivoa, ali na svakom nivou poredi do `d` dece: ukupno `O(d log_d n)`. Binarni hipovi tonu dublje, širi porede više po nivou.
+
+## Kada se koristi
+
+- **Redovi sa prioritetom:** sledeći zadatak, sledeći događaj, najbliži čvor u Dijkstrinom algoritmu.
+- **Nekoliko najmanjih:** `k` vađenja korena daje `k` najmanjih ključeva za `O(k log n)`.
+
+## Pazi
+
+- Zameni sa detetom koje dolazi prvo, ne sa bilo kojim koje dolazi pre: drugo dete mora završiti ispod roditelja koji dolazi pre njega.
+- Ključevi izlaze po redu: najmanji prvi iz min-hipa. To je upravo hip sortiranje.
+
+<TryIt preset="min-heap" />

@@ -1,0 +1,16 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 100,
+  "plugins": ["prettier-plugin-packagejson", "prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./apps/web/src/index.css",
+  "overrides": [
+    {
+      "files": "packages/engine/src/algorithms/*/code/*.ts",
+      "excludeFiles": "**/*.test.ts",
+      "options": {
+        "printWidth": 60
+      }
+    }
+  ]
+}

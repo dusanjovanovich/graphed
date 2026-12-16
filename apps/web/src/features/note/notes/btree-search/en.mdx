@@ -1,0 +1,34 @@
+A B-tree keeps many keys in each node, so it is short and wide: searching it means a few steps down, each one picking the right child from a node's sorted keys.
+
+## The idea
+
+A node of a B-tree of order `m` holds up to `m − 1` keys in order and, if it isn't a leaf, one child more than its keys. The child between two keys holds everything between them. So within a node, the first key not smaller than `k` either is `k`, or `k` can only be under the child just before it.
+
+Every leaf is at the same depth, and every node (but the root) is at least half full. That keeps the tree's height near `log_m n`: with 100 keys a node, three levels hold a million keys. Databases and file systems use B-trees because each node is one read from disk.
+
+## How it works
+
+For each key:
+
+1. **Start** at the root.
+2. **In the node,** find the first key not smaller than `k`. If it is `k`: found.
+3. **A leaf** without `k`: it isn't in the tree.
+4. **Otherwise** go down the child just before that key, and repeat.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+About `log_m n` levels, each with up to `m − 1` comparisons (or `log m` with a binary search inside the node).
+
+## When to use it
+
+- **Indexes** in databases and file systems, where one node is one block read.
+- **Sorted sets and maps** in memory, where wide nodes use the cache well.
+
+## Watch out
+
+- A B-tree of order 3 is a 2–3 tree: every node has two or three children.
+- Searching never changes the tree; inserts and deletes keep it balanced with splits, borrowing and merges.
+
+<TryIt preset="two-three" />

@@ -1,0 +1,41 @@
+A red-black tree is a search tree whose nodes are coloured red or black, with rules that keep every path from the root to a leaf within twice the length of any other. An insert adds a red node, then repairs the one rule it can break.
+
+## The idea
+
+The rules:
+
+- the root is **black**;
+- a red node has no red child;
+- every path from a node down to an empty slot passes the **same number of black nodes**.
+
+Together they mean the longest path (alternating red and black) is at most twice the shortest (all black), so the height stays below `2 log₂(n + 1)`.
+
+A new node is **red**: that adds no black to any path, so the third rule holds. Only the second can break, when the new node's parent is red too.
+
+## How it works
+
+For each key:
+
+1. **Insert** it as in a search tree, coloured red.
+2. **While** its parent is red, look at the **uncle** (the parent's sibling):
+   - **A red uncle:** the parent and the uncle turn black, the grandparent red. Every path still passes as many blacks, but the grandparent may now sit under a red node: carry on from there, two levels up.
+   - **A black uncle:** rotate the parent up into the grandparent's place and swap their colours. If the new node is an **inner** grandchild (right of a left parent, or left of a right one), rotate it outward first. The conflict is gone.
+3. **Colour the root black** (a recolouring may have reached it).
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The walk down and the recolourings going up are each `O(log n)`; an insert rotates at most twice.
+
+## When to use it
+
+- **Sorted maps and sets** in standard libraries: Java's `TreeMap`, C++'s `std::map` and Linux's scheduler use red-black trees.
+- **Many inserts and deletes:** they rotate less than AVL trees, at the cost of being a little taller.
+
+## Watch out
+
+- The colours are bookkeeping, not data: two red-black trees with the same keys can be coloured differently.
+- Red and black are told apart by shape here too: a black node is filled, a red one has a double ring.
+
+<TryIt preset="red-black" />

@@ -1,0 +1,30 @@
+Eine topologische Ordnung zählt die Knoten eines gerichteten Graphen so auf, dass jede Kante nach vorn zeigt: Gibt es eine Kante von `u` nach `v`, kommt `u` vor `v`.
+
+## Die Idee
+
+Der Algorithmus von Kahn baut die Ordnung von vorn auf. Ein Knoten ohne eingehende Kanten kann sicher zuerst kommen, denn nichts muss vor ihm stehen. Entferne ihn, und manche Knoten verlieren ihre letzte eingehende Kante. Die können als Nächstes kommen.
+
+## So funktioniert es
+
+1. **Zähle** die eingehenden Kanten jedes Knotens, seinen Eingangsgrad.
+2. **Reihe** jeden Knoten mit Eingangsgrad `0` **ein**.
+3. **Solange die Warteschlange nicht leer ist**, einen Knoten `u` entnehmen und an die Ordnung anhängen.
+4. **Für jede Kante** von `u` nach `v` diese entfernen: Den Eingangsgrad von `v` um eins senken. Erreicht er `0`, ist `v` **bereit** und wird eingereiht.
+5. Hat es jeder Knoten in die Ordnung geschafft, ist sie eine topologische Ordnung.
+
+## Aufwand
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+## Wann sie passt
+
+- **Abhängigkeiten**: Build-Schritte, Kursvoraussetzungen, Tabellenformeln, Aufgabenplanung. Alles, wo manches vor anderem geschehen muss.
+- **Zyklen erkennen**: Ein gerichteter Graph hat genau dann eine topologische Ordnung, wenn er keinen Zyklus hat.
+
+## Vorsicht
+
+- **Ein Zyklus hält sie auf.** In einem Zyklus wartet jeder Knoten auf einen anderen, also erreicht keiner je Eingangsgrad `0`. Die Warteschlange läuft vorzeitig leer. Die übrigen Knoten liegen auf einem Zyklus oder dahinter, und Graphed markiert sie im letzten Schritt.
+- Eine Ordnung ist meist nicht eindeutig. Welcher bereite Knoten zuerst kommt, ist eine Wahl; Graphed nimmt sie nach Beschriftung.
+- Ungerichtete Graphen haben keine topologische Ordnung; der Algorithmus braucht gerichtete Kanten.
+
+<TryIt preset="weighted-directed" />

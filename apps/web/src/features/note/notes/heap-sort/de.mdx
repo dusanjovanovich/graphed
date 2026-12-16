@@ -1,0 +1,30 @@
+Heapsort sortiert ein Array an Ort und Stelle in `O(n log n)`: Heapify, dann immer wieder die Wurzel herausnehmen und jede in die Stelle legen, die der schrumpfende Heap am Ende freigibt.
+
+## Die Idee
+
+Nach Heapify steht der Schlüssel, der zuerst kommt, an der Wurzel. Tausche ihn mit dem letzten Element des Heaps: Der Schlüssel der Wurzel steht jetzt am Ende, wo er hingehört, und der Heap ist ein Element kürzer. Das hochgerückte Element sinkt an seinen Platz, wie nach jedem Entnehmen, und an der Wurzel steht wieder der nächste Schlüssel, der zuerst kommt.
+
+Das wiederholt sich, bis der Heap leer ist. Der sortierte Teil wächst vom Ende des Arrays her, also sortiert ein **Min-Heap** das **größte zuerst** und ein **Max-Heap** das **kleinste zuerst**.
+
+## So funktioniert es
+
+1. **Heapify** auf dem Array.
+2. **Solange** der Heap Elemente hat: die Wurzel mit dem letzten Element des Heaps tauschen, das den Heap verlässt, und die neue Wurzel absinken lassen.
+
+## Aufwand
+
+<Complexity time="O(n log n)" space="O(1)" />
+
+Heapify kostet `O(n)`; jede der `n` Entnahmen sinkt höchstens `log n` Ebenen. Kein zweites Array: Heap und sortierter Teil teilen sich eines.
+
+## Wann man es nimmt
+
+- **Garantiert `O(n log n)`** ohne zusätzlichen Speicher, wo man Quicksorts schlechtesten Fall nicht riskieren kann.
+- **Die `k` Besten aus vielen:** nach `k` Runden aufhören.
+
+## Vorsicht
+
+- Es ist nicht stabil: Gleiche Schlüssel können die Plätze tauschen.
+- Es springt im Array umher und ist deshalb auf großen Arrays oft langsamer als Quicksort oder Mergesort.
+
+<TryIt preset="shuffled" />

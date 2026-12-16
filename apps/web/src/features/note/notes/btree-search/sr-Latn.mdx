@@ -1,0 +1,34 @@
+B-stablo drži mnogo ključeva u svakom čvoru, pa je nisko i široko: pretraga znači nekoliko koraka naniže, a svaki bira pravo dete prema sortiranim ključevima čvora.
+
+## Ideja
+
+Čvor B-stabla reda `m` drži do `m − 1` ključeva redom i, ako nije list, jedno dete više nego ključeva. Dete između dva ključa drži sve između njih. Zato je u čvoru prvi ključ koji nije manji od `k` ili baš `k`, ili `k` može biti samo ispod deteta neposredno pre njega.
+
+Svaki list je na istoj dubini, a svaki čvor (osim korena) je bar dopola pun. To drži visinu blizu `log_m n`: sa 100 ključeva po čvoru, tri nivoa drže milion ključeva. Baze podataka i sistemi datoteka koriste B-stabla jer je svaki čvor jedno čitanje sa diska.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Počni** od korena.
+2. **U čvoru** nađi prvi ključ koji nije manji od `k`. Ako je to `k`: nađen.
+3. **List** bez `k`: nije u stablu.
+4. **Inače** siđi do deteta neposredno pre tog ključa i ponovi.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Oko `log_m n` nivoa, svaki sa najviše `m − 1` poređenja (ili `log m` uz binarnu pretragu u čvoru).
+
+## Kada se koristi
+
+- **Indeksi** u bazama podataka i sistemima datoteka, gde je čvor jedan pročitan blok.
+- **Sortirani skupovi i mape** u memoriji, gde široki čvorovi dobro koriste keš.
+
+## Pazi
+
+- B-stablo reda 3 je 2-3 stablo: svaki čvor ima dvoje ili troje dece.
+- Pretraga nikad ne menja stablo; ubacivanje i brisanje ga drže u balansu deljenjem, pozajmljivanjem i spajanjem.
+
+<TryIt preset="two-three" />

@@ -1,0 +1,30 @@
+Hip sortiranje sortira niz na licu mesta za `O(n log n)`: napravi hip, pa iznova vadi koren i stavljaj svaki na mesto koje hip, dok se smanjuje, oslobađa na kraju.
+
+## Ideja
+
+Posle pravljenja hipa, ključ koji dolazi prvi je u korenu. Zameni ga sa poslednjim elementom hipa: ključ iz korena je sada na kraju, gde mu je mesto, a hip je kraći za jedan element. Element koji se popeo tone na svoje mesto, kao posle svakog vađenja, i u korenu je opet sledeći ključ koji dolazi prvi.
+
+Ponavlja se dok hip ne ostane prazan. Sortirani deo raste od kraja niza, pa **min-hip** sortira **od najvećeg**, a **maks-hip** **od najmanjeg**.
+
+## Kako radi
+
+1. **Napravi hip** od niza.
+2. **Dok** hip ima elemenata: zameni koren sa poslednjim elementom hipa, koji napušta hip, i spusti novi koren.
+
+## Cena
+
+<Complexity time="O(n log n)" space="O(1)" />
+
+Pravljenje hipa je `O(n)`; svako od `n` vađenja tone najviše `log n` nivoa. Nema drugog niza: hip i sortirani deo dele jedan.
+
+## Kada se koristi
+
+- **Zagarantovano `O(n log n)`** bez dodatne memorije, gde se ne sme rizikovati najgori slučaj quicksorta.
+- **`k` najboljih od mnogo:** stani posle `k` krugova.
+
+## Pazi
+
+- Nije stabilno: jednaki ključevi mogu da zamene mesta.
+- Skače po nizu, pa je na velikim nizovima u praksi često sporije od quicksorta ili merge sorta.
+
+<TryIt preset="shuffled" />

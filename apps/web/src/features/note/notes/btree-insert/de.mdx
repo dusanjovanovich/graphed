@@ -1,0 +1,33 @@
+Einfügen in einen B-Baum geschieht immer in einem Blatt. Wird ein Knoten über seine Grenze voll, **teilt** er sich, und sein mittlerer Schlüssel geht hinauf in den Elternknoten: Der Baum wächst oben, nie unten, also bleibt jedes Blatt auf derselben Tiefe.
+
+## Die Idee
+
+Ein Knoten eines B-Baums der Ordnung `m` hält höchstens `m − 1` Schlüssel. Ein neuer Schlüssel kommt der Reihe nach in das Blatt, in dem eine Suche nach ihm endet. Hält dieses Blatt nun `m` Schlüssel, teilt es sich um seinen mittleren Schlüssel: Die Schlüssel davor bleiben, die danach kommen in einen neuen Knoten daneben, und der mittlere Schlüssel geht hinauf in den Elternknoten, zwischen die beiden.
+
+Der Elternknoten kann seinerseits überlaufen und sich ebenfalls teilen, und so weiter nach oben. Teilt sich die Wurzel, wird ihr mittlerer Schlüssel eine neue Wurzel darüber: Nur so wird ein B-Baum höher.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Hinab** zum Blatt, in das der Schlüssel gehört. Schon da: überspringen.
+2. **Einsetzen,** der Reihe nach, in dieses Blatt.
+3. **Solange ein Knoten `m` Schlüssel hält:** um den mittleren Schlüssel teilen; der geht hinauf in den Elternknoten (eine neue Wurzel, wenn es keinen gibt).
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Der Weg hinab und das Teilen auf dem Rückweg sind beide `O(log_m n)` Ebenen.
+
+## Wann man es nimmt
+
+- **Datenbanken und Dateisysteme:** Einfügen berührt wenige Blöcke, und der Baum braucht nie einen Durchgang zum Ausgleichen.
+- **Sortierte Daten in Massen laden:** Schlüssel, die der Reihe nach kommen, füllen die Blätter ganz rechts und teilen sie sauber.
+
+## Vorsicht
+
+- Teilen schiebt Schlüssel **nach oben**: Ein B-Baum wächst von der Wurzel her, anders als ein Suchbaum, der an seinen Blättern wächst.
+- Bei gerader Anzahl ist es eine Wahl, welche Hälfte den zusätzlichen Schlüssel behält; hier die linke.
+
+<TryIt preset="two-three" />

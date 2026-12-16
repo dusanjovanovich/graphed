@@ -1,0 +1,45 @@
+Du baust Union-Find, einen Wald disjunkter Mengen in Arrays: Jedes Element zeigt auf einen Elternknoten, und jede Menge ist ein Baum, dessen Wurzel die Menge benennt. Ein Header, keine Container der STL. Diese Seite zeigt die Arrays und das Finden mit Pfadkompression; die Vereinigung nach Rang ist deine. Die Kommentare im Header sind serbisch; der Code liest sich in jeder Sprache gleich.
+
+<CopyStarter />
+
+## Die Arrays
+
+Die Elemente sind die Zahlen `0` bis `size - 1`, also können sie Arrays direkt indizieren. `parent[x]` ist das Element über `x`; eine Wurzel ist ihr eigener Elternknoten. `rank[x]` ist eine obere Schranke für die Höhe des Baums unter `x`.
+
+<Code file="disjointTree.h" section="class" lines="6-10" />
+
+`main_parent` hält die Wurzel jedes Elements, sobald die Mengen bestimmt sind, um sie als Komponenten eines Graphen zu zeigen: `findMainParents` füllt es und zählt die Mengen, eine je Element, das seine eigene Wurzel ist. Die Klasse lässt sich auch aus einem Graphen bauen; deshalb kommt der Graph-Header der Sammlung mit.
+
+Am Anfang ist jedes Element eine eigene Menge: sein eigener Elternknoten, mit Rang 0.
+
+<Code file="disjointTree.h" section="make-set" />
+
+## Die Algorithmen
+
+<AlgorithmHeading id="uf-find" />
+
+Finden folgt den Elternknoten bis zur Wurzel. Auf dem Rückweg lässt es jedes passierte Element direkt auf die Wurzel zeigen, also braucht das nächste Finden von jedem von ihnen einen Schritt. Das ist Pfadkompression.
+
+<Code file="disjointTree.h" section="uf-find" />
+
+Die Zuweisung `parent[x] = Find(parent[x])` erledigt beides: Der rekursive Aufruf findet die Wurzel, und das Speichern macht den Weg flach. Ein Wert außerhalb des Bereichs ergibt `-2`.
+
+<RunLink id="uf-find" />
+
+## Du bist dran
+
+Das lässt die Vorlage für dich offen, `starters/disjoint-sets/disjointTree.h` in der Sammlung. Fülle sie aus, führe `make check-starter-disjoint-sets` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche die Elternknoten nach denselben Vereinigungen mit Graphed.
+
+<CopyStarter />
+
+<AlgorithmHeading id="uf-union" />
+
+Schreibe `Union(x, y)`: Finde beide Wurzeln und häng, wenn sie verschieden sind, die eine unter die andere. Werte außerhalb des Bereichs und zwei Elemente derselben Menge ändern nichts. Vereinigung nach Rang hängt die Wurzel mit dem kleineren Rang unter die andere. Bei gleichem Rang kommt die Wurzel von `x` unter die von `y`, und diese bekommt einen Rang mehr, wie in Graphed; dieselben Paare ergeben also dieselben Elternknoten.
+
+Tipp: Nur Wurzeln ändern sich. Setze nie `parent[x]` für ein `x`, das keine Wurzel ist, sonst schneidest du es von den anderen Mitgliedern seiner Menge ab.
+
+<RunLink id="uf-union" />
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

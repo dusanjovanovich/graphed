@@ -1,0 +1,32 @@
+Nalaženje skupa elementa znači penjanje od njega do korena stabla. Sažimanje puta čini da se penjanje isplati: na povratku svaki prođeni element se usmeri pravo na koren.
+
+## Ideja
+
+Koren imenuje skup, pa je nalaženje šetnja uz roditelje dok jedan ne pokaže nikud. U visokom stablu ta šetnja može biti duga.
+
+Ali kad je koren poznat, svaki element na putu može da pokazuje pravo na njega. Ostaju u istom skupu; samo im se put skraćuje. Sledeće nalaženje od bilo kog od njih, ili od nečeg ispod njih, stiže do vrha u jednom koraku.
+
+## Kako radi
+
+Za svaki element `x`:
+
+1. **Penji se** od `x` uz roditelje dok jedan nema roditelja: to je koren.
+2. **Sažmi:** usmeri svaki element na putu pravo na koren.
+
+## Cena
+
+<Complexity time="O(α(n))" space="O(1)" />
+
+Uz uniju po rangu, sažimanje spušta cenu po operaciji na inverznu Akermanovu funkciju `α(n)`, koja je najviše 4 za svaki ulaz koji staje u svemir.
+
+## Kada se koristi
+
+- **Pri svakom nalaženju** u uniji-nalaženju: ne košta ništa više, a skraćuje kasnija nalaženja.
+- **Kruskalov algoritam** i drugi poslovi povezanosti sa mnogo upita.
+
+## Pazi
+
+- Sažimanje menja roditelje, ne skupove: dva elementa su u istom skupu tačno kad su bila i pre.
+- Rekurzivno sažimanje može prepuniti stek na veoma visokom stablu; petlja ovde ne može.
+
+<TryIt preset="chain" />

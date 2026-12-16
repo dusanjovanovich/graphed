@@ -1,0 +1,71 @@
+You'll build a d-ary heap in a plain array: min or max, with any number of children per node. There are no nodes and no pointers; a node's children and parent are found by arithmetic on its index. This page shows the two sift steps and the two operations built on them; heapify and heap sort are yours.
+
+<CopyStarter />
+
+## The array
+
+The heap is an array filled from index 0 with no gaps. The children of the node at `i` are at `d * i + 1` to `d * i + d`, and its parent is at `(i - 1) / d`. With `d = 2` that is the usual binary heap.
+
+<Code file="heapTree.h" section="class" lines="134-141" />
+
+The rule the heap keeps: no node comes after its parent. In a min-heap that means no child is smaller than its parent, so the smallest key is always at index 0. `isMin` picks the direction, and `comesFirst` compares two keys that way.
+
+## Sifting
+
+Every operation breaks the rule in one place and then repairs it by moving one item up or down a path. Sift up swaps an item with its parent while it comes first.
+
+<Code file="heapTree.h" section="sift" lines="105-115" />
+
+Sift down swaps an item with its best child, the one that comes first of all of them, while that child comes before it.
+
+<Code file="heapTree.h" section="sift" lines="117-131" />
+
+Swapping with the best child, not just any smaller one, is what keeps the rule between the children too.
+
+## The algorithms
+
+Insert and extract are members of `dHeap`. Each is a few lines, because the sift steps do the work.
+
+<AlgorithmHeading id="heap-insert" />
+
+The new key goes into the first free slot, at the end of the array, and rises past every parent it comes before.
+
+<Code file="heapTree.h" section="heap-insert" />
+
+<RunLink id="heap-insert" />
+
+<AlgorithmHeading id="heap-extract" />
+
+The root is the answer. The last item takes its place, which keeps the array without gaps, and sinks back down.
+
+<Code file="heapTree.h" section="heap-extract" />
+
+Each walks at most one path between the root and a leaf, about `log_d n` levels.
+
+<RunLink id="heap-extract" />
+
+## Your turn
+
+These are free functions in `heapAlgorithms.h`, left for you in the starter, the collection's `starters/trees/heapAlgorithms.h`. Fill it in, run `make check-starter-trees` (or `ctest -L starters` for every starter), and compare the array with Graphed's on the same keys. That check also runs the other starters in `trees/`, the binary trees' and the B-tree's, so read the result of `test_heapAlgorithms`.
+
+<CopyStarter />
+
+<AlgorithmHeading id="heapify" />
+
+Write `heapify`: turn any array into a heap in place. Sift down every parent, from the last one back to the root.
+
+Hint: the last parent is the parent of the last item, `(n - 2) / d`. Leaves need nothing: each is a heap of one already.
+
+<RunLink id="heapify" />
+
+<AlgorithmHeading id="heap-sort" />
+
+Write `heapSort`. Heapify the array, then again and again swap the root with the last item of the heap, shrink the heap by one and sift the new root down. The sorted part grows from the end.
+
+Hint: a min-heap leaves the array largest first, a max-heap smallest first. Check both.
+
+<RunLink id="heap-sort" />
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. It also keeps the binary min-heap this one grew from, counting from index 1.

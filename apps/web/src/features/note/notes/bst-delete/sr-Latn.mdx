@@ -1,0 +1,32 @@
+Brisanje iz stabla pretrage prvo nađe ključ, pa popuni rupu koju ostavlja na jedan od tri načina, zavisno od toga koliko dece čvor ima.
+
+## Ideja
+
+**Pravilo stabla pretrage** mora i posle da važi. Čvor bez dece može jednostavno da ode. Čvor sa jednim detetom može da zameni to dete, čije je celo podstablo ionako bilo na pravoj strani svega iznad. Čvoru sa **dvoje** dece treba ključ veći od svega levo i manji od svega desno: **sledeći veći ključ**, krajnji levi čvor njegovog desnog podstabla.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Potraži** ga. Nije tu: nema šta da se radi.
+2. **Nema dece:** ukloni čvor.
+3. **Jedno dete:** dete se penje na mesto čvora.
+4. **Dvoje dece:** idi jednom desno, pa levo koliko god možeš da nađeš sledeći veći ključ. Kopiraj ga u čvor, pa ukloni taj čvor, koji nema levo dete, pa spada u slučaj 2 ili 3.
+
+## Cena
+
+<Complexity time="O(h)" space="O(1)" />
+
+Pretraga i put do sledećeg većeg ključa zajedno silaze najviše jednom putanjom: visina stabla.
+
+## Kada se koristi
+
+- **Održavanje sortiranog skupa** dok ključevi dolaze i odlaze.
+- **Razumevanje uravnoteženih stabala:** brisanje kod AVL i crveno-crnih stabala počinje baš ovako, pa onda popravlja ravnotežu.
+
+## Pazi
+
+- U slučaju sa dvoje dece u čvor ulazi drugi ključ: ko drži stari čvor, sad vidi drugi ključ.
+- Ako se uvek uzima sledeći veći ključ, stablo se posle mnogo brisanja polako naginje ulevo; neke verzije naizmenično uzimaju sledeći manji.
+
+<TryIt preset="bst" />

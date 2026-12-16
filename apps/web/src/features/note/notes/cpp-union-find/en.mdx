@@ -1,0 +1,45 @@
+You'll build union-find, a disjoint-set forest kept in arrays: every element points at a parent, and each set is a tree whose root names the set. One header, no STL containers. This page shows the arrays and find with path compression; union by rank is yours. The header's comments are in Serbian; the code reads the same in any language.
+
+<CopyStarter />
+
+## The arrays
+
+Elements are the numbers `0` to `size - 1`, so they can index arrays directly. `parent[x]` is the element above `x`; a root is its own parent. `rank[x]` is an upper bound on the height of the tree under `x`.
+
+<Code file="disjointTree.h" section="class" lines="6-10" />
+
+`main_parent` keeps each element's root once the sets are worked out, for showing them as a graph's components: `findMainParents` fills it and counts the sets, one per element that is its own root. The class can also be built from a graph, which is why the collection's graph header comes along with it.
+
+At the start every element is a set of its own: its own parent, with rank 0.
+
+<Code file="disjointTree.h" section="make-set" />
+
+## The algorithms
+
+<AlgorithmHeading id="uf-find" />
+
+Find follows parents up to the root. On the way back it points every element it passed straight at the root, so the next find from any of them takes one step. That is path compression.
+
+<Code file="disjointTree.h" section="uf-find" />
+
+The assignment `parent[x] = Find(parent[x])` does both jobs: the recursive call finds the root, and storing it flattens the path. A value outside the range gives `-2`.
+
+<RunLink id="uf-find" />
+
+## Your turn
+
+This is left for you in the starter, the collection's `starters/disjoint-sets/disjointTree.h`. Fill it in, run `make check-starter-disjoint-sets` (or `ctest -L starters` for every starter), and compare the parents with Graphed's after the same unions.
+
+<CopyStarter />
+
+<AlgorithmHeading id="uf-union" />
+
+Write `Union(x, y)`: find both roots and, if they differ, hang one under the other. Values out of range and two elements of one set change nothing. Union by rank hangs the root with the smaller rank under the other one. When the ranks are equal, `x`'s root goes under `y`'s, which gains one rank, as Graphed does it, so the same pairs give the same parents.
+
+Hint: only roots change. Never set `parent[x]` for an `x` that isn't a root, or you cut it off from its set's other members.
+
+<RunLink id="uf-union" />
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. Graphed's own notes on each algorithm explain the idea behind the code.

@@ -1,0 +1,60 @@
+/*
+ * Visualization tokens: nodes and edges, per theme. Separate from the
+ * core contract (themes/*.css) so the design system can be reused
+ * without them; tokens.ts lists them as vizTokens.
+ */
+:root,
+:root[data-theme='dark'] {
+  /* dark discs with the label inside, firm rings; red selection */
+  --node: var(--ink-900);
+  --node-ring: var(--ink-500);
+  --node-foreground: var(--ink-200);
+  --node-on-role: var(--ink-1000);
+  --node-selected: var(--red-500);
+  --node-current: var(--flame-500);
+  --node-frontier: var(--amber-400);
+  --node-visited: var(--pink-400);
+  --node-done: var(--ink-500);
+  /* a red-black tree's colours: red with an inner ring, black solid */
+  --node-red: var(--red-600);
+  --node-on-red: var(--ink-0);
+  --node-black: var(--ink-1000);
+  --node-on-black: var(--ink-100);
+  --edge: var(--ink-500);
+  --edge-active: var(--flame-500);
+  --edge-tree: var(--violet-400);
+  --edge-rejected: var(--ink-500);
+  /* edges in a node role's color, and the rejected node ring in the
+     rejected edge's: named for what they color */
+  --edge-frontier: var(--node-frontier);
+  --edge-visited: var(--node-visited);
+  --edge-selected: var(--node-selected);
+  --node-rejected: var(--edge-rejected);
+}
+
+:root[data-theme='light'] {
+  --node: var(--ink-0);
+  --node-ring: var(--ink-500);
+  --node-foreground: var(--ink-800);
+  --node-on-role: var(--ink-1000);
+  --node-selected: var(--red-600);
+  --node-current: var(--flame-600);
+  --node-frontier: var(--amber-700);
+  --node-visited: var(--pink-600);
+  --node-done: var(--ink-500);
+  /* a red-black tree's colours: red with an inner ring, black solid */
+  --node-red: var(--red-700);
+  --node-on-red: var(--ink-0);
+  --node-black: var(--ink-900);
+  --node-on-black: var(--ink-0);
+  --edge: var(--ink-500);
+  --edge-active: var(--flame-600);
+  --edge-tree: var(--violet-600);
+  --edge-rejected: var(--ink-500);
+  /* edges in a node role's color, and the rejected node ring in the
+     rejected edge's: named for what they color */
+  --edge-frontier: var(--node-frontier);
+  --edge-visited: var(--node-visited);
+  --edge-selected: var(--node-selected);
+  --node-rejected: var(--edge-rejected);
+}

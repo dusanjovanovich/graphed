@@ -1,0 +1,97 @@
+Napravićeš graf od povezanih listi: listu čvorova i, za svaki čvor, listu grana koje iz njega izlaze. Svaki čvor i svaka grana se alociraju ručno, bez STL kontejnera, a sve je šablon samo u zaglavlju, nad vrednošću čvora i težinom grane. Ova strana pokazuje jezgro i četiri algoritma; ostalo pišeš ti.
+
+<CopyStarter />
+
+## Čvorovi i grane
+
+Čvor drži svoju vrednost, pokazivač na sledeći čvor u listi grafa i `adj`, prvu od svojih grana. `status` je prostor za beleške algoritama: oznaka „viđen“ u pretrazi, indeks u nizu kod Dajkstre.
+
+<Code file="linkedGraph.h" section="node" lines="10-17" />
+
+Grana pokazuje na čvor do kog vodi i na sledeću granu iste liste. Njena težina je bilo koji tip sa `+` i `<`.
+
+<Code file="linkedGraph.h" section="edge" lines="43-48" />
+
+## Dodavanje grane
+
+Obe liste čuvaju redosled kojim je nešto dodato, pa nova grana ide na kraj liste svog čvora. Taj redosled je bitan: svaki algoritam obilazi susede čvora njime, i zato ih Graphed obilazi redom kojim su grane nacrtane.
+
+<Code file="linkedGraph.h" section="add" lines="157-174" />
+
+`addNode` je isti prolaz duž liste čvorova. Neusmeren graf se čuva kao usmeren, sa svakom granom dodatom u oba smera.
+
+## Algoritmi
+
+Algoritmi su slobodni šabloni funkcija u `graphAlgorithms.h`, odvojeni od klase, kao što STL drži svoje algoritme odvojeno od kontejnera. Koriste samo javni deo grafa: dve liste, `findNode` i `numberOfNodes`.
+
+<AlgorithmHeading id="bfs" />
+
+Red drži čvorove koji su pronađeni, a još nisu istraženi. Čvor se označava kad uđe u red, ne kad izađe, pa u red ulazi jednom.
+
+<Code file="graphAlgorithms.h" section="bfs" lines="47-63" />
+
+`Queue` je običan red u nizu iz `Queues.h`, veličine broja čvorova, jer nijedan čvor ne ulazi dvaput.
+
+<RunLink id="bfs" />
+
+<AlgorithmHeading id="dijkstra" />
+
+Dajkstra utvrđuje čvorove redom po udaljenosti od početka. Svaki čvor dobija indeks (svoj `status`), pa udaljenosti stoje u nizovima, a red sa prioritetom daje najbliži još neutvrđen čvor.
+
+<Code file="graphAlgorithms.h" section="dijkstra" lines="274-296" />
+
+`if` u petlji po granama je relaksacija: kraći put do `v` preko `u` zamenjuje stari. Ponovni `push` za `v` spušta mu prioritet na licu mesta; to radi `push` samog reda (decrease-key).
+
+<RunLink id="dijkstra" />
+
+<AlgorithmHeading id="prim" />
+
+Prim je Dajkstra sa jednom izmenom: prioritet čvora je težina najlakše grane od stabla do njega, a ne udaljenost od početka. `best` drži tu težinu, a `parent` čvor stabla na drugom kraju grane.
+
+<Code file="graphAlgorithms.h" section="prim" lines="335-357" />
+
+Čvor ulazi u stablo kad izađe iz reda, sa granom koja ga je dovela, u oba smera, jer je i stablo neusmereno.
+
+<RunLink id="prim" />
+
+<AlgorithmHeading id="kruskal" />
+
+Kruskal uzima grane od najlakše i zadržava svaku koja spaja dva različita stabla. Pre ove petlje funkcija skupi svaku granu jednom i sortira ih po težini sortiranjem spajanjem (`sortEdgesByWeight`), koje je stabilno, pa jednake težine zadržavaju redosled; `disjointSet` je union-find nad indeksima čvorova.
+
+<Code file="graphAlgorithms.h" section="kruskal" lines="500-510" />
+
+`Union` vraća `false` kad su oba kraja već u istom stablu, a to je baš grana koja bi zatvorila ciklus.
+
+<RunLink id="kruskal" />
+
+## Na tebi je red
+
+Ovo ti početni kod ostavlja da napišeš, `starters/graphs/` u zbirci (dugme kopira obe datoteke, svaku ispod reda koji kaže gde ide). Popuni ih, pokreni `make check-starter-graphs` (ili `ctest -L starters` za sve početne kodove) i uporedi sa Graphed-om na istom grafu.
+
+<CopyStarter />
+
+<AlgorithmHeading id="dfs" />
+
+Napiši `dfs`. Postavi svaki `status` na 0, pa od početnog čvora: označi ga, upiši ga u `order` i nastavi isto od svakog još neoznačenog suseda, redom iz liste grana. Vrati koliko si čvorova upisao, 0 kad početnog čvora nema u grafu.
+
+Savet: rekurzija je stek, pa napiši pomoćnu funkciju koja poseti jedan čvor i poziva samu sebe. Redosled koji upisuješ je preorder, redosled kojim se do čvorova prvi put stiže.
+
+<RunLink id="dfs" />
+
+<AlgorithmHeading id="topo" />
+
+Dovrši `topologicalSort`, Kanov algoritam. Početni kod u `status` broji ulazne grane svakog čvora i stavlja u red čvorove bez njih. Napiši petlju: izvadi čvor, upiši ga u `order` i smanji brojač svakog čvora na koji pokazuju njegove grane; svaki koji stigne do 0 ide u red.
+
+Savet: broj koji vraćaš je dojava ciklusa. Manje od `numberOfNodes()` znači da ciklus postoji: izostavljeni čvorovi su na njemu ili iza njega.
+
+<RunLink id="topo" />
+
+### Brisanje čvora
+
+Napiši `deleteNode`. Izvadi čvor iz liste čvorova, oslobodi njegove grane, ukloni grane koje pokazuju na njega i vrati da li ga je bilo.
+
+Savet: prvi čvor liste nema prethodnika koji bi se prevezao, pa njega obradi posebno. `deleteEdgeToNode` već uklanja grane ka čvoru. Proveri sa `showAll()` pre i posle.
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

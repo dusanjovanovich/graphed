@@ -1,0 +1,31 @@
+Ändert sich ein Wert des Arrays, baut ein Segmentbaum nicht neu: Nur Knoten, deren Bereiche diesen Index enthalten, können sich ändern, und sie liegen auf einem Weg von seinem Blatt hinauf zur Wurzel.
+
+## Die Idee
+
+Jeder Knoten umfasst einen Bereich, und nur die Bereiche, die Index `i` enthalten, halten etwas, das von ihm abhängt: sein Blatt, dessen Elternknoten und so weiter hinauf. Das ist ein Knoten pro Ebene.
+
+Also den neuen Wert ins Blatt setzen, dann zurück hinaufgehen und jeden Knoten aus seinen zwei Kindern neu berechnen. Jeder andere Knoten behält seinen Wert.
+
+## So funktioniert es
+
+1. **Den Wert** im Blatt von Index `i` setzen.
+2. **Hinauf:** Jeden Knoten auf dem Weg aus seinen zwei Hälften neu berechnen.
+3. **An der Wurzel** ist die Antwort für das ganze Array aktuell.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Ein Knoten pro Ebene, `log n` Ebenen.
+
+## Wann man es nimmt
+
+- **Live-Daten:** Preise, Punkte oder Zählungen, die sich ändern, während weiter Fragen kommen.
+- **Zusammen mit Bereichsabfragen,** beide in `O(log n)`, wo ein bloßes Array Abfragen langsam beantwortet und Präfixsummen sich langsam ändern.
+
+## Vorsicht
+
+- Einen ganzen Bereich auf einmal zu ändern braucht verzögerte Weitergabe: Knoten halten eine ausstehende Änderung für ihre Kinder.
+- Änderung und Abfragen müssen dieselbe Operation nutzen: Ein Summenbaum kann keine Minimumfragen beantworten.
+
+<TryIt preset="six" />

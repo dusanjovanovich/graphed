@@ -1,0 +1,35 @@
+Ein AVL-Baum ist ein Suchbaum, der sich selbst niedrig hält: Nach jedem Einfügen geht er zurück nach oben, und wo eine Seite zwei Ebenen höher geworden ist als die andere, **rotiert** er den Baum zurück ins Gleichgewicht.
+
+## Die Idee
+
+Ein Suchbaum ist nur so schnell, wie er niedrig ist, und Schlüssel, die sortiert ankommen, ergeben eine Kette. AVL-Bäume fügen eine Regel hinzu: An jedem Knoten unterscheiden sich die Höhen der beiden Teilbäume um **höchstens eins**. Der Unterschied (rechte Höhe minus linke) ist die **Balance** des Knotens, als Abzeichen gezeigt: `−1`, `0` oder `+1`.
+
+Ein Einfügen ändert nur die Höhen auf seinem Weg, also können nur diese Knoten die Regel verletzen, und nur, indem sie `±2` erreichen. Eine **Rotation** behebt das: Das Kind auf der schweren Seite rückt an die Stelle des Knotens, und der Knoten wird sein Kind. Die Schlüssel bleiben in Ordnung; nur die Form ändert sich.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Einfügen** wie im Suchbaum: hinab bis zur leeren Stelle.
+2. **Zurück hinauf** zur Wurzel. Bei jedem Knoten seine Balance bestimmen.
+3. **Eine Balance von ±2:** zur leichteren Seite rotieren.
+   - Das schwere Kind neigt **in dieselbe Richtung** (links-links, rechts-rechts): eine Rotation.
+   - Es neigt **andersherum** (links-rechts, rechts-links): erst das Kind rotieren, dann den Knoten.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Die Regel hält die Höhe unter etwa `1,44 log₂ n`, also brauchen der Weg hinab, der Weg zurück und die Rotationen zusammen `O(log n)`. Nach einem Einfügen muss höchstens eine Stelle rotiert werden (ein- oder zweimal).
+
+## Wann man es nimmt
+
+- **Suchen, die schnell bleiben müssen,** in welcher Reihenfolge die Schlüssel auch kommen.
+- **Mengen und Maps, die viel gelesen werden:** AVL-Bäume sind etwas niedriger als Rot-Schwarz-Bäume, Suchen also etwas schneller.
+
+## Vorsicht
+
+- Jeder Knoten braucht seine gespeicherte Höhe (oder Balance); diese Ansicht rechnet sie unterwegs aus.
+- Rotationen ändern, wer wessen Elternknoten ist, nie die Reihenfolge der Schlüssel: Ein In-Order-Durchlauf liest sich davor und danach gleich.
+
+<TryIt preset="avl" />

@@ -1,0 +1,34 @@
+Pretraga u širinu istražuje graf u prstenovima: prvo početni čvor, zatim svaki čvor udaljen jednu granu, zatim svaki čvor udaljen dve grane i tako dalje.
+
+## Ideja
+
+BFS drži **red** čvorova koje je pronašao, a još nije istražio. Pošto red radi po principu „prvi unutra, prvi napolje“, čvorovi se istražuju redom kojim su pronađeni, pa bliži čvorovi uvek dolaze pre daljih.
+
+## Kako radi
+
+1. **Stavi početni čvor u red** i označi ga kao posećen.
+2. **Dok red nije prazan**, uzmi čvor `u` sa početka reda.
+3. **Za svakog suseda** `v` čvora `u`: ako je `v` već posećen, preskoči ga. Inače ga označi kao posećen, zapamti `u` kao njegovog roditelja i stavi ga u red.
+4. Kada se red isprazni, posećen je svaki čvor do kog se može stići od početka.
+
+Označavanje čvora kad _ulazi_ u red, a ne kad izlazi, sprečava da uđe u red dvaput.
+
+## Cena
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+Svaki dostižan čvor ulazi u red jednom, a svaka grana se gleda jednom sa svakog kraja.
+
+## Kada je koristiti
+
+- **Najmanje grana.** U netežinskom grafu roditelji koje BFS beleži čine najkraće puteve: praćenje roditelja unazad od bilo kog čvora daje put sa najmanjim mogućim brojem grana.
+- **Nivoi.** Sve što je organizovano u slojevima: prijatelji prijatelja, najmanji broj poteza u zagonetki, čvorovi na najviše `k` koraka.
+- **Povezanost.** Do kojih čvorova se uopšte može stići i da li je graf u jednom komadu.
+
+## Pazi
+
+- U **težinskom** grafu put sa najmanje grana nije najjeftiniji. Tada koristi Dijkstrin algoritam.
+- BFS vidi samo komponentu početnog čvora. Čvorovi do kojih ne stigne ostaju neposećeni; pokreni ga ponovo od nekog od njih da istražiš ostatak.
+- Na širokim grafovima red može odjednom da drži veliki deo grafa.
+
+<TryIt />

@@ -1,0 +1,33 @@
+Ubacivanje reči u prefiksno stablo prati njena slova od korena dokle ih stablo već ima, dodaje čvor za svako slovo koga nema i označava poslednji čvor kao kraj reči.
+
+## Ideja
+
+Stablo drži svaku reč kao put slova od korena. Nova reč koja počinje kao postojeće koristi njihov put: nove čvorove traže samo slova posle zajedničkog početka.
+
+Ako je reč prefiks postojeće, „te“ u stablo sa „tea“, ne dodaje se nijedan čvor: njen čvor postoji, nova je samo oznaka kraja.
+
+## Kako radi
+
+Za svaku reč:
+
+1. **Prati** njena slova od korena dok ih stablo ima.
+2. **Dodaj** čvor za svako preostalo slovo, svaki kao dete prethodnog.
+3. **Označi** poslednji čvor: ovde se završava reč.
+
+## Cena
+
+<Complexity time="O(L)" space="O(L)" />
+
+`L` slova za praćenje i najviše `L` novih čvorova.
+
+## Kada se koristi
+
+- **Pravljenje rečnika** reč po reč, za pretragu i dopunjavanje.
+- **Brojanje reči ili prefiksa,** brojačem u svakom čvoru umesto oznake.
+
+## Pazi
+
+- Ubacivanje reči koja već postoji ne menja ništa.
+- Brisanje je obrnuto: skini oznaku kraja, pa uklanjaj čvorove odozdo dok nemaju decu ni oznaku.
+
+<TryIt preset="tea" />

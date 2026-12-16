@@ -1,0 +1,35 @@
+Brisanje iz crveno-crnog stabla počinje kao brisanje iz stabla pretrage. Uklanjanje crvenog čvora ne krši nijedno pravilo; uklanjanje crnog ostavlja svaku putanju kroz njegovo mesto **bez jedne crne**, a ostatak algoritma tu crnu nadoknađuje.
+
+## Ideja
+
+Mesto koje je izgubilo crnu (čvor koji se popeo na to mesto, ili samo prazno mesto) ovde zovemo **kratko**. Ako je crveno, prosto postaje crno i ništa ne nedostaje. Ako je crno, crna mora doći sa strane njegovog **brata**, koja na svakoj putanji ima jednu crnu više od kratke strane.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Obriši** ga kao u stablu pretrage. Kod dvoje dece odlazi čvor sledećeg većeg ključa.
+2. **Otišao je crveni čvor:** gotovo.
+3. **Otišao je crni čvor:** dok je kratko mesto crno i nije koren, pogledaj njegovog brata:
+   - **Brat je crven:** rotiraj ga nagore i zameni boje sa roditeljem. Kratko mesto sad ima crnog brata; nastavi.
+   - **Brat je crn, bez crvenog deteta:** oboji brata u crveno. Sad obema stranama roditelja nedostaje crna, pa je **roditelj** kratak: idi nagore.
+   - **Samo je bliži sinovac crven** (bratovo dete na kratkoj strani): rotiraj ga na bratovo mesto i zameni im boje, da dalji sinovac bude crven.
+   - **Dalji sinovac je crven:** rotiraj brata na roditeljevo mesto, daj mu roditeljevu boju, a roditelja i daljeg sinovca oboji u crno. Crna je vraćena; gotovo.
+4. **Crveno kratko mesto** postaje crno.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Kratko mesto ide samo nagore, pa se petlja izvrši najviše onoliko puta koliko je stablo visoko; brisanje rotira najviše triput.
+
+## Kada se koristi
+
+- **Sortirane mape i skupovi** koji se smanjuju koliko i rastu, uz zagarantovano `O(log n)` po izmeni.
+
+## Pazi
+
+- Ponavlja se samo slučaj crnog brata sa crnom decom; svaki drugi se završava u najviše još dva koraka.
+- Prazno mesto se računa kao crno, pa kad ode list, njegovo prazno mesto je kratko.
+
+<TryIt preset="red-black" />

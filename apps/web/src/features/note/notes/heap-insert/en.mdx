@@ -1,0 +1,33 @@
+A heap keeps the key that comes first at its root: the smallest in a min-heap, the largest in a max-heap. Inserting puts the new key at the end of the array and lets it **rise** until its parent comes before it.
+
+## The idea
+
+A heap is an array read as a tree: item `i`'s children are items `d·i + 1` to `d·i + d` (two of them in a binary heap), so the tree is always as full as it can be, level by level, and needs no pointers. The **heap order** asks only that every parent comes before its children, not that siblings are sorted.
+
+A new key goes in the one place that keeps the tree full: the end of the array, the next free slot on the bottom level. Only the path from there to the root can now be out of order, so the key swaps with its parent while it comes first.
+
+## How it works
+
+For each key:
+
+1. **Append** it to the array.
+2. **While** it comes before its parent: swap them.
+3. It stops when its parent comes first, or at the root.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The tree is about `log_d n` levels tall, and the key rises at most that far. Wider heaps (`d = 3, 4`) are shorter, so inserts are cheaper.
+
+## When to use it
+
+- **Priority queues:** schedulers, event simulations, Dijkstra's and Prim's frontiers.
+- **The best few of a stream:** keep a heap of the `k` best so far.
+
+## Watch out
+
+- A heap isn't sorted: only the root is known to come first. The array `1 5 2 9 6` is a valid min-heap.
+- Equal keys stay where they land: a key rises only while it comes strictly first.
+
+<TryIt preset="min-heap" />

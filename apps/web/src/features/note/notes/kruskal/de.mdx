@@ -1,0 +1,35 @@
+Der Algorithmus von Kruskal baut einen minimalen Spannbaum, indem er die günstigsten Kanten zuerst nimmt und jede Kante überspringt, die einen Zyklus schließen würde.
+
+## Die Idee
+
+Beginne mit jedem Knoten für sich: einem Wald aus Bäumen mit je einem Knoten. Gehe die Kanten von der leichtesten zur schwersten durch. Eine Kante zwischen zwei verschiedenen Bäumen verbindet sie, und zwar auf die günstigste Art, also behalte sie. Eine Kante innerhalb eines Baums würde einen Zyklus schließen, also überspringe sie.
+
+## So funktioniert es
+
+1. **Sortiere** die Kanten nach Gewicht und lege jeden Knoten in eine eigene Menge.
+2. **Für jede Kante** `u`–`v`, die leichteste zuerst:
+3. **Liegen `u` und `v` in verschiedenen Mengen**, die Kante zum Baum hinzufügen und die beiden Mengen **vereinigen**.
+4. **Sonst überspringen**: `u` und `v` sind schon verbunden, die Kante würde einen Zyklus schließen.
+5. Nach der letzten Kante bilden die behaltenen Kanten einen minimalen Spannwald: einen Baum pro Komponente.
+
+Die Mengen stecken in einer **Union-Find**-Struktur, die „gleiche Menge?“ beantwortet und Mengen in fast konstanter Zeit vereinigt.
+
+## Aufwand
+
+<Complexity time="O(E log E)" space="O(V)" />
+
+Das Sortieren der Kanten überwiegt; die Arbeit für Union-Find ist fast linear.
+
+## Wann er passt
+
+- **Dünne Graphen**, oder wenn die Kanten ohnehin als Liste vorliegen.
+- **Nicht zusammenhängende Graphen**: Es entsteht ein Spannwald, ein Baum pro Komponente.
+- **Clustering**: Hört man vor den letzten Vereinigungen auf, bleiben Gruppen naher Knoten übrig.
+
+## Vorsicht
+
+- Er braucht einen **ungerichteten** Graphen.
+- Schleifen und die schwerere von zwei parallelen Kanten werden immer übersprungen: Sie können keine zwei verschiedenen Bäume verbinden.
+- Gleichstände können in beliebiger Reihenfolge aufgelöst werden. Das Gesamtgewicht ist in jedem Fall gleich.
+
+<TryIt preset="weighted" />

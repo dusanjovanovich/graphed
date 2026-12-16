@@ -1,0 +1,35 @@
+An AVL tree is a search tree that keeps itself short: after each insert it walks back up, and wherever one side has grown two levels taller than the other, it **rotates** the tree back into balance.
+
+## The idea
+
+A search tree is only as fast as it is tall, and keys that arrive in order make a chain. AVL trees add one rule: at every node, the heights of the two subtrees differ by **at most one**. The difference (right height minus left) is the node's **balance**, shown as a badge: `−1`, `0` or `+1`.
+
+An insert can only change the heights on the path it took, so only those nodes can break the rule, and only by reaching `±2`. A **rotation** fixes it: the child on the heavy side moves up into the node's place and the node becomes its child. The keys stay in order; only the shape changes.
+
+## How it works
+
+For each key:
+
+1. **Insert** it as in a search tree: walk down and put it in the empty slot.
+2. **Walk back up** to the root. At each node, work out its balance.
+3. **A balance of ±2:** rotate toward the lighter side.
+   - The heavy child leans the **same way** (left-left, right-right): one rotation.
+   - It leans the **other way** (left-right, right-left): rotate the child first, then the node.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The rule keeps the height below about `1.44 log₂ n`, so the walk down, the walk back up and the rotations together take `O(log n)`. After an insert, at most one place needs rotating (once or twice).
+
+## When to use it
+
+- **Lookups that must stay fast** whatever order the keys arrive in.
+- **Read-heavy sets and maps:** AVL trees are a little shorter than red-black trees, so searches are a little faster.
+
+## Watch out
+
+- Each node needs its height (or balance) stored; this view works it out as it goes.
+- Rotations change who is whose parent, never the order of the keys: an in-order walk reads the same before and after.
+
+<TryIt preset="avl" />

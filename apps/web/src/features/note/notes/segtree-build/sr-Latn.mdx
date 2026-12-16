@@ -1,0 +1,31 @@
+Stablo segmenata odgovara na pitanja o bilo kom opsegu niza (njegov zbir, najmanja, najveća vrednost) u nekoliko koraka, tako što unapred drži odgovore za mnoge opsege.
+
+## Ideja
+
+Koren pokriva ceo niz. Svaki čvor deli svoj opseg na pola i daje svaku polovinu detetu, sve do listova koji pokrivaju po jedan indeks. Svaki čvor drži odgovor za svoj opseg: zbir, minimum ili maksimum, za šta je već stablo.
+
+Odgovor čvora dolazi iz odgovora njegove dece: zbir dva zbira, manji od dva minimuma. Zato se stablo gradi odozdo: prvo listovi, pa svaki čvor čim su mu obe polovine gotove.
+
+## Kako radi
+
+1. **Čvor nad jednim indeksom** drži vrednost tog indeksa.
+2. **Svaki drugi čvor:** napravi levu polovinu, napravi desnu polovinu, pa spoji njihove vrednosti.
+3. **Kreni od korena,** nad svim indeksima.
+
+## Cena
+
+<Complexity time="O(n)" space="O(n)" />
+
+`n` listova i `n − 1` čvorova iznad njih, svaki napravljen jednom iz dva druga.
+
+## Kada se koristi
+
+- **Mnogo pitanja o opsezima** nad nizom koji se i menja: zbirovi u prozoru, najniža cena u periodu.
+- **Sve što se spaja kao zbir:** operacija treba samo da bude asocijativna (NZD, proizvodi, brojanja).
+
+## Pazi
+
+- Kad se čuva kao niz, deca čvora `k` su `2k` i `2k + 1`; za `n` vrednosti niz traži do `4n` mesta.
+- Stablo segmenata se isplati kad se vrednosti menjaju između pitanja; za nepromenljiv niz, prefiksni zbirovi odgovaraju jeftinije.
+
+<TryIt preset="six" />

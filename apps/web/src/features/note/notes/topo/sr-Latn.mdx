@@ -1,0 +1,30 @@
+Topološki redosled navodi čvorove usmerenog grafa tako da svaka grana pokazuje unapred: ako postoji grana od `u` do `v`, onda `u` dolazi pre `v`.
+
+## Ideja
+
+Kanov algoritam gradi redosled od početka. Čvor bez ulaznih grana sigurno može da ide prvi, jer ništa ne mora da bude pre njega. Ukloni ga, i neki čvorovi mogu da izgube svoju poslednju ulaznu granu. Oni mogu da idu sledeći.
+
+## Kako radi
+
+1. **Prebroj** ulazne grane svakog čvora, njegov ulazni stepen.
+2. **Stavi u red** svaki čvor čiji je ulazni stepen `0`.
+3. **Dok red nije prazan**, uzmi čvor `u` i dodaj ga na kraj redosleda.
+4. **Za svaku granu** od `u` do `v`, ukloni je: smanji ulazni stepen čvora `v` za jedan. Ako dođe do `0`, `v` je **spreman**, pa ga stavi u red.
+5. Ako je svaki čvor ušao u redosled, to je topološki redosled.
+
+## Cena
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+## Kada ga koristiti
+
+- **Zavisnosti**: koraci izgradnje, preduslovi kurseva, formule u tabelama, raspoređivanje zadataka. Sve gde se neke stvari moraju desiti pre drugih.
+- **Otkrivanje ciklusa**: usmereni graf ima topološki redosled tačno onda kada nema ciklus.
+
+## Pazi
+
+- **Ciklus ga zaustavlja.** U ciklusu svaki čvor čeka neki drugi, pa nijedan nikad ne dođe do ulaznog stepena `0`. Red se isprazni pre vremena. Preostali čvorovi su na ciklusu ili iza njega, i Graphed ih označava u poslednjem koraku.
+- Redosled obično nije jedinstven. Koji spreman čvor ide prvi je stvar izbora; Graphed ih uzima po oznaci.
+- Neusmereni grafovi nemaju topološki redosled; algoritmu trebaju usmerene grane.
+
+<TryIt preset="weighted-directed" />

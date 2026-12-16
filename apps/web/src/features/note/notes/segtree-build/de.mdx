@@ -1,0 +1,31 @@
+Ein Segmentbaum beantwortet Fragen über jeden Bereich eines Arrays (seine Summe, sein Kleinstes, sein Größtes) in wenigen Schritten, indem er die Antwort für viele Bereiche im Voraus bereithält.
+
+## Die Idee
+
+Die Wurzel umfasst das ganze Array. Jeder Knoten teilt seinen Bereich in der Mitte und gibt jede Hälfte einem Kind, bis hinab zu Blättern über je einen Index. Jeder Knoten hält die Antwort für seinen eigenen Bereich: die Summe, das Minimum oder das Maximum, je nachdem, wofür der Baum ist.
+
+Die Antwort eines Knotens kommt aus denen seiner Kinder: die Summe zweier Summen, das kleinere zweier Minima. Also wird der Baum von unten gebaut: erst die Blätter, dann jeder Knoten, sobald beide Hälften fertig sind.
+
+## So funktioniert es
+
+1. **Ein Knoten über einen Index** hält dessen Wert.
+2. **Jeder andere Knoten:** seine linke Hälfte bauen, seine rechte Hälfte bauen, dann ihre Werte verbinden.
+3. **An der Wurzel beginnen,** über allen Indizes.
+
+## Aufwand
+
+<Complexity time="O(n)" space="O(n)" />
+
+`n` Blätter und `n − 1` Knoten darüber, jeder einmal aus zwei anderen gebaut.
+
+## Wann man es nimmt
+
+- **Viele Bereichsfragen** an ein Array, das sich auch ändert: Summen über ein Fenster, der niedrigste Preis in einem Zeitraum.
+- **Alles, was sich wie eine Summe verbindet:** Die Operation muss nur assoziativ sein (ggT, Produkte, Zählungen).
+
+## Vorsicht
+
+- Als Array gespeichert sind die Kinder von Knoten `k` die `2k` und `2k + 1`; für `n` Werte braucht das Array bis zu `4n` Plätze.
+- Ein Segmentbaum lohnt sich, wenn sich Werte zwischen den Fragen ändern; für ein festes Array beantworten Präfixsummen Summen günstiger.
+
+<TryIt preset="six" />

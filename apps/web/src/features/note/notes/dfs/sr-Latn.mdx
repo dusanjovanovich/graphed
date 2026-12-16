@@ -1,0 +1,35 @@
+Pretraga u dubinu prati jedan put dokle god može, zatim se vraća do poslednjeg mesta sa neistraženim izborom i pokušava njega.
+
+## Ideja
+
+DFS je prirodno **rekurzivan**: da bi istražio čvor, označi ga, pa potpuno istraži svakog neposećenog suseda pre nego što pređe na sledećeg. Stek poziva pamti gde se treba vratiti. (Sopstveni stek radi isto bez rekurzije.)
+
+## Kako radi
+
+1. **Pozovi** `DFS(u)` za početni čvor.
+2. **Označi** `u` kao posećen.
+3. **Za svakog suseda** `v` čvora `u`: ako je `v` posećen, preskoči ga; inače postavi `u` za njegovog roditelja i **rekurzivno** pozovi `DFS(v)`.
+4. Kada su svi susedi gotovi, **vrati se pozivaocu**, koji nastavlja sa svojim sledećim susedom.
+
+Redosled kojim se čvorovi prvi put označavaju je _redosled otkrivanja_; redosled kojim se vraćaju je _redosled završavanja_.
+
+## Cena
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+Prostor je dubina rekurzije, a ona je na dugačkom putu ceo graf.
+
+## Kada je koristiti
+
+- **Ciklusi.** Ako u usmerenom grafu naiđeš na čvor koji je još na steku poziva, postoji ciklus.
+- **Redosledi.** Obrnut redosled završavanja je topološki redosled DAG-a.
+- **Struktura.** Mostovi, artikulacione tačke i jako povezane komponente svi se grade na DFS-u.
+- **Lavirinti i zagonetke**, kada je dovoljan _neki_ put, a ne najkraći.
+
+## Pazi
+
+- Putevi koje DFS nađe nisu najkraći putevi.
+- Duboki grafovi mogu da preliju stek poziva u rekurzivnom kodu; za veoma velike ulaze koristi sopstveni stek.
+- Kao i BFS, istražuje samo komponentu početnog čvora.
+
+<TryIt />

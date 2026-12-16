@@ -1,0 +1,32 @@
+Die Menge eines Elements zu finden heißt, von ihm zur Wurzel seines Baums hinaufzusteigen. Pfadkompression lässt sich den Aufstieg bezahlt machen: Auf dem Rückweg zeigt jedes passierte Element direkt auf die Wurzel.
+
+## Die Idee
+
+Die Wurzel benennt die Menge, also ist Finden ein Gang die Eltern hinauf, bis einer nirgendwohin zeigt. In einem hohen Baum kann dieser Gang lang sein.
+
+Ist die Wurzel aber bekannt, kann jedes Element auf dem Weg direkt auf sie zeigen. Sie bleiben in derselben Menge; nur ihr Weg wird kürzer. Das nächste Finden von einem von ihnen, oder von etwas darunter, braucht einen Schritt bis oben.
+
+## So funktioniert es
+
+Für jedes Element `x`:
+
+1. **Hinaufsteigen** von `x` über die Eltern, bis einer keinen Elternknoten hat: Das ist die Wurzel.
+2. **Komprimieren:** Jedes Element auf dem Weg direkt auf die Wurzel zeigen lassen.
+
+## Aufwand
+
+<Complexity time="O(α(n))" space="O(1)" />
+
+Mit Vereinigung nach Rang drückt die Kompression die Kosten je Operation auf die inverse Ackermann-Funktion `α(n)`, die für jede Eingabe, die ins Universum passt, höchstens 4 ist.
+
+## Wann man es nimmt
+
+- **Bei jedem Finden** in Union-Find: Es kostet nichts extra und hält spätere Suchen kurz.
+- **Kruskals Algorithmus** und andere Zusammenhangsfragen mit vielen Anfragen.
+
+## Vorsicht
+
+- Kompression ändert Eltern, nicht Mengen: Zwei Elemente sind genau dann in einer Menge, wenn sie es vorher waren.
+- Rekursiv umgesetzt kann die Kompression bei einem sehr hohen Baum den Stack sprengen; die Schleife hier nicht.
+
+<TryIt preset="chain" />

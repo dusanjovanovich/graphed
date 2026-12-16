@@ -1,0 +1,57 @@
+You'll build a Huffman code: a binary tree whose leaves are the letters of a text, with frequent letters near the root and rare ones deep down. A letter's code is its path from the root, so frequent letters get short codes. Two headers, no STL containers. This page shows the node, the queue and building the tree; encoding and decoding are yours.
+
+<CopyStarter />
+
+## The node
+
+A leaf holds a letter and how often it occurs. An inner node holds no letter, only the sum of its two subtrees' counts.
+
+<Code file="huffmanTree.h" section="node" lines="11-16" />
+
+The second constructor makes an inner node from two trees. Its count is theirs added up, so the root's count is the length of the text.
+
+<Code file="huffmanTree.h" section="node" lines="24-29" />
+
+## The queue
+
+Building the tree means taking the two smallest trees again and again. `huffmanQueue` is a priority queue kept as a sorted array: `enqueue` walks back from the end and moves every larger count one place back to make room.
+
+<Code file="huffmanTree.h" section="queue" lines="76-86" />
+
+The `>` (not `>=`) puts a tree behind all the trees with the same count. Equal counts leave in the order they came, so the same text always gives the same tree.
+
+## The algorithms
+
+<AlgorithmHeading id="huffman-build" />
+
+Count the letters, queue one leaf per letter, then join the two smallest trees under a new node until one tree is left. The first one out goes on the left.
+
+<Code file="huffman.h" section="huffman-build" lines="11-33" />
+
+`k` different letters make `k` leaves and `k - 1` joined trees. The queue never reuses a slot it has given out, so it needs room for `2 * k`.
+
+<RunLink id="huffman-build" />
+
+## Your turn
+
+These are left for you in the starter, the collection's `starters/compression/huffman.h`. Fill it in, run `make check-starter-compression` (or `ctest -L starters` for every starter), and compare your codes with Graphed's on the same text.
+
+<CopyStarter />
+
+<AlgorithmHeading id="huffman-encode" />
+
+Write `huffmanEncode`: the text with each letter written as its code, one string of `0`s and `1`s. The starter keeps `assignCodes`, which walks the tree and gives every leaf its path in `codes`, left a `0` and right a `1`.
+
+Hint: `codes[(unsigned char)letter]` is a letter's code. A text with only one distinct letter still gets a one-bit code.
+
+<RunLink id="huffman-encode" />
+
+### Decode
+
+Write `huffmanDecode`: read the bits from the root down, left on `0` and right on `1`. Each leaf you reach is a letter; write it and start again from the root.
+
+Hint: no code is the start of another (each ends at a leaf), so you never need to look ahead. Check that decoding the encoded text gives the text back.
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. Graphed's own notes on each algorithm explain the idea behind the code.

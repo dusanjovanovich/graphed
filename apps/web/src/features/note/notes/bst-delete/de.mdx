@@ -1,0 +1,32 @@
+Löschen aus einem Suchbaum findet zuerst den Schlüssel und schließt dann die Lücke auf eine von drei Arten, je nachdem, wie viele Kinder der Knoten hat.
+
+## Die Idee
+
+Die **Suchbaum-Regel** muss danach weiter gelten. Ein Knoten ohne Kinder kann einfach gehen. Ein Knoten mit einem Kind kann durch dieses Kind ersetzt werden, dessen ganzer Teilbaum ohnehin auf der richtigen Seite von allem darüber lag. Ein Knoten mit **zwei** Kindern braucht einen Schlüssel, der größer ist als alles links und kleiner als alles rechts: den **nächstgrößeren Schlüssel**, den Knoten ganz links in seinem rechten Teilbaum.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Suche** ihn. Nicht da: nichts zu tun.
+2. **Keine Kinder:** den Knoten entfernen.
+3. **Ein Kind:** Das Kind rückt an die Stelle des Knotens.
+4. **Zwei Kinder:** einmal nach rechts, dann so weit wie möglich nach links, um den nächstgrößeren Schlüssel zu finden. Ihn in den Knoten kopieren und dann diesen Knoten entfernen, der kein linkes Kind hat, also unter Fall 2 oder 3 fällt.
+
+## Kosten
+
+<Complexity time="O(h)" space="O(1)" />
+
+Die Suche und der Weg zum nächstgrößeren Schlüssel gehen zusammen höchstens einen Pfad hinab: die Höhe des Baums.
+
+## Wann man es nimmt
+
+- **Eine sortierte Menge pflegen,** während Schlüssel kommen und gehen.
+- **Ausgeglichene Bäume verstehen:** Löschen bei AVL- und Rot-Schwarz-Bäumen beginnt genau so und repariert dann das Gleichgewicht.
+
+## Vorsicht
+
+- Im Fall mit zwei Kindern wandert ein anderer Schlüssel in den Knoten: Wer den alten Knoten festhält, sieht nun einen anderen Schlüssel.
+- Immer den nächstgrößeren Schlüssel zu nehmen, kippt einen Baum nach vielen Löschungen langsam nach links; manche Varianten wechseln mit dem nächstkleineren ab.
+
+<TryIt preset="bst" />

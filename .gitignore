@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# monorepo
+.turbo
+coverage
+.lighthouseci
+storybook-static
+
+# Playwright
+test-results
+playwright-report
+
+# i18n: compiled message functions and generated Serbian Cyrillic
+apps/web/src/paraglide
+**/messages/sr-Cyrl.json
+**/notes/*/sr-Cyrl.mdx
+
+# local working notes
+/plans/
+
+# deploys: wrangler's local state. Deploy credentials are never in a file
+# here.
+.wrangler
+deploy-out
+.dev.vars
+.env*.local
+.env
+!apps/web/.env

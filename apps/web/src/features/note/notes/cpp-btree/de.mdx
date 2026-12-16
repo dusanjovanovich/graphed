@@ -1,0 +1,71 @@
+Du baust einen B-Baum der Ordnung `m`: Knoten mit mehreren sortierten Schlüsseln und einem Kind mehr als Schlüsseln. Er ist ein reines Header-Template über den Schlüsseltyp, ohne Container der STL, und Suchen, Einfügen und Löschen sind Methoden des Baums. Diese Seite zeigt den Knoten, das Suchen und das Einfügen mit seiner Teilung; das Löschen ist deins.
+
+<CopyStarter />
+
+## Der Knoten
+
+Ein Knoten hält seine Schlüssel in einem sortierten Array und seine Kinder in einem zweiten. `children[i]` hält die Schlüssel zwischen `keys[i - 1]` und `keys[i]`.
+
+<Code file="bTree.h" section="node" lines="12-18" />
+
+Ein Knoten hält höchstens `m - 1` Schlüssel, aber die Arrays haben Platz für einen mehr. Einfügen setzt den überzähligen Schlüssel zuerst ein und teilt den Knoten danach, das hält den Code einfach.
+
+Jede Suche in einem Knoten beginnt mit derselben Frage: Wohin gehört dieser Schlüssel? `findIndex` beantwortet sie mit dem ersten Schlüssel, der nicht kleiner ist als der gefragte.
+
+<Code file="bTree.h" section="node" lines="37-43" />
+
+Ein lineares Durchsuchen reicht hier: Ein Knoten hat eine Handvoll Schlüssel. Eine binäre Suche ginge auch.
+
+## Die Algorithmen
+
+<AlgorithmHeading id="btree-search" />
+
+Die Suche fragt jeden Knoten nach `findIndex`. Entweder steht der Schlüssel genau dort, oder er kann nur unter dem Kind direkt vor dem ersten größeren Schlüssel liegen.
+
+<Code file="bTree.h" section="btree-search" lines="105-118" />
+
+<RunLink id="btree-search" />
+
+<AlgorithmHeading id="btree-insert" />
+
+Ein neuer Schlüssel kommt immer in ein Blatt. Hat dieses Blatt danach `m` Schlüssel, teilt es sich: Der mittlere Schlüssel steigt in den Elternknoten, und die Schlüssel danach ziehen in einen neuen rechten Knoten.
+
+<Code file="bTree.h" section="split" />
+
+Der mittlere Schlüssel kommt über `middle` zurück, eine Referenz, und der neue Knoten ist der Rückgabewert. Einfügen selbst steigt rekursiv bis zum Blatt hinab und behandelt eine Teilung auf dem Weg zurück, die wiederum den Elternknoten füllen und auch ihn teilen kann.
+
+<Code file="bTree.h" section="btree-insert" />
+
+Erreicht die Teilung die Wurzel, kommt eine neue Wurzel obendrauf, mit den beiden Hälften darunter. Nur so wird ein B-Baum höher, und deshalb bleibt jedes Blatt auf derselben Ebene.
+
+<RunLink id="btree-insert" />
+
+## Du bist dran
+
+Das Löschen lässt die Vorlage für dich offen, `starters/trees/bTree.h` in der Sammlung, in drei Schritten. Fülle sie aus, führe `make check-starter-trees` aus (oder `ctest -L starters` für alle Vorlagen) und gib den Baum nach jedem Löschen mit `print()` aus, um ihn mit Graphed zu vergleichen. Diese Prüfung testet auch die anderen Vorlagen in `trees/`, die der Binärbäume und des Heaps; achte also auf das Ergebnis von `test_bTree`.
+
+<CopyStarter />
+
+### Vom Geschwister leihen
+
+Schreibe `borrowFromLeft` und `borrowFromRight`. Ein Kind mit zu wenigen Schlüsseln nimmt den Trennschlüssel aus dem Elternknoten über ihm, und der nächstgelegene Schlüssel des Geschwisters steigt auf und ersetzt den Trennschlüssel.
+
+Tipp: In einem inneren Knoten wandert das nächstgelegene Kind des Geschwisters mit seinem Schlüssel hinüber.
+
+### Zwei Kinder verschmelzen
+
+Schreibe `merge`: Das Kind an `i + 1` schließt sich dem Kind an `i` an, und der Trennschlüssel zwischen ihnen kommt aus dem Elternknoten herunter.
+
+Tipp: `removeAt` auf dem Elternknoten nimmt den Trennschlüssel und den Zeiger auf das rechte Kind zusammen heraus. Gib dieses Kind danach frei.
+
+<AlgorithmHeading id="btree-delete" />
+
+Schreibe `deleteFrom` und `fixChild`. Ein Schlüssel in einem Blatt wird einfach entfernt. Ein Schlüssel in einem inneren Knoten wird durch seinen Vorgänger ersetzt, den größten Schlüssel unter dem Kind davor, der dann dort entfernt wird. Auf dem Weg zurück leiht oder verschmilzt `fixChild` überall, wo ein Kind mit weniger als `minKeys()` Schlüsseln zurückblieb.
+
+Tipp: Nach jedem rekursiven Aufruf repariert `fixChild(node, i)` das Kind, durch das er ging. `deleteKey`, das die Vorlage behält, macht das einzige Kind der Wurzel zur neuen Wurzel, wenn die Wurzel ohne Schlüssel bleibt: So wird der Baum niedriger.
+
+<RunLink id="btree-delete" />
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

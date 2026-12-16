@@ -1,0 +1,63 @@
+/*
+ * Dark theme (the default). Defines the whole semantic contract; see
+ * tokens.ts for the list and the contract test that enforces it.
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* layers: frame < canvas < panes < flyouts */
+  /* behind a modal dialog or sheet: dims what it covers */
+  --scrim: oklch(0 0 0 / 10%);
+  --surface-1: var(--ink-1000);
+  --canvas: oklch(0.165 0.03 290);
+  --canvas-dot: var(--ink-750);
+  --surface-2: var(--ink-900);
+  --surface-3: var(--ink-850);
+  --topbar: var(--ink-1000);
+  --topbar-foreground: var(--ink-50);
+  --topbar-hover: color-mix(in oklch, var(--ink-50) 7%, transparent);
+
+  --foreground: var(--ink-50);
+  --muted-foreground: var(--ink-350);
+  --border-subtle: var(--ink-800);
+  --border-strong: var(--ink-500);
+
+  /* interaction ladder for neutral controls. Hover and pressed are state
+     layers: a wash of the text color over whatever surface is below, so a
+     hover looks the same on a pane, a menu and the canvas */
+  --hover: color-mix(in oklch, var(--ink-50) 7%, transparent);
+  --pressed: color-mix(in oklch, var(--ink-50) 11%, transparent);
+  --selected: var(--violet-950);
+  --selected-foreground: var(--violet-200);
+  --indicator: var(--violet-400);
+
+  --primary: var(--flame-500);
+  --primary-hover: var(--flame-400);
+  --primary-pressed: var(--flame-600);
+  --primary-foreground: var(--ink-1000);
+  --ring: var(--violet-400);
+
+  /* accents for display text (the landing page's headings): one per role
+     color, as text on the frame and the canvas */
+  --accent-violet: var(--violet-300);
+  --accent-flame: var(--flame-400);
+  --accent-amber: var(--amber-400);
+  --accent-pink: var(--pink-300);
+
+  /* code: the UI's hues pale enough to read as text on the frame, the
+     panes and a current line. Words that shape the code in violet, calls
+     in flame, types in amber, literals in pink, the rest in ink */
+  --code-keyword: var(--violet-300);
+  --code-type: var(--amber-300);
+  --code-function: var(--flame-300);
+  --code-string: var(--pink-300);
+  --code-number: var(--pink-300);
+  --code-comment: var(--ink-400);
+  --code-preprocessor: var(--violet-400);
+  --code-operator: var(--ink-200);
+
+  --destructive: var(--red-400);
+  --success: var(--green-400);
+  --warning: var(--amber-400);
+}

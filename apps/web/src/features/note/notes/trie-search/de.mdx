@@ -1,0 +1,34 @@
+Ein Trie speichert Wörter Buchstabe für Buchstabe: Jeder Knoten ist ein Präfix, und jede Verbindung fügt einen Buchstaben hinzu. Darin zu suchen vergleicht nie ganze Wörter, es folgt nur Buchstaben.
+
+## Die Idee
+
+Die Wurzel steht für das leere Präfix. Ihre Kinder sind die ersten Buchstaben der Wörter, deren Kinder die zweiten und so weiter, also ist jedes Wort ein Weg von der Wurzel hinab. Wörter mit gleichem Anfang teilen den Anfang ihres Weges.
+
+Nicht jeder Knoten ist ein Wort: „te“ liegt auf dem Weg zu „tea“ und „ten“, ohne eines zu sein. Deshalb trägt ein Knoten eine Markierung, wenn dort ein Wort endet.
+
+## So funktioniert es
+
+Für jedes Wort:
+
+1. **An der Wurzel** beginnen.
+2. **Der Verbindung** für jeden Buchstaben der Reihe nach folgen.
+3. **Ein Buchstabe ohne Verbindung:** Das Wort ist nicht da.
+4. **Beim letzten Buchstaben:** gefunden, wenn an diesem Knoten ein Wort endet, nicht gefunden, wenn er nur ein Präfix ist.
+
+## Aufwand
+
+<Complexity time="O(L)" space="O(1)" />
+
+`L` ist die Länge des Wortes. Die Zeit hängt nicht davon ab, wie viele Wörter der Trie hält, nur davon, wie lang das gesuchte ist.
+
+## Wann man es nimmt
+
+- **Wörterbücher und Rechtschreibprüfung,** wo viele Wörter ihren Anfang teilen.
+- **Autovervollständigung,** denn alles unter einem Knoten beginnt mit seinem Präfix.
+
+## Vorsicht
+
+- Den letzten Buchstaben zu erreichen reicht nicht: Die Endmarkierung prüfen, sonst zählte „te“ als Wort.
+- Ein Trie mit einer Verbindung für jeden Buchstaben an jedem Knoten braucht viel Speicher; in einer Map gehaltene Verbindungen kosten nur, was da ist.
+
+<TryIt preset="tea" />

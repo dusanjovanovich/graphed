@@ -1,0 +1,35 @@
+Kruskalov algoritam gradi minimalno razapinjuće stablo tako što prvo uzima najjeftinije grane i preskače svaku granu koja bi zatvorila ciklus.
+
+## Ideja
+
+Počni sa svakim čvorom zasebno: šumom stabala od po jednog čvora. Prođi kroz grane od najlakše do najteže. Grana između dva različita stabla ih spaja, i to na najjeftiniji način, pa je zadrži. Grana unutar jednog stabla bi zatvorila ciklus, pa je preskoči.
+
+## Kako radi
+
+1. **Sortiraj** grane po težini i stavi svaki čvor u poseban skup.
+2. **Za svaku granu** `u`–`v`, prvo najlakšu:
+3. **Ako su `u` i `v` u različitim skupovima**, dodaj granu u stablo i **spoji** ta dva skupa.
+4. **Inače je preskoči**: `u` i `v` su već povezani, pa bi zatvorila ciklus.
+5. Posle poslednje grane, zadržane grane čine minimalnu razapinjuću šumu: jedno stablo po komponenti.
+
+Skupovi se drže u strukturi **union-find**, koja odgovara na pitanje „isti skup?“ i spaja skupove u skoro konstantnom vremenu.
+
+## Cena
+
+<Complexity time="O(E log E)" space="O(V)" />
+
+Sortiranje grana preovlađuje; posao za union-find je skoro linearan.
+
+## Kada ga koristiti
+
+- **Retki grafovi**, ili kada grane ionako stižu kao lista.
+- **Nepovezani grafovi**: dobija se razapinjuća šuma, jedno stablo po komponenti.
+- **Klasterovanje**: ako staneš pre poslednjih spajanja, ostaju grupe bliskih čvorova.
+
+## Pazi
+
+- Treba mu **neusmeren** graf.
+- Petlje i teža od dve paralelne grane se uvek preskaču: ne mogu da spoje dva različita stabla.
+- Jednake težine mogu da se razreše bilo kojim redom. Ukupna težina je u svakom slučaju ista.
+
+<TryIt preset="weighted" />

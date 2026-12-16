@@ -1,0 +1,32 @@
+A post-order traversal visits a node after everything under it: the whole left subtree, then the whole right subtree, then the node.
+
+## The idea
+
+Of the three things done at each node (walk left, walk right, output the node), post-order outputs the node **last**. So every child comes before its parent, and the root comes out at the very end.
+
+## How it works
+
+1. **Start** at the root.
+2. **Go left** and finish the whole left subtree.
+3. **Go right** and finish the right subtree.
+4. **Output** the node.
+5. **Return** to the parent.
+
+## Cost
+
+<Complexity time="O(n)" space="O(h)" />
+
+Each node is output once; the stack is as deep as the tree is tall.
+
+## When to use it
+
+- **Deleting a tree:** free the children before the parent that points at them.
+- **Adding up from the leaves:** a subtree's size, height or total needs its children's first.
+- **Postfix notation:** an expression tree in post-order reads `3 4 5 * +`, ready for a stack calculator.
+
+## Watch out
+
+- The root is output last, so a post-order stream can't be used before it ends.
+- As with every recursive walk, a very deep tree needs an explicit stack.
+
+<TryIt preset="bst" />

@@ -1,0 +1,57 @@
+{
+  "id": "/graph/build",
+  "name": "Graphed",
+  "short_name": "Graphed",
+  "description": "Build a graph, a tree, a heap, a B-tree, a trie, a Huffman code, a union-find or a segment tree, and step through 34 algorithms on them, forwards and backwards, with the code in sync.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/graph/build",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0916",
+  "theme_color": "#0b0916",
+  "categories": ["education", "developer", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Build a graph",
+      "url": "/graph/build"
+    },
+    {
+      "name": "Run BFS",
+      "url": "/graph/run/bfs"
+    },
+    {
+      "name": "Learn Dijkstra",
+      "url": "/graph/learn/dijkstra"
+    }
+  ],
+  "display_override": ["window-controls-overlay", "standalone"],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
+}

@@ -1,0 +1,71 @@
+Du baust einen d-ären Heap in einem einfachen Array: Min oder Max, mit beliebig vielen Kindern pro Knoten. Es gibt keine Knotenobjekte und keine Zeiger; Kinder und Elternknoten eines Knotens ergeben sich durch Rechnen mit seinem Index. Diese Seite zeigt die beiden Sift-Schritte und die zwei Operationen darauf; Heapify und Heapsort sind deine.
+
+<CopyStarter />
+
+## Das Array
+
+Der Heap ist ein Array, von Index 0 an ohne Lücken gefüllt. Die Kinder des Knotens an `i` liegen an `d * i + 1` bis `d * i + d`, sein Elternknoten an `(i - 1) / d`. Mit `d = 2` ist das der übliche binäre Heap.
+
+<Code file="heapTree.h" section="class" lines="134-141" />
+
+Die Regel, die der Heap hält: Kein Knoten kommt nach seinem Elternknoten. In einem Min-Heap heißt das, kein Kind ist kleiner als sein Elternknoten, also steht der kleinste Schlüssel immer an Index 0. `isMin` wählt die Richtung, und `comesFirst` vergleicht zwei Schlüssel in ihr.
+
+## Sift-up und Sift-down
+
+Jede Operation verletzt die Regel an einer Stelle und repariert sie, indem sie ein Element einen Weg hinauf oder hinab bewegt. Sift-up tauscht ein Element mit seinem Elternknoten, solange es zuerst kommt.
+
+<Code file="heapTree.h" section="sift" lines="105-115" />
+
+Sift-down tauscht ein Element mit seinem besten Kind, dem, das von allen zuerst kommt, solange dieses Kind vor ihm kommt.
+
+<Code file="heapTree.h" section="sift" lines="117-131" />
+
+Mit dem besten Kind zu tauschen, nicht mit irgendeinem kleineren, hält die Regel auch zwischen den Kindern.
+
+## Die Algorithmen
+
+Einfügen und Herausnehmen sind Methoden von `dHeap`. Jede ist ein paar Zeilen lang, denn die Arbeit machen die Sift-Schritte.
+
+<AlgorithmHeading id="heap-insert" />
+
+Der neue Schlüssel kommt an die erste freie Stelle, ans Ende des Arrays, und steigt an jedem Elternknoten vorbei, vor dem er kommt.
+
+<Code file="heapTree.h" section="heap-insert" />
+
+<RunLink id="heap-insert" />
+
+<AlgorithmHeading id="heap-extract" />
+
+Die Wurzel ist das Ergebnis. Das letzte Element nimmt ihren Platz ein, so bleibt das Array lückenlos, und sinkt wieder hinab.
+
+<Code file="heapTree.h" section="heap-extract" />
+
+Jede geht höchstens einen Weg zwischen Wurzel und Blatt, etwa `log_d n` Ebenen.
+
+<RunLink id="heap-extract" />
+
+## Du bist dran
+
+Das sind freie Funktionen in `heapAlgorithms.h`, die die Vorlage für dich offen lässt, `starters/trees/heapAlgorithms.h` in der Sammlung. Fülle sie aus, führe `make check-starter-trees` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche das Array mit dem in Graphed bei denselben Schlüsseln. Diese Prüfung testet auch die anderen Vorlagen in `trees/`, die der Binärbäume und des B-Baums; achte also auf das Ergebnis von `test_heapAlgorithms`.
+
+<CopyStarter />
+
+<AlgorithmHeading id="heapify" />
+
+Schreibe `heapify`: Mach aus einem beliebigen Array an Ort und Stelle einen Heap. Lass jeden Elternknoten hinabsinken, vom letzten zurück bis zur Wurzel.
+
+Tipp: Der letzte Elternknoten ist der des letzten Elements, `(n - 2) / d`. Blätter brauchen nichts: Jedes ist schon ein Heap aus einem Element.
+
+<RunLink id="heapify" />
+
+<AlgorithmHeading id="heap-sort" />
+
+Schreibe `heapSort`. Mach aus dem Array einen Heap, dann tausche immer wieder die Wurzel mit dem letzten Element des Heaps, verkleinere den Heap um eins und lass die neue Wurzel hinabsinken. Der sortierte Teil wächst vom Ende her.
+
+Tipp: Ein Min-Heap hinterlässt das Array mit dem größten zuerst, ein Max-Heap mit dem kleinsten zuerst. Prüfe beides.
+
+<RunLink id="heap-sort" />
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Dort steht auch der binäre Min-Heap, aus dem dieser hervorging, mit Zählung ab Index 1.

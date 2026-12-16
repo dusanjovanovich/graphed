@@ -1,0 +1,35 @@
+Eine Bereichsabfrage fragt einen Segmentbaum nach Summe, Minimum oder Maximum der Indizes `lo` bis `hi`. Sie addiert nie Wert für Wert: Sie nimmt ganze Knoten, deren Bereiche hineinpassen, und teilt nur die an den Rändern.
+
+## Die Idee
+
+An der Wurzel beginnen. Für die Frage ist jeder Knoten eine von drei Arten:
+
+- **Außerhalb** des Bereichs: Er trägt nichts bei.
+- **Innerhalb** des Bereichs: Sein gespeicherter Wert ist genau sein Anteil, also ganz nehmen.
+- **Teils innerhalb:** Beide Hälften fragen und verbinden, was sie liefern.
+
+Nur die Knoten entlang der zwei Ränder des Bereichs werden geteilt. Alles dazwischen decken wenige große Knoten ab.
+
+## So funktioniert es
+
+1. **Die Wurzel** nach `lo..hi` fragen.
+2. **Ein Knoten außerhalb** liefert nichts; **ein Knoten innerhalb** liefert seinen Wert.
+3. **Ein Knoten teils innerhalb** fragt seine zwei Kinder und verbindet ihre Antworten.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(log n)" />
+
+Je Ebene werden höchstens zwei Knoten geteilt, also werden etwa `4 log n` Knoten besucht, wie lang der Bereich auch ist.
+
+## Wann man es nimmt
+
+- **Gleitende Summen, Minima und Maxima** über Daten, die sich ändern.
+- **Intervallfragen** in Spielen, Zeitplanung und Geometrie.
+
+## Vorsicht
+
+- Bereiche sind hier an beiden Enden eingeschlossen und beginnen bei 0, wie das Array sie zeigt.
+- Minimum und Maximum klappen, weil zwei verbundene Antworten die Antwort ihrer Vereinigung ergeben; ein Durchschnitt nicht (dafür Summen und Anzahlen halten).
+
+<TryIt preset="six" />

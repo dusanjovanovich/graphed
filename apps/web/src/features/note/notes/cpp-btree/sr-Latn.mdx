@@ -1,0 +1,71 @@
+Napravićeš B-stablo reda `m`: čvorove sa više sortiranih ključeva i jednim detetom više nego ključeva. To je šablon samo u zaglavlju nad tipom ključa, bez STL kontejnera, a pretraga, ubacivanje i brisanje su metode stabla. Ova strana pokazuje čvor, pretragu i ubacivanje sa deljenjem; brisanje je tvoje.
+
+<CopyStarter />
+
+## Čvor
+
+Čvor drži ključeve u sortiranom nizu, a decu u drugom. `children[i]` drži ključeve između `keys[i - 1]` i `keys[i]`.
+
+<Code file="bTree.h" section="node" lines="12-18" />
+
+Čvor drži najviše `m - 1` ključeva, ali nizovi imaju mesta za još jedan. Ubacivanje prvo upiše višak, a čvor podeli posle, što kod čini jednostavnim.
+
+Svako traženje u čvoru počinje istim pitanjem: gde ide ovaj ključ? `findIndex` odgovara prvim ključem koji nije manji od traženog.
+
+<Code file="bTree.h" section="node" lines="37-43" />
+
+Ovde je dovoljno redom proći: čvor ima šačicu ključeva. Binarna pretraga bi takođe radila.
+
+## Algoritmi
+
+<AlgorithmHeading id="btree-search" />
+
+Pretraga pita svaki čvor `findIndex`. Ključ je ili baš tu, ili može biti samo ispod deteta neposredno pre prvog većeg ključa.
+
+<Code file="bTree.h" section="btree-search" lines="105-118" />
+
+<RunLink id="btree-search" />
+
+<AlgorithmHeading id="btree-insert" />
+
+Nov ključ uvek ide u list. Ako list tada ima `m` ključeva, deli se: srednji ključ ide gore u roditelja, a ključevi posle njega prelaze u nov desni čvor.
+
+<Code file="bTree.h" section="split" />
+
+Srednji ključ se vraća kroz `middle`, referencu, a nov čvor je povratna vrednost. Samo ubacivanje rekurzivno silazi do lista i obrađuje deljenje na putu nagore, koje može da napuni i roditelja i podeli i njega.
+
+<Code file="bTree.h" section="btree-insert" />
+
+Kad deljenje stigne do korena, nov koren dolazi na vrh sa dve polovine ispod. Samo tako B-stablo postaje više, i zato je svaki list na istom nivou.
+
+<RunLink id="btree-insert" />
+
+## Na tebi je red
+
+Brisanje ti početni kod ostavlja da napišeš, `starters/trees/bTree.h` u zbirci, u tri koraka. Popuni ga, pokreni `make check-starter-trees` (ili `ctest -L starters` za sve početne kodove) i posle svakog brisanja ispiši stablo sa `print()`, da ga uporediš sa Graphed-om. Ta provera pokreće i ostale početne kodove u `trees/`, binarnih stabala i hipa, pa gledaj rezultat za `test_bTree`.
+
+<CopyStarter />
+
+### Pozajmica od brata
+
+Napiši `borrowFromLeft` i `borrowFromRight`. Dete sa premalo ključeva uzima razdelni ključ iz roditelja iznad sebe, a najbliži ključ brata penje se na mesto razdelnog.
+
+Savet: u unutrašnjem čvoru, bratovo najbliže dete prelazi zajedno sa ključem.
+
+### Spajanje dva deteta
+
+Napiši `merge`: dete na `i + 1` se pridružuje detetu na `i`, a razdelni ključ između njih silazi iz roditelja.
+
+Savet: `removeAt` na roditelju vadi razdelni ključ i pokazivač na desno dete zajedno. Posle toga oslobodi to dete.
+
+<AlgorithmHeading id="btree-delete" />
+
+Napiši `deleteFrom` i `fixChild`. Ključ u listu se samo ukloni. Ključ u unutrašnjem čvoru zamenjuje njegov prethodnik, najveći ključ ispod deteta pre njega, koji se zatim briše odande. Na putu nagore `fixChild` pozajmljuje ili spaja gde god je dete ostalo sa manje od `minKeys()` ključeva.
+
+Savet: posle svakog rekurzivnog poziva `fixChild(node, i)` popravlja dete kroz koje je prošao. `deleteKey`, koji početni kod zadržava, čini jedino dete korena novim korenom kad koren ostane bez ključeva: tako stablo postaje niže.
+
+<RunLink id="btree-delete" />
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

@@ -1,0 +1,57 @@
+Du baust einen Trie: einen Baum, der Wörter Buchstabe für Buchstabe hält, sodass Wörter mit gleichem Anfang den Anfang ihres Wegs teilen. Er ist ein Header ohne Container der STL, und Einfügen, Suchen und die Präfixabfrage sind Methoden des Tries. Diese Seite zeigt den Knoten, das Einfügen und das Suchen; Wörter nach Präfix aufzulisten und ein Wort zu entfernen sind deine.
+
+<CopyStarter />
+
+## Der Knoten
+
+Ein Knoten hat einen Zeiger pro Buchstabe, `a` bis `z`, und eine Markierung für „hier endet ein Wort“. Seinen eigenen Buchstaben speichert er nicht: Die Stelle, an der er in seinem Elternknoten hängt, ist der Buchstabe.
+
+<Code file="trie.h" section="node" lines="12-15" />
+
+`children[c - 'a']` folgt dem Buchstaben `c`. Die Wurzel ist ein leerer Knoten für das leere Präfix, also hat der Trie immer einen.
+
+## Die Algorithmen
+
+<AlgorithmHeading id="trie-insert" />
+
+Einfügen folgt den Buchstaben des Worts von der Wurzel hinab, fügt einen Knoten hinzu, wo einer fehlt, und markiert den letzten Knoten als Wortende.
+
+<Code file="trie.h" section="trie-insert" />
+
+`child` ist eine Referenz auf die Stelle im Array, also hängt `child = new trieNode()` den neuen Knoten ohne zweites Nachschlagen in seinen Elternknoten.
+
+<RunLink id="trie-insert" />
+
+<AlgorithmHeading id="trie-search" />
+
+`find` folgt einem Präfix und gibt den Knoten zurück, zu dem es führt, oder `nullptr` beim ersten Buchstaben ohne Kind. Ein Wort ist im Trie, wenn sein Knoten existiert und markiert ist.
+
+<Code file="trie.h" section="trie-search" />
+
+Ohne die Prüfung von `isEnd` würde „car“ in einem Trie gefunden, der nur „cart“ hält.
+
+<RunLink id="trie-search" />
+
+## Du bist dran
+
+Diese Teile lässt die Vorlage für dich offen, `starters/tries/trie.h` in der Sammlung. Fülle sie aus, führe `make check-starter-tries` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche mit Graphed bei denselben Wörtern.
+
+<CopyStarter />
+
+<AlgorithmHeading id="trie-prefix" />
+
+Schreibe `wordsWithPrefix`: jedes Wort, das mit einem Präfix beginnt, in alphabetischer Reihenfolge. Fülle `words` mit bis zu `capacity` davon und gib zurück, wie viele es insgesamt sind, auch über `capacity` hinaus. Finde den Knoten des Präfixes mit `find` und geh dann mit einer eigenen rekursiven Hilfsfunktion alles darunter durch, die überall dort ein Wort schreibt, wo ein Knoten markiert ist.
+
+Tipp: Besuche die Kinder von `a` bis `z` und schreibe das Wort eines Knotens, bevor du in seine Kinder gehst. Dann kommt ein Wort vor den längeren Wörtern, die mit ihm beginnen, und die Liste ist ohne eigenes Sortieren sortiert. Häng auf dem Weg hinab einen Buchstaben an das Wort an und nimm ihn auf dem Rückweg wieder ab.
+
+<RunLink id="trie-prefix" />
+
+### Ein Wort entfernen
+
+Schreibe `remove`, das die Vorlage als leeren Rumpf am Ende des Suchteils hinzufügt: Nimm die Markierung vom letzten Knoten des Worts, gib die Knoten frei, die kein Wort mehr braucht, von unten nach oben, und gib zurück, ob es das Wort gab.
+
+Tipp: Ein Knoten kann weg, wenn er kein Wortende ist und keine Kinder hat. Mit Rekursion wird das „von unten nach oben“ einfach: Gib ein Kind frei, nachdem der Aufruf zurückkehrt, und entscheide dann über den Knoten selbst. `numberOfWords` sinkt um eins. Prüfe, dass die anderen Wörter noch gefunden werden, auch längere, die mit dem entfernten beginnen.
+
+## Wie es weitergeht
+
+Die ganze Implementierung steht in der C++-Sammlung, aus der diese Seite stammt. Ein Wort zu entfernen gibt es dort nur in der Vorlage, ohne Lösung daneben, das ist also ganz deins. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

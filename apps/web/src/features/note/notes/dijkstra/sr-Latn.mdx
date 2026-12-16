@@ -1,0 +1,33 @@
+Dijkstrin algoritam nalazi najjeftiniji put od početnog čvora do svakog drugog čvora, dok nijedna grana nema negativnu težinu.
+
+## Ideja
+
+Za svaki čvor drži privremenu udaljenost, na početku `∞`, a `0` za početni čvor. Uvek iznova uzmi najbliži čvor koji još nije konačan: do njega ne može postojati jeftiniji put, jer bi svaki drugi put prolazio kroz čvor koji je bar isto toliko daleko. Zatim preko njega poboljšaj udaljenosti njegovih suseda.
+
+## Kako radi
+
+1. **Početak**: svaka udaljenost je `∞`, udaljenost početnog čvora je `0`, a početni čvor ulazi u red sa prioritetom.
+2. **Dok red nije prazan**, izvadi čvor `u` sa najmanjom udaljenošću. On je sada **konačan**.
+3. **Za svakog suseda** `v` čvora `u`, sa težinom grane `w`: preskoči `v` ako je konačan. Inače **relaksiraj** granu: ako je `dist[u] + w` manje od `dist[v]`, to je bolji put do `v`. Zabeleži ga, postavi `u` za prethodnika i ažuriraj `v` u redu.
+4. Kada se red isprazni, `dist` sadrži svaku najkraću udaljenost, a praćenje prethodnika unazad daje puteve.
+
+U plejeru je najbolja dosad nađena grana do svakog čvora isprekidana (kandidat). Postaje deo stabla kada njen čvor postane konačan.
+
+## Cena
+
+<Complexity time="O((V + E) log V)" space="O(V)" />
+
+To važi uz binarni hip. Svaki čvor se vadi jednom, a svaka grana može jednom da smanji udaljenost.
+
+## Kada ga koristiti
+
+- **Mape puteva, mreže, troškovi**: sve gde grane imaju nenegativnu dužinu, cenu ili trajanje.
+- Na netežinskom grafu daje isti odgovor kao BFS, samo sporije.
+
+## Pazi
+
+- **Negativne težine ga kvare.** Do konačnog čvora bi se kasnije moglo stići jeftinije preko negativne grane, a Dijkstra to nikad ne bi primetio. Za takve grafove koristi Belman–Fordov algoritam. Graphed na njima i ne pokreće Dijkstru.
+- Čvorovi do kojih početni čvor ne stiže zadržavaju udaljenost `∞`.
+- Ako ti treba put samo do jednog cilja, možeš da staneš čim taj čvor postane konačan.
+
+<TryIt preset="weighted" />

@@ -1,0 +1,31 @@
+Jedes Wort unter einem Knoten eines Tries beginnt mit dem Präfix dieses Knotens. Die Wörter mit einem Präfix aufzulisten heißt also, zu seinem Knoten hinabzugehen und dann alles darunter zu besuchen.
+
+## Die Idee
+
+Der Weg zu einem Knoten buchstabiert sein Präfix, und jeder Weg durch ihn setzt dieses Präfix fort. Unter dem Knoten für „te“ liegen genau die Wörter, die mit „te“ beginnen, und sonst nichts.
+
+Die Kinder in Buchstabenfolge zu besuchen listet die Wörter alphabetisch, ein kürzeres Wort vor den längeren, die mit ihm beginnen.
+
+## So funktioniert es
+
+1. **Hinabgehen** entlang der Buchstaben des Präfixes ab der Wurzel. Fehlt ein Buchstabe: Kein Wort beginnt so.
+2. **Den Knoten des Präfixes besuchen** und alles darunter, in die Tiefe, Kinder in Buchstabenfolge.
+3. **An jedem Knoten,** an dem ein Wort endet, es auflisten.
+
+## Aufwand
+
+<Complexity time="O(p + n)" space="O(h)" />
+
+`p` Buchstaben bis zum Knoten des Präfixes, dann `n` Knoten darunter; der Besuch hält jeweils einen Weg der Höhe `h`.
+
+## Wann man es nimmt
+
+- **Autovervollständigung:** die Wörter, die mit dem bisher Getippten beginnen.
+- **Sortierte Ausgabe:** Mit leerem Präfix listet es jedes Wort der Reihe nach.
+
+## Vorsicht
+
+- Das Präfix selbst wird gelistet, wenn es ein Wort ist.
+- Unter einem kurzen Präfix besucht der Weg womöglich fast den ganzen Trie.
+
+<TryIt preset="tea" />

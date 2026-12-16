@@ -1,0 +1,33 @@
+Der Algorithmus von Dijkstra findet den günstigsten Weg von einem Startknoten zu jedem anderen Knoten, solange keine Kante ein negatives Gewicht hat.
+
+## Die Idee
+
+Führe für jeden Knoten eine vorläufige Distanz, anfangs `∞` und `0` für den Start. Nimm immer wieder den nächstgelegenen Knoten, der noch nicht festgelegt ist: Einen günstigeren Weg zu ihm kann es nicht geben, denn jeder andere Weg führte über einen Knoten, der mindestens genauso weit entfernt ist. Verbessere dann über ihn die Distanzen seiner Nachbarn.
+
+## So funktioniert es
+
+1. **Start**: Jede Distanz ist `∞`, die des Starts `0`, und der Start kommt in eine Prioritätswarteschlange.
+2. **Solange die Warteschlange nicht leer ist**, den Knoten `u` mit der kleinsten Distanz entnehmen. Er ist jetzt **festgelegt**.
+3. **Für jeden Nachbarn** `v` von `u` mit Kantengewicht `w`: Ist `v` festgelegt, überspringen. Sonst die Kante **relaxieren**: Ist `dist[u] + w` kleiner als `dist[v]`, ist das ein besserer Weg zu `v`. Halte ihn fest, mache `u` zum Vorgänger und aktualisiere `v` in der Warteschlange.
+4. Ist die Warteschlange leer, enthält `dist` jede kürzeste Distanz, und die Vorgänger zurückverfolgt ergeben die Wege.
+
+Im Player ist die bisher beste Kante zu jedem Knoten gestrichelt (ein Kandidat). Sie wird Teil des Baums, sobald ihr Knoten festgelegt ist.
+
+## Aufwand
+
+<Complexity time="O((V + E) log V)" space="O(V)" />
+
+Das gilt mit einem binären Heap. Jeder Knoten wird einmal entnommen, und jede Kante kann eine Distanz einmal senken.
+
+## Wann er passt
+
+- **Straßenkarten, Netze, Kosten**: alles, wo Kanten eine nicht negative Länge, einen Preis oder eine Dauer haben.
+- In einem ungewichteten Graphen liefert er dasselbe wie BFS, nur langsamer.
+
+## Vorsicht
+
+- **Negative Gewichte bringen ihn durcheinander.** Ein festgelegter Knoten könnte später über eine negative Kante günstiger erreicht werden, und Dijkstra bemerkt das nie. Nimm für solche Graphen Bellman–Ford. Graphed führt Dijkstra auf ihnen gar nicht aus.
+- Knoten, die der Start nicht erreicht, behalten die Distanz `∞`.
+- Braucht man nur den Weg zu einem Ziel, kann man aufhören, sobald dieser Knoten festgelegt ist.
+
+<TryIt preset="weighted" />

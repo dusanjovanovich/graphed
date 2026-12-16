@@ -1,0 +1,135 @@
+Napravićeš binarno stablo pretrage od povezanih čvorova, a zatim AVL stablo i crveno-crno stablo koja se sama drže u balansu rotacijama. Sve je napisano od nule, kao šabloni samo u zaglavlju nad tipom ključa, bez STL kontejnera. Ova strana pokazuje čvor, pretragu, ubacivanje, obilaske i ubacivanje u AVL i crveno-crno stablo; tri brisanja su tvoja.
+
+<CopyStarter />
+
+## Čvor
+
+Čvor je ključ i dva pokazivača na decu. Samo stablo pamti samo koren i broj elemenata; sve ostalo se nalazi prateći pokazivače nadole.
+
+<Code file="binaryTree.h" section="node" lines="9-14" />
+
+Pravilo koje ga čini stablom pretrage: svaki ključ u levom podstablu čvora manji je od ključa čvora, a nijedan ključ u desnom podstablu nije manji.
+
+## Algoritmi
+
+Ubacivanje i brisanje su metode klase `binaryTree`. Pretraga i obilasci su slobodni šabloni funkcija u `treeAlgorithms.h`, pa rade na svakom stablu čiji čvorovi imaju `key`, `left` i `right`: običnom, AVL i crveno-crnom.
+
+<AlgorithmHeading id="bst-search" />
+
+Svako poređenje šalje pretragu u jedno podstablo i isključuje drugo. Staje kod ključa ili na praznom mestu.
+
+<Code file="treeAlgorithms.h" section="bst-search" lines="98-107" />
+
+Uz `auto*` ista funkcija prolazi i kroz AVL čvor i kroz crveno-crni čvor.
+
+<RunLink id="bst-search" />
+
+<AlgorithmHeading id="bst-insert" />
+
+Ubacivanje silazi kao pretraga, ali pamti čvor iz kog je došlo. Kad ispadne iz stabla, taj čvor je roditelj novog ključa.
+
+<Code file="binaryTree.h" section="bst-insert" />
+
+Jednak ključ ide levo (`isLower` je netačno), pa su duplikati ovde dozvoljeni.
+
+<RunLink id="bst-insert" />
+
+<AlgorithmHeading id="inorder" />
+
+Inorder obilazi levo podstablo, pa čvor, pa desno podstablo. Na stablu pretrage to daje ključeve rastućim redom.
+
+<Code file="treeAlgorithms.h" section="inorder" lines="35-49" />
+
+`count` se prenosi po referenci, pa svaki poziv piše u sledeće slobodno mesto u `keys`.
+
+<RunLink id="inorder" />
+
+<AlgorithmHeading id="preorder" />
+
+`preOrderVisit` je `inOrderVisit` sa jednim pomerenim redom: upisuje ključ čvora pre nego što uđe u bilo koje podstablo.
+
+<RunLink id="preorder" />
+
+<AlgorithmHeading id="postorder" />
+
+`postOrderVisit` upisuje ključ posle oba podstabla. Ovim redom se stablo oslobađa, deca pre roditelja.
+
+<RunLink id="postorder" />
+
+<AlgorithmHeading id="levelorder" />
+
+`levelOrderFrom` umesto toga ide nivo po nivo, sleva nadesno, kroz `Queue` iz `Queues.h`: izvadi čvor, upiši njegov ključ, stavi mu decu u red. Red je veličine broja čvorova, koji daje `returnSize()`.
+
+<RunLink id="levelorder" />
+
+## AVL stablo
+
+Stablo pretrage je brzo onoliko koliko je nisko, a ključevi koji stižu sortirani prave lanac. AVL stablo drži visine dva podstabla svakog čvora na razlici od najviše jedan. Za to svaki čvor čuva svoju visinu:
+
+<Code file="avlTree.h" section="node" lines="11-17" />
+
+Kad se dve strane čvora razlikuju za dva, rotacija penje više dete na mesto čvora. Ključevi ostaju u redu; menja se samo oblik.
+
+<Code file="avlTree.h" section="rotations" lines="96-104" />
+
+`rotateRight` je odraz u ogledalu. `rebalance` bira rotaciju: jednu kad je teško dete nagnuto na istu stranu kao roditelj, dve kad je nagnuto na drugu.
+
+<Code file="avlTree.h" section="rebalance" />
+
+<AlgorithmHeading id="avl-insert" />
+
+Ubacivanje je obično rekurzivno ubacivanje, sa jednom razlikom: na putu nagore svaki čvor na putu prolazi kroz `rebalance`, a funkcija vraća čvor koji je sada na vrhu podstabla.
+
+<Code file="avlTree.h" section="avl-insert" lines="157-171" />
+
+Pozivalac čuva vraćeni čvor (`node->left = insert(...)`); tako rotacija niže dole stiže do svog roditelja.
+
+<RunLink id="avl-insert" />
+
+## Crveno-crno stablo
+
+Crveno-crno stablo se drži u balansu bojom na svakom čvoru umesto visinom: nijedan crveni čvor nema crveno dete, a svaki put od čvora nadole do praznog mesta prolazi kroz isto toliko crnih čvorova. Njegovi čvorovi pamte i pokazivač `parent`, pa njegove popravke idu nagore u petlji umesto rekurzijom.
+
+<AlgorithmHeading id="rb-insert" />
+
+Ubacivanje stavlja novi čvor kao crven tamo gde bi ga stavilo stablo pretrage, a onda `insertFixup` popravlja crveno dete pod crvenim roditeljem. Pod crvenim stricem prebojava i podiže problem dva nivoa; pod crnim rotira kod dede i prebojava, i tu je kraj.
+
+<Code file="redBlackTree.h" section="rb-insert" lines="164-181" />
+
+Kad je roditelj desno dete, isto se dešava u ogledalu. Na kraju koren postaje crn.
+
+<RunLink id="rb-insert" />
+
+## Na tebi je red
+
+Tri brisanja ti početni kod ostavlja da napišeš, `starters/trees/` u zbirci (dugme kopira sve tri datoteke, svaku ispod reda koji kaže gde ide). Popuni ih, pokreni `make check-starter-trees` (ili `ctest -L starters` za sve početne kodove) i uporedi svoj izlaz sa Graphed-om za iste ključeve. Ta provera pokreće i početne kodove hipa i B-stabla, koji su takođe u `trees/`, pa gledaj rezultate za `test_binaryTree`, `test_avlTree` i `test_redBlackTree`.
+
+<CopyStarter />
+
+<AlgorithmHeading id="bst-delete" />
+
+Napiši `deleteByCopyingSuccessor`. Čvor bez dece ili sa jednim detetom zamenjuje to dete. Čvor sa dvoje dece uzima ključ svog inorder sledbenika, krajnjeg levog čvora u desnom podstablu, a briše se taj čvor.
+
+Savet: `deleteByCopying`, odmah iznad, radi isto sa prethodnikom. Dok silaziš, pamti roditelja, jer menjaš baš njegovu vezu; koren ga nema.
+
+<RunLink id="bst-delete" />
+
+<AlgorithmHeading id="avl-delete" />
+
+Napiši `remove` za AVL stablo, onaj rekurzivni koji vraća novi vrh podstabla. Briše kao obično stablo i na putu nagore vraća `rebalance(node)`, kao ubacivanje.
+
+Savet: za razliku od ubacivanja, brisanje može da traži rotacije na više nivoa, pa ne staj posle prve.
+
+<RunLink id="avl-delete" />
+
+<AlgorithmHeading id="rb-delete" />
+
+Napiši `removeFixup`, popravku posle brisanja u crveno-crnom stablu. `remove` iz početnog koda briše kao stablo pretrage i poziva je kad je uklonjeni čvor bio crn, pa putevima kroz njegovo mesto fali jedan crni čvor. Gledaj brata i prebojavaj ili rotiraj dok broj ne bude opet jednak.
+
+Savet: dve strane su odraz jedna druge, pa napiši slučaj kad je čvor levo dete, a onda zameni strane. Ovo je najduža vežba na strani; proveri je korak po korak na crveno-crnom primeru u Graphed-u.
+
+<RunLink id="rb-delete" />
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

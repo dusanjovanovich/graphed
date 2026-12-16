@@ -1,0 +1,33 @@
+Inserting into a B-tree always happens at a leaf. When a node fills past its limit it **splits** in two, and its middle key goes up into its parent: the tree grows at the top, never at the bottom, so every leaf stays at the same depth.
+
+## The idea
+
+A node of a B-tree of order `m` holds at most `m − 1` keys. A new key goes in order into the leaf where a search for it ends. If that leaf now holds `m` keys, it splits around its middle key: the keys before it stay, the keys after it move to a new node beside it, and the middle key moves up into the parent, between the two.
+
+The parent may overflow in turn and split too, and so on up. When the root splits, its middle key becomes a new root above it: that is the only way a B-tree gets taller.
+
+## How it works
+
+For each key:
+
+1. **Go down** to the leaf where the key belongs. Already there: skip it.
+2. **Put it** in order into that leaf.
+3. **While a node holds `m` keys:** split it around its middle key; the middle key goes up into the parent (a new root if there is none).
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The walk down and the splits on the way back up are both `O(log_m n)` levels.
+
+## When to use it
+
+- **Databases and file systems:** inserts touch a few blocks, and the tree never needs a rebalancing pass.
+- **Bulk loading** sorted data: keys arriving in order fill the rightmost leaves and split them neatly.
+
+## Watch out
+
+- Splits push keys **up**: a B-tree grows from the root, unlike a search tree that grows at its leaves.
+- With an even number of keys, which half keeps the extra one is a choice; here the left half does.
+
+<TryIt preset="two-three" />

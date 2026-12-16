@@ -1,0 +1,41 @@
+Ein Rot-Schwarz-Baum ist ein Suchbaum, dessen Knoten rot oder schwarz gefärbt sind, mit Regeln, die jeden Pfad von der Wurzel zu einem Blatt höchstens doppelt so lang halten wie jeden anderen. Ein Einfügen fügt einen roten Knoten hinzu und repariert dann die eine Regel, die es verletzen kann.
+
+## Die Idee
+
+Die Regeln:
+
+- die Wurzel ist **schwarz**;
+- ein roter Knoten hat kein rotes Kind;
+- jeder Pfad von einem Knoten hinab zu einer leeren Stelle passiert **gleich viele schwarze Knoten**.
+
+Zusammen heißt das: Der längste Pfad (abwechselnd rot und schwarz) ist höchstens doppelt so lang wie der kürzeste (nur schwarz), die Höhe bleibt also unter `2 log₂(n + 1)`.
+
+Ein neuer Knoten ist **rot**: Das fügt keinem Pfad ein Schwarz hinzu, die dritte Regel gilt also weiter. Nur die zweite kann brechen, wenn auch der Elternknoten des neuen Knotens rot ist.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Einfügen** wie im Suchbaum, rot gefärbt.
+2. **Solange** sein Elternknoten rot ist, den **Onkel** ansehen (den Geschwisterknoten des Elternknotens):
+   - **Ein roter Onkel:** Elternknoten und Onkel werden schwarz, der Großelternknoten rot. Jeder Pfad passiert gleich viele schwarze Knoten, aber der Großelternknoten kann nun unter einem roten Knoten stehen: dort weitermachen, zwei Ebenen höher.
+   - **Ein schwarzer Onkel:** den Elternknoten an die Stelle des Großelternknotens rotieren und ihre Farben tauschen. Ist der neue Knoten ein **inneres** Enkelkind (rechts unter einem linken Elternknoten oder umgekehrt), ihn zuerst nach außen rotieren. Der Konflikt ist weg.
+3. **Die Wurzel schwarz färben** (ein Umfärben kann sie erreicht haben).
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Der Weg hinab und das Umfärben nach oben sind je `O(log n)`; ein Einfügen rotiert höchstens zweimal.
+
+## Wann man es nimmt
+
+- **Sortierte Maps und Mengen** in Standardbibliotheken: Javas `TreeMap`, C++' `std::map` und der Scheduler von Linux nutzen Rot-Schwarz-Bäume.
+- **Viele Einfüge- und Löschvorgänge:** Sie rotieren seltener als AVL-Bäume und sind dafür etwas höher.
+
+## Vorsicht
+
+- Die Farben sind Buchführung, keine Daten: Zwei Rot-Schwarz-Bäume mit denselben Schlüsseln können verschieden gefärbt sein.
+- Rot und Schwarz unterscheiden sich hier auch in der Form: Ein schwarzer Knoten ist gefüllt, ein roter hat einen doppelten Ring.
+
+<TryIt preset="red-black" />

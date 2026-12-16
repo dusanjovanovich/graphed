@@ -1,0 +1,31 @@
+Kad je Hafmanovo stablo teksta napravljeno, kodiranje je jedan prolaz po slovu: od korena dole do lista tog slova, uz 0 za svaki korak levo i 1 za svaki korak desno.
+
+## Ideja
+
+Svako slovo je list, pa svako slovo ima tačno jedan put od korena, i taj put je njegov kod. Kodovi zapisani jedan za drugim daju kodiran tekst.
+
+Čitanje unazad je isti prolaz obrnuto: kreni od korena, prati svaki bit, i kad stigneš do lista, to je slovo; zatim opet kreni od korena.
+
+## Kako radi
+
+1. **Napravi** stablo za tekst (vidi pravljenje Hafmanovog koda).
+2. **Za svako slovo** spusti se od korena do njegovog lista.
+3. **Zapiši** bitove tog puta.
+
+## Cena
+
+<Complexity time="O(n · h)" space="O(n · h)" />
+
+`n` slova, svako put od najviše `h` koraka. Tabela od svakog slova do njegovog koda, pročitana jednom iz stabla, svodi svako slovo na jedno traženje.
+
+## Kada se koristi
+
+- **Kompresija teksta** čija se slova javljaju nejednako: česta slova koštaju manje bitova.
+- **Poređenje** sa 8 bita po slovu pokazuje koliko kod štedi.
+
+## Pazi
+
+- Sami bitovi nisu dovoljni za dekodiranje: mora putovati i stablo, ili brojevi koji ga ponovo grade.
+- Jedan pogrešan bit može pokvariti sve iza njega dok čitač slučajno opet ne stane na list.
+
+<TryIt preset="abracadabra" />

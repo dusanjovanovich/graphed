@@ -1,0 +1,45 @@
+Napravićeš union-find, šumu disjunktnih skupova u nizovima: svaki element pokazuje na roditelja, a svaki skup je stablo čiji koren imenuje skup. Jedno zaglavlje, bez STL kontejnera. Ova strana pokazuje nizove i nalaženje sa sažimanjem puta; unija po rangu je tvoja.
+
+<CopyStarter />
+
+## Nizovi
+
+Elementi su brojevi od `0` do `size - 1`, pa mogu direktno da indeksiraju nizove. `parent[x]` je element iznad `x`; koren je sam sebi roditelj. `rank[x]` je gornja granica visine stabla ispod `x`.
+
+<Code file="disjointTree.h" section="class" lines="6-10" />
+
+`main_parent` čuva koren svakog elementa kad se skupovi odrede, da bi se prikazali kao komponente grafa: `findMainParents` ga popunjava i broji skupove, po jedan za svaki element koji je sam svoj koren. Klasa može da se napravi i iz grafa, i zato graf iz zbirke ide uz nju.
+
+Na početku je svaki element skup za sebe: sam sebi roditelj, sa rangom 0.
+
+<Code file="disjointTree.h" section="make-set" />
+
+## Algoritmi
+
+<AlgorithmHeading id="uf-find" />
+
+Nalaženje prati roditelje do korena. Na povratku svaki prođeni element usmeri pravo na koren, pa sledeće nalaženje od bilo kog od njih traje jedan korak. To je sažimanje puta.
+
+<Code file="disjointTree.h" section="uf-find" />
+
+Dodela `parent[x] = Find(parent[x])` radi oba posla: rekurzivni poziv nalazi koren, a upis spljošti put. Vrednost van opsega daje `-2`.
+
+<RunLink id="uf-find" />
+
+## Na tebi je red
+
+Ovo ti početni kod ostavlja da napišeš, `starters/disjoint-sets/disjointTree.h` u zbirci. Popuni ga, pokreni `make check-starter-disjoint-sets` (ili `ctest -L starters` za sve početne kodove) i posle istih unija uporedi roditelje sa Graphed-om.
+
+<CopyStarter />
+
+<AlgorithmHeading id="uf-union" />
+
+Napiši `Union(x, y)`: nađi oba korena i, ako se razlikuju, okači jedan ispod drugog. Vrednosti van opsega i dva elementa istog skupa ne menjaju ništa. Unija po rangu kači koren manjeg ranga ispod drugog. Kad su rangovi jednaki, koren od `x` ide ispod korena od `y`, koji dobija rang više, kao u Graphed-u, pa isti parovi daju iste roditelje.
+
+Savet: menjaju se samo koreni. Nikad ne postavljaj `parent[x]` za `x` koji nije koren, jer ga tako odsečeš od ostalih članova njegovog skupa.
+
+<RunLink id="uf-union" />
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

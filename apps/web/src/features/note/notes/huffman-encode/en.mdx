@@ -1,0 +1,31 @@
+Once a text's Huffman tree is built, encoding it is a walk per letter: down from the root to the letter's leaf, writing 0 for each step left and 1 for each step right.
+
+## The idea
+
+Every letter is a leaf, so every letter has exactly one path from the root, and that path is its code. Writing the codes one after another gives the encoded text.
+
+Reading it back is the same walk in reverse: start at the root, follow each bit, and when you reach a leaf, that's a letter; start at the root again.
+
+## How it works
+
+1. **Build** the tree for the text (see building a Huffman code).
+2. **For each letter,** go down from the root to its leaf.
+3. **Write** the bits of that path.
+
+## Cost
+
+<Complexity time="O(n · h)" space="O(n · h)" />
+
+`n` letters, each a path of at most `h` steps. A table from each letter to its code, read once from the tree, makes each letter one lookup.
+
+## When to use it
+
+- **Compressing a text** whose letters occur unevenly: frequent letters cost fewer bits.
+- **Comparing** with 8 bits a letter shows what the code saves.
+
+## Watch out
+
+- The bits alone aren't enough to decode: the tree, or the counts that rebuild it, must travel too.
+- One flipped bit can garble everything after it until the reader happens to land on a leaf again.
+
+<TryIt preset="abracadabra" />

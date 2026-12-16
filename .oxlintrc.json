@@ -1,0 +1,410 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "unicorn", "import", "jsx-a11y", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@graphed/*/src", "@graphed/*/src/**"],
+            "message": "Import a package through its public entry ('@graphed/ui'), never its src/ files."
+          }
+        ]
+      }
+    ],
+    "react/exhaustive-deps": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "error",
+    "eqeqeq": ["error", "smart"],
+    "no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "typescript/consistent-return": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "@testing-library/jest-dom/vitest"]
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 250,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "max-lines-per-function": [
+      "error",
+      {
+        "max": 80,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "complexity": ["error", 12],
+    "max-depth": ["error", 4],
+    "max-params": ["error", 4],
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/require-await": "error",
+    "react/jsx-no-constructed-context-values": "error",
+    "react/no-unstable-nested-components": "error",
+    "react/no-array-index-key": "error",
+    "react/button-has-type": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/jsx-fragments": "error",
+    "react/jsx-boolean-value": "error",
+    "react/self-closing-comp": "error",
+    "no-param-reassign": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      {
+        "ignorePrimitives": {
+          "string": true
+        },
+        "ignoreTernaryTests": true
+      }
+    ],
+    "react/jsx-no-literals": [
+      "error",
+      {
+        "noStrings": false,
+        "ignoreProps": true,
+        "allowedStrings": [
+          "\u00b7",
+          "/",
+          "\u2192",
+          "\u2190",
+          "\u2014",
+          "\u2026",
+          ":",
+          "(",
+          ")",
+          "+",
+          "$"
+        ]
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "**/dist",
+    "**/coverage",
+    "docs",
+    "**/storybook-static",
+    "apps/web/src/paraglide",
+    "packages/ui/src/lib/cn-tables.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/test/**", "**/testing/**", "**/e2e/**"],
+      "rules": {
+        "typescript/no-unsafe-type-assertion": "off",
+        "typescript/unbound-method": "off",
+        "no-await-in-loop": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "import/no-named-as-default-member": "off",
+        "vitest/require-mock-type-parameters": "off",
+        "vitest/expect-expect": "off",
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "complexity": "off",
+        "max-depth": "off",
+        "max-params": "off",
+        "react/jsx-no-literals": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/require-await": "off"
+      }
+    },
+    {
+      "files": ["scripts/**", "packages/*/scripts/**", ".*/hooks/**"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "no-console": "off",
+        "vitest/expect-expect": "off",
+        "typescript/no-unnecessary-condition": "off"
+      }
+    },
+    {
+      "files": ["**/.storybook/**", "**/*.stories.tsx"],
+      "rules": {
+        "react/only-export-components": "off",
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "complexity": "off",
+        "max-depth": "off",
+        "max-params": "off",
+        "react/jsx-no-literals": "off"
+      }
+    },
+    {
+      "files": ["packages/ui/src/primitives/**"],
+      "rules": {
+        "react/only-export-components": "off",
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "complexity": "off",
+        "max-depth": "off",
+        "max-params": "off"
+      }
+    },
+    {
+      "files": ["packages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/**"],
+                "message": "Packages use relative imports; the @/ alias belongs to apps/web."
+              },
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry, never its src/ files."
+              },
+              {
+                "group": ["@graphed/web", "@graphed/web/**"],
+                "message": "Packages never depend on the app."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/engine/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react/*",
+                  "react-dom",
+                  "react-dom/*",
+                  "react-redux",
+                  "@reduxjs/*",
+                  "d3-*",
+                  "radix-ui",
+                  "lucide-react",
+                  "@/**",
+                  "@graphed/**"
+                ],
+                "message": "The engine is pure TypeScript: no UI libraries and no other packages (relative imports inside the engine only)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/viz/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@graphed/engine", "@graphed/engine/**"],
+                "message": "viz is engine-agnostic: take nodes, edges and roles as data (see src/types.ts)."
+              },
+              {
+                "group": ["@/**"],
+                "message": "Packages use relative imports; the @/ alias belongs to apps/web."
+              },
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry, never its src/ files."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry ('@graphed/ui'), never its src/ files."
+              },
+              {
+                "group": ["@/features/*/**"],
+                "message": "Import another feature through its index ('@/features/editor'), never its internals. Inside a feature, use relative imports."
+              },
+              {
+                "group": ["@/store/*/**"],
+                "message": "Use a store domain through its index ('@/store/document'): its actions and named selectors."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/store/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry ('@graphed/ui'), never its src/ files."
+              },
+              {
+                "group": ["@/features/**", "@/app/**"],
+                "message": "The store knows nothing about the UI: no features or app imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry ('@graphed/ui'), never its src/ files."
+              },
+              {
+                "group": ["@/store/**", "@/features/**", "@/app/**"],
+                "message": "lib/ holds pure helpers: no store, features or app imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/routing/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry ('@graphed/ui'), never its src/ files."
+              },
+              {
+                "group": ["@/store/**", "@/features/**", "@/app/**"],
+                "message": "routing/ holds paths, loaders and URL hooks: no store, features or app imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@graphed/*/src", "@graphed/*/src/**"],
+                "message": "Import a package through its public entry ('@graphed/ui'), never its src/ files."
+              },
+              {
+                "group": ["@/features/*/**"],
+                "message": "Import another feature through its index ('@/features/editor'), never its internals. Inside a feature, use relative imports."
+              },
+              {
+                "group": ["@/store/*/**"],
+                "message": "Use a store domain through its index ('@/store/document'): its actions and named selectors."
+              },
+              {
+                "group": ["@/app/**"],
+                "message": "Features never import the app shell; the shell composes features."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/engine/src/testing/describe-algorithm.ts"],
+      "rules": {
+        "vitest/valid-title": "off",
+        "vitest/no-conditional-tests": "off",
+        "vitest/no-standalone-expect": "off"
+      }
+    },
+    {
+      "files": ["packages/engine/src/algorithms/**/*.test.ts"],
+      "rules": {
+        "vitest/no-standalone-expect": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/**"],
+      "rules": {
+        "react/forbid-elements": [
+          "error",
+          {
+            "forbid": [
+              {
+                "element": "button",
+                "message": "use Button (or another control) from @graphed/ui"
+              },
+              {
+                "element": "input",
+                "message": "use Input from @graphed/ui"
+              },
+              {
+                "element": "select",
+                "message": "use a menu or ChoiceItems from @graphed/ui"
+              },
+              {
+                "element": "textarea",
+                "message": "use Textarea from @graphed/ui"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

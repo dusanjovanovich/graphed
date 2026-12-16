@@ -1,0 +1,35 @@
+A range query asks a segment tree for the sum, minimum or maximum of indexes `lo` to `hi`. It never adds up the values one by one: it takes whole nodes whose ranges fit inside, and only splits the ones on the edges.
+
+## The idea
+
+Start at the root. Every node is one of three kinds for the question:
+
+- **Outside** the range: it contributes nothing.
+- **Inside** the range: its stored value is exactly its share, so use it whole.
+- **Partly inside:** ask both halves and combine what they give.
+
+Only the nodes along the range's two edges get split. Everything between them is covered by a few large nodes.
+
+## How it works
+
+1. **Ask the root** for `lo..hi`.
+2. **A node outside** gives nothing; **a node inside** gives its value.
+3. **A node partly inside** asks its two children and combines their answers.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(log n)" />
+
+At most two nodes per level are split, so about `4 log n` nodes are visited, however long the range.
+
+## When to use it
+
+- **Sliding totals, minimums and maximums** over data that changes.
+- **Interval questions** in games, scheduling and geometry.
+
+## Watch out
+
+- Ranges here are inclusive at both ends and start at 0, as the array shows them.
+- A minimum or maximum query works because combining two answers gives the answer of their union; an average doesn't (keep sums and counts instead).
+
+<TryIt preset="six" />

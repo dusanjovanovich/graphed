@@ -1,0 +1,32 @@
+Ubacivanje u stablo pretrage je pretraga koja namerno ne uspe: siđi kao da tražiš ključ i stavi ga na prazno mesto gde se put završi.
+
+## Ideja
+
+Prazno mesto na kome se pretraga završi jedino je mesto gde novi ključ poštuje **pravilo stabla pretrage**: sve na putu dole bilo je veće (pa se išlo levo) ili manje (pa se išlo desno). Novi ključ zato uvek postaje **list**; ništa što je već u stablu se ne pomera.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Počni** od korena. Prazno stablo: ključ postaje koren.
+2. **Uporedi** ključ sa čvorom. Manji: idi levo. Veći: idi desno.
+3. **Jednak:** ključ je već tu; preskoči ga (skup drži svaki ključ jednom).
+4. **Prazno mesto:** stavi ključ tu kao novi list.
+
+## Cena
+
+<Complexity time="O(h)" space="O(1)" />
+
+Koliko i pretraga: visina stabla. Pravljenje stabla od `n` ključeva u proseku košta `O(n log n)`, a `O(n²)` za ključeve koji stižu sortirani.
+
+## Kada se koristi
+
+- **Pravljenje sortirane kolekcije** ključ po ključ, sa pretragama između.
+- **Da se vidi šta redosled radi:** ubaci iste ključeve u dva redosleda i uporedi oblike.
+
+## Pazi
+
+- Redosled ključeva određuje oblik. `1 2 3 4 5` daje lanac; `3 1 4 2 5` razgranato stablo sa istim ključevima.
+- Ovde se ništa ne uravnotežuje: AVL i crveno-crna stabla dodaju rotacije na ovo ubacivanje da visina ostane blizu `log n`.
+
+<TryIt preset="bst" />

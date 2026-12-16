@@ -1,0 +1,31 @@
+Every word under a trie's node starts with that node's prefix. So listing the words with a prefix is a walk down to its node, then a visit of everything below it.
+
+## The idea
+
+The path to a node spells its prefix, and every path through it continues that prefix. Below the node for "te" are exactly the words that start with "te", and nothing else.
+
+Visiting the children in letter order lists the words in alphabetical order, a shorter word before the longer ones that start with it.
+
+## How it works
+
+1. **Walk** down the prefix's letters from the root. A missing letter: no word starts so.
+2. **Visit** the prefix's node and everything under it, depth-first, children in letter order.
+3. **At each node** where a word ends, list it.
+
+## Cost
+
+<Complexity time="O(p + n)" space="O(h)" />
+
+`p` letters to the prefix's node, then `n` nodes under it; the visit keeps one path of height `h` at a time.
+
+## When to use it
+
+- **Autocomplete:** the words that start with what has been typed so far.
+- **Sorted output:** with an empty prefix, it lists every word in order.
+
+## Watch out
+
+- The prefix itself is listed if it's a word.
+- Under a short prefix, the walk may visit most of the trie.
+
+<TryIt preset="tea" />

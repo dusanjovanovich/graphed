@@ -1,0 +1,38 @@
+Löschen aus einem B-Baum nimmt einen Schlüssel aus einem Blatt und sorgt dann dafür, dass kein Knoten weniger als halb voll bleibt: Ein Knoten, dem Schlüssel fehlen, **leiht** sich einen von einem Geschwister mit Schlüsseln übrig, oder er **verschmilzt** mit einem Geschwister.
+
+## Die Idee
+
+Jeder Knoten außer der Wurzel hält mindestens `⌈m/2⌉ − 1` Schlüssel. Ein Schlüssel in einem inneren Knoten wird zuerst durch seinen **Vorgänger** ersetzt (den größten Schlüssel unter dem Kind davor), der immer in einem Blatt liegt; ein Löschen nimmt also immer einen Schlüssel aus einem Blatt.
+
+Fehlt diesem Blatt nun ein Schlüssel:
+
+- **Leihen:** Ein Geschwister mit mehr als dem Minimum leiht einen Schlüssel über den Elternknoten. Der Schlüssel des Elternknotens dazwischen kommt herab in den knappen Knoten, und der nächste Schlüssel des Geschwisters geht an seiner Stelle hinauf.
+- **Verschmelzen:** Kann keines etwas abgeben, verbinden sich der knappe Knoten und ein Geschwister, und der Schlüssel des Elternknotens dazwischen kommt herab. Der Elternknoten verliert einen Schlüssel und kann nun selbst knapp sein, also geht die Reparatur nach oben.
+
+Verliert die Wurzel ihren letzten Schlüssel, wird ihr einziges Kind die Wurzel: Nur so wird ein B-Baum niedriger.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Hinab** zum Knoten mit dem Schlüssel. Nicht da: fertig.
+2. **In einem Blatt:** entfernen. **In einem inneren Knoten:** durch den Vorgänger ersetzen und diesen aus seinem Blatt entfernen.
+3. **Solange ein Knoten knapp ist:** vom linken Geschwister leihen, sonst vom rechten; sonst mit einem Geschwister verschmelzen und weiter zum Elternknoten.
+4. **Eine Wurzel ohne Schlüssel** macht ihrem Kind Platz.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Der Weg hinab und die Reparaturen auf dem Rückweg sind beide `O(log_m n)` Ebenen; ein Leihen beendet die Reparatur sofort.
+
+## Wann man es nimmt
+
+- **Datenbanken und Dateisysteme,** wo Löschen den Index so niedrig halten muss wie Einfügen.
+
+## Vorsicht
+
+- Erst leihen, dann verschmelzen: Ein Verschmelzen kann bis zur Wurzel weiterwirken, ein Leihen nie.
+- Welches Geschwister zuerst, ist eine Wahl; hier das linke, beim Leihen wie beim Verschmelzen.
+
+<TryIt preset="two-three" />

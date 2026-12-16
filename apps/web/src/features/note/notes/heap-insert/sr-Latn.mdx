@@ -1,0 +1,33 @@
+Hip drži ključ koji dolazi prvi u svom korenu: najmanji u min-hipu, najveći u maks-hipu. Ubacivanje stavlja novi ključ na kraj niza i pušta ga da se **penje** dok mu roditelj ne dođe pre njega.
+
+## Ideja
+
+Hip je niz čitan kao stablo: deca elementa `i` su elementi `d·i + 1` do `d·i + d` (dva u binarnom hipu), pa je stablo uvek popunjeno koliko god može, nivo po nivo, i ne treba mu pokazivača. **Poredak hipa** traži samo da svaki roditelj dolazi pre svoje dece, ne i da su braća sortirana.
+
+Novi ključ ide na jedino mesto koje stablo drži punim: na kraj niza, sledeće slobodno mesto na najnižem nivou. Sada samo put odatle do korena može biti van poretka, pa ključ menja mesto sa roditeljem dok dolazi prvi.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Dodaj** ga na kraj niza.
+2. **Dok** dolazi pre svog roditelja: zameni ih.
+3. Staje kad roditelj dođe prvi, ili u korenu.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Stablo je visoko oko `log_d n` nivoa, i ključ se penje najviše toliko. Širi hipovi (`d = 3, 4`) su niži, pa je ubacivanje jeftinije.
+
+## Kada se koristi
+
+- **Redovi sa prioritetom:** raspoređivači, simulacije događaja, granice Dijkstre i Prima.
+- **Najboljih nekoliko iz toka podataka:** drži hip od `k` dosad najboljih.
+
+## Pazi
+
+- Hip nije sortiran: samo za koren se zna da dolazi prvi. Niz `1 5 2 9 6` je ispravan min-hip.
+- Jednaki ključevi ostaju gde padnu: ključ se penje samo dok dolazi strogo prvi.
+
+<TryIt preset="min-heap" />

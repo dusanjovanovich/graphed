@@ -1,0 +1,33 @@
+Union-find keeps elements in disjoint sets, as a forest: each element points at a parent, and the element at the top of a tree, its root, names the set. Joining two sets is hanging one root under the other.
+
+## The idea
+
+Two elements are in one set when they lead up to the same root. To join their sets, find both roots and make one point at the other: every element of that tree now leads to the new root.
+
+Which root goes under which matters. Hang a tall tree under a short one and finds get slower each time. So each root keeps a rank, an upper bound on its tree's height, and the root of lower rank goes under the other. Only when the ranks are equal does the result grow, by one.
+
+## How it works
+
+For each pair:
+
+1. **Find** each element's root by climbing its parents.
+2. **One root:** they're in one set already; nothing to do.
+3. **Otherwise** hang the root of lower rank under the other. On a tie, either way works (here, the first under the second) and the new root's rank grows by one.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Union by rank keeps every tree's height within `log n`, so the two climbs are short. With path compression (see Find) the cost per operation is nearly constant.
+
+## When to use it
+
+- **Kruskal's algorithm,** to tell whether an edge joins two separate trees.
+- **Connected components** that only grow: networks, image regions, equivalent names.
+
+## Watch out
+
+- Union-find joins sets but never splits them.
+- Ranks can overstate heights once paths are compressed; they still keep trees short.
+
+<TryIt preset="chain" />

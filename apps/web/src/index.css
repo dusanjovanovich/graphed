@@ -1,0 +1,26 @@
+/* The app's Tailwind entry. Tokens and themes come from @graphed/tokens;
+ * @source makes Tailwind see the classes used inside workspace packages. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@graphed/tokens/tokens.css';
+
+@source '../../../packages/ui/src';
+@source '../../../packages/viz/src';
+/* the class-merge tables are strings, not classes */
+@source not '../../../packages/ui/src/lib/cn-tables.ts';
+
+/* the first frame's splash (an icon on the frame colour) only shows until
+ * this stylesheet arrives */
+#first-frame .ff-splash {
+  display: none;
+}
+
+/* The landing page scrolls; where scrollbars take room, keep that room from
+ * the start, so its first frame (shown before the page is long enough to
+ * scroll) lays out at the width the page will have. The app's pages don't
+ * scroll and keep their full width. */
+html:has(#first-frame:not([data-app])),
+html:has([data-slot='landing']) {
+  scrollbar-gutter: stable;
+}

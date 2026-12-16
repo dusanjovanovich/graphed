@@ -1,0 +1,34 @@
+Obilazak preorder posećuje čvor pre svega što je ispod njega: čvor, pa celo njegovo levo podstablo, pa celo desno.
+
+## Ideja
+
+Svaki obilazak binarnog stabla koji ide **prvo u dubinu** radi iste tri stvari u svakom čvoru: ispiše ga, obiđe levo podstablo, obiđe desno. Menja se samo redosled. Preorder ispisuje čvor **prvi**, pa roditelj uvek dolazi pre svoje dece.
+
+## Kako radi
+
+1. **Počni** od korena.
+2. **Ispiši** čvor.
+3. **Idi levo** i uradi isto za celo levo podstablo.
+4. **Idi desno** i uradi isto za desno podstablo.
+5. **Vrati se** roditelju, koji nastavlja gde je stao.
+
+Stek poziva pamti koji čvorovi još čekaju da se neko podstablo završi.
+
+## Cena
+
+<Complexity time="O(n)" space="O(h)" />
+
+Svaki čvor se ispiše jednom. Stek drži po jedan čvor za svaki nivo trenutne putanje, pa je njegova veličina visina stabla `h`: `log n` za uravnoteženo stablo, `n` za lanac.
+
+## Kada se koristi
+
+- **Kopiranje stabla:** ako svaki čvor napraviš pre njegove dece, dobiješ isti oblik.
+- **Zapisivanje stabla,** kao spisak fajlova ili ugnežđena struktura.
+- **Prefiksni zapis:** stablo izraza u preorderu glasi `+ 3 * 4 5`.
+
+## Pazi
+
+- Na dugom lancu rekurzija je duboka koliko i stablo; za vrlo duboka stabla koristi eksplicitni stek.
+- Sam preorder ne određuje oblik stabla; zajedno sa inorderom određuje.
+
+<TryIt preset="bst" />

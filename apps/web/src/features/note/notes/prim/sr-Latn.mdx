@@ -1,0 +1,31 @@
+Primov algoritam gradi minimalno razapinjuće stablo: najjeftiniji skup grana koji povezuje svaki čvor, bez ciklusa.
+
+## Ideja
+
+Pusti jedno stablo da raste od početnog čvora. U svakom koraku dodaj najjeftiniju granu koja povezuje stablo sa nekim čvorom van njega. Ta grana je uvek bezbedna: svako razapinjuće stablo mora negde da pređe sa stabla na ostatak, a prelaz preko najjeftinije grane ne može koštati više.
+
+## Kako radi
+
+1. **Početak**: ključ svakog čvora (njegova najjeftinija poznata veza sa stablom) je `∞`, ključ početnog čvora je `0`, a početni čvor ulazi u red sa prioritetom.
+2. **Dok red nije prazan**, izvadi čvor `u` sa najmanjim ključem i dodaj ga u stablo zajedno sa granom koja mu je dala taj ključ.
+3. **Za svakog suseda** `v` čvora `u`, sa težinom grane `w`: preskoči `v` ako je već u stablu. Ako je `w` manje od `key[v]`, ova grana je nova najjeftinija veza čvora `v`. Zabeleži je i ažuriraj `v` u redu.
+4. Kada se red isprazni, zabeležene grane čine stablo.
+
+Liči na Dijkstrin algoritam, uz jednu razliku: ključ je težina jedne grane, a ne udaljenost od početka.
+
+## Cena
+
+<Complexity time="O((V + E) log V)" space="O(V)" />
+
+## Kada ga koristiti
+
+- **Mreže uz najmanju cenu**: kablovi, cevi, putevi koji povezuju svako mesto.
+- Gusti grafovi, na kojima jednostavna verzija sa nizom (`O(V²)`) dobro radi.
+
+## Pazi
+
+- Treba mu **neusmeren** graf. Za usmerene grafove problem je drugačiji (minimalna arborescencija).
+- Pokriva samo komponentu početnog čvora. Na nepovezanom grafu dobiješ jedno stablo, a ne šumu; Kruskal gradi celu šumu.
+- Kod jednakih težina može postojati više minimalnih stabala. Sva imaju istu ukupnu težinu.
+
+<TryIt preset="weighted" />

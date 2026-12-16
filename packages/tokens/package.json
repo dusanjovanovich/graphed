@@ -1,0 +1,33 @@
+{
+  "name": "@graphed/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/tokens.ts",
+    "./tokens.css": "./src/index.css"
+  },
+  "scripts": {
+    "palette": "vitest run -u src/palette.test.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/ubuntu-sans": "5.3.1",
+    "@fontsource-variable/ubuntu-sans-mono": "5.3.1"
+  },
+  "devDependencies": {
+    "@graphed/config": "workspace:*",
+    "@types/culori": "4.0.1",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "culori": "4.0.2",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,35 @@
+A Huffman code gives each letter its own string of bits: short for letters that occur often, long for rare ones. It's the shortest such code for a text, and it's built from the bottom up, rarest letters first.
+
+## The idea
+
+Each letter starts as a tree of its own, a leaf weighted by how often it occurs. Take the two lightest trees, hang them under a new node whose weight is their sum, and put that back. Repeat until one tree is left.
+
+A letter's code is its path from the root: 0 for each step left, 1 for each step right. Rare letters were joined early, so they end up deep, with long codes; common ones join late and stay near the root.
+
+No code is the start of another, because every letter is a leaf: reading bits from the root, you know a letter has ended the moment you reach one.
+
+## How it works
+
+1. **Count** each letter in the text.
+2. **Put** every letter in a priority queue by its count.
+3. **Take** the two smallest out, **join** them under a node with their sum, and put it back.
+4. **Repeat** until one tree is left; then **read** each letter's code from the root.
+
+## Cost
+
+<Complexity time="O(k log k)" space="O(k)" />
+
+`k` different letters: `k − 1` merges, each a few queue operations.
+
+## When to use it
+
+- **Compression:** inside DEFLATE (zip, gzip, PNG), JPEG and MP3, usually after another step.
+- **Any alphabet with uneven frequencies:** the more uneven, the bigger the saving.
+
+## Watch out
+
+- Ties can be broken either way: the codes differ, but the total length is always the same, and optimal.
+- The decoder needs the same tree, so the code (or the counts) travels with the bits.
+- A text of one letter still needs one bit a letter: its code is 0.
+
+<TryIt preset="abracadabra" />

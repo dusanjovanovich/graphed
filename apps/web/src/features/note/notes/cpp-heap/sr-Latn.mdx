@@ -1,0 +1,71 @@
+Napravićeš d-arni hip u običnom nizu: min ili maks, sa bilo kojim brojem dece po čvoru. Nema objekata čvorova ni pokazivača; deca i roditelj čvora nalaze se računom nad njegovim indeksom. Ova strana pokazuje dva koraka prosejavanja i dve operacije zasnovane na njima; heapify i heap sort su tvoji.
+
+<CopyStarter />
+
+## Niz
+
+Hip je niz popunjen od indeksa 0, bez rupa. Deca čvora na `i` su na `d * i + 1` do `d * i + d`, a roditelj na `(i - 1) / d`. Sa `d = 2` to je uobičajeni binarni hip.
+
+<Code file="heapTree.h" section="class" lines="134-141" />
+
+Pravilo koje hip čuva: nijedan čvor ne dolazi posle svog roditelja. U min-hipu to znači da nijedno dete nije manje od roditelja, pa je najmanji ključ uvek na indeksu 0. `isMin` bira smer, a `comesFirst` poredi dva ključa u tom smeru.
+
+## Penjanje i tonjenje
+
+Svaka operacija prekrši pravilo na jednom mestu, pa ga popravi pomerajući jedan element gore ili dole duž jednog puta. Penjanje (sift up) menja element sa roditeljem dok dolazi pre njega.
+
+<Code file="heapTree.h" section="sift" lines="105-115" />
+
+Tonjenje (sift down) menja element sa najboljim detetom, onim koje dolazi prvo od svih, dok to dete dolazi pre njega.
+
+<Code file="heapTree.h" section="sift" lines="117-131" />
+
+Zamena sa najboljim detetom, a ne sa bilo kojim manjim, čuva pravilo i među decom.
+
+## Algoritmi
+
+Ubacivanje i vađenje su metode klase `dHeap`. Svaka ima par redova, jer posao rade koraci prosejavanja.
+
+<AlgorithmHeading id="heap-insert" />
+
+Novi ključ ide na prvo slobodno mesto, na kraj niza, i penje se pored svakog roditelja pre koga dolazi.
+
+<Code file="heapTree.h" section="heap-insert" />
+
+<RunLink id="heap-insert" />
+
+<AlgorithmHeading id="heap-extract" />
+
+Koren je rezultat. Poslednji element zauzima njegovo mesto, pa niz ostaje bez rupa, i tone nazad.
+
+<Code file="heapTree.h" section="heap-extract" />
+
+Svaka prolazi najviše jedan put između korena i lista, oko `log_d n` nivoa.
+
+<RunLink id="heap-extract" />
+
+## Na tebi je red
+
+Ovo su slobodne funkcije u `heapAlgorithms.h` koje ti početni kod ostavlja da napišeš, `starters/trees/heapAlgorithms.h` u zbirci. Popuni ga, pokreni `make check-starter-trees` (ili `ctest -L starters` za sve početne kodove) i uporedi niz sa onim u Graphed-u za iste ključeve. Ta provera pokreće i ostale početne kodove u `trees/`, binarnih stabala i B-stabla, pa gledaj rezultat za `test_heapAlgorithms`.
+
+<CopyStarter />
+
+<AlgorithmHeading id="heapify" />
+
+Napiši `heapify`: pretvori bilo koji niz u hip na licu mesta. Pusti da potone svaki roditelj, od poslednjeg nazad do korena.
+
+Savet: poslednji roditelj je roditelj poslednjeg elementa, `(n - 2) / d`. Listovima ništa ne treba: svaki je već hip od jednog elementa.
+
+<RunLink id="heapify" />
+
+<AlgorithmHeading id="heap-sort" />
+
+Napiši `heapSort`. Pretvori niz u hip, pa iznova menjaj koren sa poslednjim elementom hipa, smanji hip za jedan i pusti novi koren da potone. Sortirani deo raste od kraja.
+
+Savet: min-hip ostavlja niz od najvećeg, maks-hip od najmanjeg. Proveri oba.
+
+<RunLink id="heap-sort" />
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Tamo je i binarni min-hip iz kog je ovaj nastao, sa brojanjem od indeksa 1.

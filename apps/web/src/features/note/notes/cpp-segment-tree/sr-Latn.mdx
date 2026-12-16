@@ -1,0 +1,51 @@
+Napravićeš stablo segmenata: binarno stablo nad nizom vrednosti u kom svaki čvor drži zbir, minimum ili maksimum jednog opsega. Upit nad bilo kojim opsegom tada spaja nekoliko čvorova umesto svake vrednosti. Stablo stoji u nizu, kao hip, u jednom šablonu samo u zaglavlju. Ova strana pokazuje raspored, pravljenje i upit; izmena je tvoja.
+
+<CopyStarter />
+
+## Niz
+
+Čvor `k` pokriva opseg vrednosti od `lo` do `hi`. Njegove dve polovine su čvorovi `2k` (od `lo` do sredine) i `2k + 1` (ostatak), a koren je čvor 1, nad celim nizom. List pokriva jednu vrednost.
+
+<Code file="segmentTree.h" section="class" lines="13-21" />
+
+`tree` ima mesta za `4n` čvorova. Stablo nije uvek puno, pa neki brojevi između ostaju neiskorišćeni, a `4n` je dovoljno za svako `n`.
+
+## Algoritmi
+
+<AlgorithmHeading id="segtree-build" />
+
+List uzima svoju vrednost. Svaki drugi čvor prvo napravi svoje dve polovine, pa spoji ono što drže.
+
+<Code file="segmentTree.h" section="segtree-build" />
+
+`combine` sabira dve vrednosti kod stabla `SUM`, a kod `MIN` i `MAX` zadržava manju ili veću, kako kaže `kind`. Svaki čvor se pravi jednom, pa pravljenje traje `O(n)`.
+
+<RunLink id="segtree-build" />
+
+<AlgorithmHeading id="segtree-query" />
+
+Čvor se pita za deo od `lo` do `hi` unutar svog opsega od `a` do `b`. Van njega ne daje ništa. Sasvim unutra daje svoju vrednost bez daljeg gledanja. Delimično unutra pita obe polovine i spaja njihove odgovore.
+
+<Code file="segmentTree.h" section="segtree-query" lines="63-82" />
+
+`bool` kaže da li je polovina dala nešto. Bez njega bi polovini van opsega trebala neutralna vrednost: `0` važi za zbir, ali minimumu bi trebala „beskonačnost“. Javni `query` proveri opseg i pozove `ask(1, 0, n - 1, lo, hi, result)`.
+
+<RunLink id="segtree-query" />
+
+## Na tebi je red
+
+Ovo ti početni kod ostavlja da napišeš, `starters/segment-trees/segmentTree.h` u zbirci. Popuni ga, pokreni `make check-starter-segment-trees` (ili `ctest -L starters` za sve početne kodove) i uporedi čvorove sa Graphed-om za iste vrednosti.
+
+<CopyStarter />
+
+<AlgorithmHeading id="segtree-update" />
+
+Napiši `update`: izmena jedne vrednosti, uz usklađivanje `values[index]` (`std::out_of_range` kad indeks nije od `0` do `n - 1`). Siđi od korena do njenog lista, kao pri pravljenju, ali samo u jednu polovinu, postavi list i na putu nagore preračunaj svaki čvor iz njegove dve polovine.
+
+Savet: napiši silazak kao rekurzivnu pomoćnu funkciju nad čvorom i njegovim opsegom, kao pri pravljenju. Menjaju se samo čvorovi na tom jednom putu, pa izmena traje `O(log n)`.
+
+<RunLink id="segtree-update" />
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

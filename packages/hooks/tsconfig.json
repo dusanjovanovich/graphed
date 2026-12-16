@@ -1,0 +1,4 @@
+{
+  "extends": "@graphed/config/tsconfig.react.json",
+  "include": ["src"]
+}

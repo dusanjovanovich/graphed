@@ -1,0 +1,38 @@
+Brisanje iz B-stabla vadi ključ iz lista, pa pazi da nijedan čvor ne ostane manje nego dopola pun: čvor kome nedostaje **pozajmljuje** ključ od brata koji ima viška, ili se **spaja** sa bratom.
+
+## Ideja
+
+Svaki čvor osim korena drži bar `⌈m/2⌉ − 1` ključeva. Ključ u unutrašnjem čvoru prvo se zamenjuje svojim **prethodnikom** (najvećim ključem ispod deteta pre njega), koji je uvek u listu; zato brisanje uvek vadi ključ iz lista.
+
+Ako tom listu sada nedostaje ključ:
+
+- **Pozajmica:** brat sa više od minimuma pozajmljuje ključ preko roditelja. Roditeljev ključ između njih silazi u čvor kome nedostaje, a bratov najbliži ključ ide gore na njegovo mesto.
+- **Spajanje:** ako nijedan brat nema viška, čvor i brat se spajaju, a roditeljev ključ između njih silazi. Roditelj gubi ključ i sad i njemu može nedostajati, pa popravka ide naviše.
+
+Kad koren izgubi poslednji ključ, njegovo jedino dete postaje koren: samo tako B-stablo postaje niže.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Siđi** do čvora sa ključem. Nije tu: gotovo.
+2. **U listu:** izvadi ga. **U unutrašnjem čvoru:** zameni ga prethodnikom, pa izvadi njega iz njegovog lista.
+3. **Dok čvoru nedostaje ključ:** pozajmi od levog brata, inače od desnog; inače se spoji sa bratom i idi gore do roditelja.
+4. **Koren bez ključeva** ustupa mesto detetu.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Silazak i popravke na povratku su oba `O(log_m n)` nivoa; pozajmica odmah završava popravku.
+
+## Kada se koristi
+
+- **Baze podataka i sistemi datoteka,** gde brisanje mora da drži indeks niskim kao i ubacivanje.
+
+## Pazi
+
+- Prvo probaj pozajmicu, pa spajanje: spajanje može da se prenese do korena, pozajmica nikad.
+- Koji brat prvo, stvar je izbora; ovde levi, i kod pozajmice i kod spajanja.
+
+<TryIt preset="two-three" />

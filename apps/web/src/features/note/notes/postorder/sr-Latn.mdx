@@ -1,0 +1,32 @@
+Obilazak postorder posećuje čvor posle svega što je ispod njega: celo levo podstablo, pa celo desno, pa čvor.
+
+## Ideja
+
+Od tri stvari u svakom čvoru (obići levo, obići desno, ispisati čvor) postorder ispisuje čvor **poslednji**. Tako svako dete dolazi pre roditelja, a koren na samom kraju.
+
+## Kako radi
+
+1. **Počni** od korena.
+2. **Idi levo** i završi celo levo podstablo.
+3. **Idi desno** i završi desno podstablo.
+4. **Ispiši** čvor.
+5. **Vrati se** roditelju.
+
+## Cena
+
+<Complexity time="O(n)" space="O(h)" />
+
+Svaki čvor se ispiše jednom; stek je dubok koliko je stablo visoko.
+
+## Kada se koristi
+
+- **Brisanje stabla:** prvo oslobodi decu, pa roditelja koji na njih pokazuje.
+- **Računanje od listova:** veličina, visina ili zbir podstabla traže prvo one od dece.
+- **Postfiksni zapis:** stablo izraza u postorderu glasi `3 4 5 * +`, spremno za kalkulator sa stekom.
+
+## Pazi
+
+- Koren izlazi poslednji, pa se postorder ispis ne može koristiti pre kraja.
+- Kao i svaki rekurzivni obilazak, vrlo duboko stablo traži eksplicitni stek.
+
+<TryIt preset="bst" />

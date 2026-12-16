@@ -1,0 +1,35 @@
+Die Tiefensuche folgt einem Weg so weit wie möglich, geht dann zur letzten Stelle mit einer unerkundeten Wahl zurück und versucht diese.
+
+## Die Idee
+
+DFS ist von Natur aus **rekursiv**: Um einen Knoten zu erkunden, markiere ihn und erkunde dann jeden unbesuchten Nachbarn vollständig, bevor du zum nächsten gehst. Der Aufrufstapel merkt sich, wohin es zurückgeht. (Ein eigener Stapel leistet dasselbe ohne Rekursion.)
+
+## So funktioniert es
+
+1. **Rufe** `DFS(u)` für den Start auf.
+2. **Markiere** `u` als besucht.
+3. **Für jeden Nachbarn** `v` von `u`: Ist `v` besucht, überspringen; sonst `u` zum Vorgänger machen und **rekursiv** `DFS(v)` aufrufen.
+4. Sind alle Nachbarn erledigt, **zum Aufrufer zurückkehren**, der mit seinem nächsten Nachbarn weitermacht.
+
+Die Reihenfolge, in der Knoten zuerst markiert werden, ist die _Entdeckungsreihenfolge_; die Reihenfolge, in der sie zurückkehren, die _Abschlussreihenfolge_.
+
+## Aufwand
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+Der Speicher ist die Tiefe der Rekursion, und die ist bei einem langen Weg der ganze Graph.
+
+## Wann sie passt
+
+- **Zyklen.** Trifft man in einem gerichteten Graphen auf einen Knoten, der noch auf dem Aufrufstapel liegt, gibt es einen Zyklus.
+- **Reihenfolgen.** Die umgekehrte Abschlussreihenfolge ist eine topologische Ordnung eines DAG.
+- **Struktur.** Brücken, Artikulationspunkte und starke Zusammenhangskomponenten bauen alle auf DFS auf.
+- **Labyrinthe und Rätsel**, wenn _ein_ Weg genügt und nicht der kürzeste gesucht ist.
+
+## Vorsicht
+
+- Die Wege, die DFS findet, sind keine kürzesten Wege.
+- Tiefe Graphen können in rekursivem Code den Aufrufstapel sprengen; nimm für sehr große Eingaben einen eigenen Stapel.
+- Wie BFS erkundet sie nur die Komponente des Starts.
+
+<TryIt />

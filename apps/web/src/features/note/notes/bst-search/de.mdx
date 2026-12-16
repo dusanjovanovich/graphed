@@ -1,0 +1,32 @@
+Die Suche in einem Suchbaum vergleicht den Schlüssel mit einem Knoten pro Ebene: kleiner geht nach links, größer nach rechts, bis der Schlüssel auftaucht oder der Weg endet.
+
+## Die Idee
+
+Ein **Suchbaum** hält an jedem Knoten eine Regel ein: Jeder Schlüssel im linken Teilbaum ist kleiner, jeder im rechten größer. Ein Vergleich verrät also, in welcher Hälfte der Schlüssel liegen muss, und die andere Hälfte muss man nie ansehen.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Beginne** bei der Wurzel.
+2. **Vergleiche** den Schlüssel mit dem Knoten. Kleiner: nach links. Größer: nach rechts.
+3. **Gleich:** gefunden.
+4. **Eine leere Stelle:** Der Schlüssel ist nicht im Baum, und genau dort würde er hingehören.
+
+## Kosten
+
+<Complexity time="O(h)" space="O(1)" />
+
+Ein Knoten pro Ebene, die Kosten sind also die Höhe `h` des Baums. Ein ausgeglichener Baum mit `n` Schlüsseln ist etwa `log n` hoch (eine Million Schlüssel in 20 Schritten); ein Baum aus sortierten Schlüsseln ist eine Kette, `n` hoch.
+
+## Wann man es nimmt
+
+- **Nachschlagen in einer sortierten Menge oder Abbildung,** die sich ändert: Einfügen und Löschen halten die Ordnung, ohne neu zu sortieren.
+- **Der nächste Schlüssel:** Wo eine Suche scheitert, liegen die nächsten Schlüssel auf beiden Seiten daneben.
+
+## Vorsicht
+
+- Die Geschwindigkeit hängt von der Form ab. Sortiert eingefügte Schlüssel ergeben eine Kette, und die Suche wird zum Durchlaufen einer Liste; ausgeglichene Bäume (AVL, Rot-Schwarz) verhindern das.
+- Nur ein Suchbaum lässt sich so durchsuchen; bei jedem anderen Baum sagt ein Vergleich nichts.
+
+<TryIt preset="bst" />

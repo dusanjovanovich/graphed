@@ -1,0 +1,35 @@
+Hafmanov kod daje svakom slovu sopstveni niz bitova: kratak za česta slova, dug za retka. To je najkraći takav kod za tekst, a pravi se odozdo, najpre od najređih slova.
+
+## Ideja
+
+Svako slovo počinje kao zasebno stablo, list težine koliko se često javlja. Uzmi dva najlakša stabla, okači ih pod novi čvor čija je težina njihov zbir, i vrati ga. Ponavljaj dok ne ostane jedno stablo.
+
+Kod slova je njegov put od korena: 0 za svaki korak levo, 1 za svaki korak desno. Retka slova su spojena rano, pa završe duboko, sa dugim kodovima; česta se spoje kasno i ostanu blizu korena.
+
+Nijedan kod nije početak drugog, jer je svako slovo list: čitajući bitove od korena, znaš da je slovo gotovo čim stigneš do lista.
+
+## Kako radi
+
+1. **Prebroj** svako slovo u tekstu.
+2. **Stavi** sva slova u red sa prioritetom po broju.
+3. **Izvadi** dva najmanja, **spoji** ih pod čvorom sa njihovim zbirom i vrati ga.
+4. **Ponavljaj** dok ne ostane jedno stablo; onda **pročitaj** kod svakog slova od korena.
+
+## Cena
+
+<Complexity time="O(k log k)" space="O(k)" />
+
+`k` različitih slova: `k − 1` spajanja, svako po nekoliko operacija nad redom.
+
+## Kada se koristi
+
+- **Kompresija:** u DEFLATE-u (zip, gzip, PNG), JPEG-u i MP3-u, obično posle nekog drugog koraka.
+- **Svaka azbuka sa nejednakim učestanostima:** što nejednakije, to veća ušteda.
+
+## Pazi
+
+- Izjednačenja se mogu razrešiti bilo kako: kodovi se razlikuju, ali je ukupna dužina uvek ista, i optimalna.
+- Dekoderu treba isto stablo, pa kod (ili brojevi) putuje sa bitovima.
+- Tekst od jednog slova i dalje traži jedan bit po slovu: kod mu je 0.
+
+<TryIt preset="abracadabra" />

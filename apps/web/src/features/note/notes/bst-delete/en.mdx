@@ -1,0 +1,32 @@
+Deleting from a search tree first finds the key, then fixes the hole it leaves in one of three ways, depending on how many children the node has.
+
+## The idea
+
+The **search-tree rule** must still hold afterwards. A node with no children can simply go. A node with one child can be replaced by that child, whose whole subtree was already on the right side of everything above. A node with **two** children needs a key that is larger than everything on its left and smaller than everything on its right: the **next larger key**, the leftmost node of its right subtree.
+
+## How it works
+
+For each key:
+
+1. **Search** for it. Not there: nothing to do.
+2. **No children:** remove the node.
+3. **One child:** the child moves up into the node's place.
+4. **Two children:** go right once, then left as far as possible to find the next larger key. Copy it into the node, then remove that node, which has no left child, so it falls under case 2 or 3.
+
+## Cost
+
+<Complexity time="O(h)" space="O(1)" />
+
+The search and the walk to the next larger key together go down at most one path: the tree's height.
+
+## When to use it
+
+- **Keeping a sorted set** as keys come and go.
+- **Understanding balanced trees:** AVL and red-black deletes start exactly like this, then repair the balance.
+
+## Watch out
+
+- The two-children case moves a different key into the node: anything holding on to the old node now sees another key.
+- Using the next larger key every time slowly tilts a tree to the left after many deletes; some versions alternate with the next smaller key.
+
+<TryIt preset="bst" />

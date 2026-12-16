@@ -1,0 +1,57 @@
+Napravićeš Hafmanov kod: binarno stablo čiji su listovi slova teksta, česta blizu korena, a retka duboko dole. Kod slova je njegov put od korena, pa česta slova dobijaju kratke kodove. Dva zaglavlja, bez STL kontejnera. Ova strana pokazuje čvor, red i pravljenje stabla; kodiranje i dekodiranje su tvoji.
+
+<CopyStarter />
+
+## Čvor
+
+List drži slovo i koliko se puta javlja. Unutrašnji čvor ne drži slovo, samo zbir brojača svoja dva podstabla.
+
+<Code file="huffmanTree.h" section="node" lines="11-16" />
+
+Drugi konstruktor pravi unutrašnji čvor od dva stabla. Njegov brojač je njihov zbir, pa je brojač korena dužina teksta.
+
+<Code file="huffmanTree.h" section="node" lines="24-29" />
+
+## Red
+
+Pravljenje stabla znači iznova uzimati dva najmanja stabla. `huffmanQueue` je red sa prioritetom u sortiranom nizu: `enqueue` ide unazad od kraja i pomera svaki veći brojač jedno mesto nazad, da napravi mesta.
+
+<Code file="huffmanTree.h" section="queue" lines="76-86" />
+
+`>` (a ne `>=`) stavlja stablo iza svih stabala sa istim brojačem. Jednaki brojači izlaze redom kojim su ušli, pa isti tekst uvek daje isto stablo.
+
+## Algoritmi
+
+<AlgorithmHeading id="huffman-build" />
+
+Prebroj slova, stavi u red po jedan list za svako slovo, pa spajaj dva najmanja stabla pod nov čvor dok ne ostane jedno. Prvo izvađeno ide levo.
+
+<Code file="huffman.h" section="huffman-build" lines="11-33" />
+
+`k` različitih slova daje `k` listova i `k - 1` spojenih stabala. Red nikad ne koristi ponovo mesto koje je jednom dao, pa mu treba mesta za `2 * k`.
+
+<RunLink id="huffman-build" />
+
+## Na tebi je red
+
+Ovo ti početni kod ostavlja da napišeš, `starters/compression/huffman.h` u zbirci. Popuni ga, pokreni `make check-starter-compression` (ili `ctest -L starters` za sve početne kodove) i uporedi svoje kodove sa onima u Graphed-u za isti tekst.
+
+<CopyStarter />
+
+<AlgorithmHeading id="huffman-encode" />
+
+Napiši `huffmanEncode`: tekst u kom je svako slovo upisano kao njegov kod, jedan string od `0` i `1`. Početni kod zadržava `assignCodes`, koji prolazi stablo i svakom listu daje njegov put u `codes`, levo `0`, desno `1`.
+
+Savet: `codes[(unsigned char)letter]` je kod slova. Tekst sa samo jednim različitim slovom ipak dobija kod od jednog bita.
+
+<RunLink id="huffman-encode" />
+
+### Dekodiranje
+
+Napiši `huffmanDecode`: čitaj bitove od korena nadole, levo za `0`, desno za `1`. Svaki list do kog stigneš je slovo; upiši ga i kreni opet od korena.
+
+Savet: nijedan kod nije početak drugog (svaki se završava u listu), pa nikad ne moraš da gledaš unapred. Proveri da dekodiranje kodiranog teksta vraća tekst.
+
+## Kuda dalje
+
+Cela implementacija, sa svakom funkcijom popunjenom, nalazi se u C++ zbirci iz koje je ova strana uzeta. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

@@ -1,0 +1,23 @@
+// @graphed/hooks: generic, app-agnostic React hooks. Named exports, so
+// knip sees an export nothing uses (a barrel of `export *` hid them).
+
+export { arrowDelta, formatHotkey, isTypingTarget, targetUsesKey, type Hotkey } from './hotkeys'
+export { createSafeStorage, safeLocalStorage, type SafeStorage } from './safe-storage'
+export { useCommitKeys } from './use-commit-keys'
+export { useControllableState } from './use-controllable-state'
+export { useCopy } from './use-copy'
+export { useElementRegistry } from './use-element-registry'
+export { useHotkeys } from './use-hotkeys'
+export { forgetKept, useKeptScroll, useKeptState } from './use-kept-state'
+export { useLastDefined } from './use-last-defined'
+export { useLatest } from './use-latest'
+export { useMediaQuery, usePrefersColorScheme, usePrefersReducedMotion } from './use-media-query'
+export { usePageMeta, type PageMeta } from './use-page-meta'
+export { usePointerDrag } from './use-pointer-drag'
+export { useRafBatch } from './use-raf-batch'
+export { useResizable, type ResizableOptions } from './use-resizable'
+export { useElementSize } from './use-element-size'
+export { useResizeObserver } from './use-resize-observer'
+export { useScrollSpy, type Section } from './use-scroll-spy'
+export { useLocalStorage } from './use-storage'
+export { useSubscription } from './use-subscription'

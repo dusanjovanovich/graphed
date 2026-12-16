@@ -1,0 +1,35 @@
+Depth-first search follows one path as far as it can go, then backs up to the last place with an unexplored choice, and tries that.
+
+## The idea
+
+DFS is naturally **recursive**: to explore a node, mark it, then explore each unvisited neighbour completely before moving to the next one. The call stack remembers where to come back to. (An explicit stack does the same job without recursion.)
+
+## How it works
+
+1. **Call** `DFS(u)` on the start.
+2. **Mark** `u` visited.
+3. **For each neighbour** `v` of `u`: if `v` is visited, skip it; otherwise make `u` its parent and **recurse** into `DFS(v)`.
+4. When every neighbour is done, **return to the caller**, which carries on with its own next neighbour.
+
+The order in which nodes are first marked is the _discovery order_; the order in which they return is the _finish order_.
+
+## Cost
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+The space is the depth of the recursion, which on a long path is the whole graph.
+
+## When to use it
+
+- **Cycles.** In a directed graph, meeting a node that is still on the call stack means there is a cycle.
+- **Ordering.** Reversed finish order is a topological order of a DAG.
+- **Structure.** Bridges, articulation points and strongly connected components are all built on DFS.
+- **Mazes and puzzles**, where you want _a_ path, not the shortest one.
+
+## Watch out
+
+- The paths DFS finds are not shortest paths.
+- Deep graphs can overflow the call stack in recursive code; use an explicit stack for very large inputs.
+- Like BFS, it only explores the start's component.
+
+<TryIt />

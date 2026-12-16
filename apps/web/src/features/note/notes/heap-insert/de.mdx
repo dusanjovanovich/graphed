@@ -1,0 +1,33 @@
+Ein Heap hält den Schlüssel, der zuerst kommt, an seiner Wurzel: den kleinsten in einem Min-Heap, den größten in einem Max-Heap. Einfügen setzt den neuen Schlüssel ans Ende des Arrays und lässt ihn **aufsteigen**, bis sein Elternknoten vor ihm kommt.
+
+## Die Idee
+
+Ein Heap ist ein Array, als Baum gelesen: Die Kinder von Element `i` sind die Elemente `d·i + 1` bis `d·i + d` (zwei in einem binären Heap). Der Baum ist also immer so voll wie möglich, Ebene für Ebene, und braucht keine Zeiger. Die **Heap-Ordnung** verlangt nur, dass jeder Elternknoten vor seinen Kindern kommt, nicht, dass Geschwister sortiert sind.
+
+Ein neuer Schlüssel kommt an die eine Stelle, die den Baum voll hält: ans Ende des Arrays, die nächste freie Stelle auf der untersten Ebene. Nur der Weg von dort zur Wurzel kann jetzt aus der Ordnung sein, also tauscht der Schlüssel mit seinem Elternknoten, solange er zuerst kommt.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Anhängen** ans Array.
+2. **Solange** er vor seinem Elternknoten kommt: tauschen.
+3. Er hält, wenn sein Elternknoten zuerst kommt, oder an der Wurzel.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Der Baum ist etwa `log_d n` Ebenen hoch, und der Schlüssel steigt höchstens so weit. Breitere Heaps (`d = 3, 4`) sind niedriger, Einfügen also billiger.
+
+## Wann man es nimmt
+
+- **Prioritätswarteschlangen:** Scheduler, Ereignissimulationen, die Ränder von Dijkstra und Prim.
+- **Die Besten eines Datenstroms:** einen Heap der `k` bisher Besten halten.
+
+## Vorsicht
+
+- Ein Heap ist nicht sortiert: Nur von der Wurzel weiß man, dass sie zuerst kommt. Das Array `1 5 2 9 6` ist ein gültiger Min-Heap.
+- Gleiche Schlüssel bleiben, wo sie landen: Ein Schlüssel steigt nur, solange er echt zuerst kommt.
+
+<TryIt preset="min-heap" />

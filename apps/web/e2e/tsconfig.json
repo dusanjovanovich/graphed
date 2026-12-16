@@ -1,0 +1,11 @@
+{
+  "extends": "@graphed/config/tsconfig.node.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    // page.evaluate() callbacks run in the browser
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": ["."]
+}

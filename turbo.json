@@ -1,0 +1,62 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build", "i18n"],
+      "env": ["ANALYZE", "VITE_SITE_URL", "VITE_REPO_URL"],
+      "outputs": ["dist/**"],
+      "outputLogs": "errors-only"
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck", "i18n"],
+      "outputLogs": "errors-only"
+    },
+    "test": {
+      "dependsOn": ["^typecheck", "i18n"],
+      "outputs": [],
+      "outputLogs": "errors-only",
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!e2e/**", "!playwright.config.ts"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["i18n"]
+    },
+    "test:coverage": {
+      "dependsOn": ["^typecheck", "i18n"],
+      "outputs": [],
+      "outputLogs": "errors-only",
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!e2e/**", "!playwright.config.ts"]
+    },
+    "build-storybook": {
+      "dependsOn": ["^typecheck"],
+      "outputs": ["storybook-static/**"],
+      "outputLogs": "errors-only"
+    },
+    "i18n": {
+      "inputs": [
+        "messages/**",
+        "!messages/sr-Cyrl.json",
+        "project.inlang/**",
+        "$TURBO_ROOT$/packages/engine/src/**/messages/*.json",
+        "!$TURBO_ROOT$/packages/engine/src/**/messages/sr-Cyrl.json",
+        "build/i18n.ts",
+        "build/compile-i18n.ts",
+        "$TURBO_ROOT$/scripts/i18n.mjs",
+        "$TURBO_ROOT$/scripts/transliterate-sr.mjs",
+        "src/features/note/notes/*/en.mdx",
+        "src/features/note/notes/*/de.mdx",
+        "src/features/note/notes/*/sr-Latn.mdx"
+      ],
+      "outputs": [
+        "src/paraglide/**",
+        "!src/paraglide/dev/**",
+        "src/features/note/notes/*/sr-Cyrl.mdx",
+        "messages/sr-Cyrl.json",
+        "$TURBO_ROOT$/packages/engine/src/**/messages/sr-Cyrl.json"
+      ],
+      "outputLogs": "errors-only"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+Prefiksno stablo (trie) čuva reči slovo po slovo: svaki čvor je prefiks, a svaka veza dodaje jedno slovo. Pretraga nikad ne poredi cele reči, samo prati slova.
+
+## Ideja
+
+Koren predstavlja prazan prefiks. Njegova deca su prva slova reči, njihova deca druga slova i tako dalje, pa je svaka reč put naniže od korena. Reči koje počinju isto dele početak puta.
+
+Nije svaki čvor reč: „te“ je na putu do „tea“ i „ten“, a nije reč. Zato čvor nosi oznaku kad se u njemu završava reč.
+
+## Kako radi
+
+Za svaku reč:
+
+1. **Kreni** od korena.
+2. **Prati** vezu za svako slovo redom.
+3. **Slovo bez veze:** reči nema.
+4. **Na poslednjem slovu:** nađena ako se u ovom čvoru završava reč, nije ako je on samo prefiks.
+
+## Cena
+
+<Complexity time="O(L)" space="O(1)" />
+
+`L` je dužina reči. Vreme ne zavisi od toga koliko reči stablo drži, samo od dužine tražene reči.
+
+## Kada se koristi
+
+- **Rečnici i provera pravopisa,** gde mnoge reči dele početak.
+- **Automatsko dopunjavanje,** jer sve ispod čvora počinje njegovim prefiksom.
+
+## Pazi
+
+- Nije dovoljno stići do poslednjeg slova: proveri oznaku kraja, inače bi se „te“ računalo kao reč.
+- Stablo sa vezom za svako slovo u svakom čvoru troši mnogo memorije; veze u mapi, kao ovde, koštaju samo onoliko koliko ih ima.
+
+<TryIt preset="tea" />

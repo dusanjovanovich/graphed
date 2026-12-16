@@ -1,0 +1,34 @@
+Eine Preorder-Traversierung besucht einen Knoten vor allem, was unter ihm liegt: den Knoten, dann seinen ganzen linken Teilbaum, dann seinen ganzen rechten.
+
+## Die Idee
+
+Jede Traversierung eines Binärbaums, die **zuerst in die Tiefe** geht, tut an jedem Knoten dieselben drei Dinge: ihn ausgeben, den linken Teilbaum durchlaufen, den rechten durchlaufen. Nur die Reihenfolge ändert sich. Preorder gibt den Knoten **zuerst** aus, also kommt ein Elternknoten immer vor seinen Kindern.
+
+## So funktioniert es
+
+1. **Beginne** bei der Wurzel.
+2. **Gib** den Knoten **aus**.
+3. **Geh nach links** und mach dasselbe für den ganzen linken Teilbaum.
+4. **Geh nach rechts** und mach dasselbe für den rechten Teilbaum.
+5. **Kehr** zum Elternknoten **zurück**, der dort weitermacht, wo er stehen geblieben ist.
+
+Der Aufrufstapel merkt sich, welche Knoten noch auf einen Teilbaum warten.
+
+## Kosten
+
+<Complexity time="O(n)" space="O(h)" />
+
+Jeder Knoten wird einmal ausgegeben. Der Stapel hält einen Knoten pro Ebene des aktuellen Pfads, seine Größe ist also die Höhe `h` des Baums: `log n` bei einem ausgeglichenen Baum, `n` bei einer Kette.
+
+## Wann man es nimmt
+
+- **Einen Baum kopieren:** Wer jeden Knoten vor seinen Kindern anlegt, baut dieselbe Form nach.
+- **Einen Baum aufschreiben,** etwa als Verzeichnisliste oder verschachtelte Gliederung.
+- **Präfixnotation:** Ein Ausdrucksbaum in Preorder liest sich `+ 3 * 4 5`.
+
+## Vorsicht
+
+- Bei einer langen Kette ist die Rekursion so tief wie der Baum; für sehr tiefe Bäume hilft ein expliziter Stapel.
+- Preorder allein legt die Form eines Baums nicht fest; zusammen mit Inorder schon.
+
+<TryIt preset="bst" />

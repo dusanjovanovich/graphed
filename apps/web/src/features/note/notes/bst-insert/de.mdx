@@ -1,0 +1,32 @@
+Einfügen in einen Suchbaum ist eine Suche, die absichtlich scheitert: hinabgehen, als suchte man den Schlüssel, und ihn an die leere Stelle setzen, an der der Weg endet.
+
+## Die Idee
+
+Die leere Stelle, an der eine Suche endet, ist der eine Ort, an dem der neue Schlüssel die **Suchbaum-Regel** einhält: Alles auf dem Weg nach unten war größer (und es ging nach links) oder kleiner (und es ging nach rechts). Ein neuer Schlüssel wird also immer ein **Blatt**; nichts, was schon im Baum ist, bewegt sich.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Beginne** bei der Wurzel. Ein leerer Baum: Der Schlüssel wird die Wurzel.
+2. **Vergleiche** den Schlüssel mit dem Knoten. Kleiner: nach links. Größer: nach rechts.
+3. **Gleich:** Der Schlüssel ist schon da; überspringen (eine Menge hält jeden Schlüssel einmal).
+4. **Eine leere Stelle:** den Schlüssel dort als neues Blatt einsetzen.
+
+## Kosten
+
+<Complexity time="O(h)" space="O(1)" />
+
+So viel wie eine Suche: die Höhe des Baums. Einen Baum aus `n` Schlüsseln aufzubauen kostet im Mittel `O(n log n)`, `O(n²)` für Schlüssel, die sortiert kommen.
+
+## Wann man es nimmt
+
+- **Eine sortierte Sammlung aufbauen,** Schlüssel für Schlüssel, mit Suchen dazwischen.
+- **Sehen, was die Reihenfolge bewirkt:** dieselben Schlüssel in zwei Reihenfolgen einfügen und die Formen vergleichen.
+
+## Vorsicht
+
+- Die Reihenfolge der Schlüssel bestimmt die Form. `1 2 3 4 5` ergibt eine Kette; `3 1 4 2 5` einen buschigen Baum mit denselben Schlüsseln.
+- Hier gleicht nichts aus: AVL- und Rot-Schwarz-Bäume setzen Rotationen auf dieses Einfügen, um die Höhe nahe `log n` zu halten.
+
+<TryIt preset="bst" />

@@ -1,0 +1,34 @@
+A pre-order traversal visits a node before anything under it: the node, then its whole left subtree, then its whole right subtree.
+
+## The idea
+
+Every binary-tree traversal that goes **deep first** does the same three things at each node: output it, walk the left subtree, walk the right one. Only the order changes. Pre-order outputs the node **first**, so a parent always comes before its children.
+
+## How it works
+
+1. **Start** at the root.
+2. **Output** the node.
+3. **Go left** and do the same for the whole left subtree.
+4. **Go right** and do the same for the right subtree.
+5. **Return** to the parent, which carries on where it left off.
+
+The call stack remembers which nodes are still waiting for a subtree to finish.
+
+## Cost
+
+<Complexity time="O(n)" space="O(h)" />
+
+Each node is output once. The stack holds one node per level on the current path, so its size is the tree's height `h`: `log n` for a balanced tree, `n` for a chain.
+
+## When to use it
+
+- **Copying a tree:** creating each node before its children rebuilds the same shape.
+- **Writing a tree down,** as in a file system listing or a nested outline.
+- **Prefix notation:** an expression tree in pre-order reads `+ 3 * 4 5`.
+
+## Watch out
+
+- On a long chain the recursion is as deep as the tree; use an explicit stack for very deep trees.
+- Pre-order alone doesn't fix a tree's shape; with in-order beside it, it does.
+
+<TryIt preset="bst" />

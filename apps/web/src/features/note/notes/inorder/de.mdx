@@ -1,0 +1,34 @@
+Eine Inorder-Traversierung besucht einen Knoten zwischen seinen Teilbäumen: den ganzen linken Teilbaum, dann den Knoten, dann den ganzen rechten.
+
+## Die Idee
+
+An jedem Knoten gibt es drei Dinge zu tun: den linken Teilbaum durchlaufen, den Knoten ausgeben, den rechten durchlaufen. Inorder gibt den Knoten **in der Mitte** aus. In einem Suchbaum, in dem links alles kleiner und rechts alles größer ist, kommen die Schlüssel so **sortiert** heraus.
+
+## So funktioniert es
+
+1. **Beginne** bei der Wurzel.
+2. **Geh nach links** und erledige den ganzen linken Teilbaum.
+3. **Gib** den Knoten **aus**.
+4. **Geh nach rechts** und erledige den rechten Teilbaum.
+5. **Kehr** zum Elternknoten **zurück**.
+
+Der Aufrufstapel hält die Knoten, die auf ihren linken Teilbaum warten.
+
+## Kosten
+
+<Complexity time="O(n)" space="O(h)" />
+
+Jeder Knoten wird einmal ausgegeben; der Stapel ist so tief, wie der Baum hoch ist.
+
+## Wann man es nimmt
+
+- **Sortierte Ausgabe** aus einem Suchbaum, ohne zu sortieren.
+- **Einen Suchbaum prüfen:** Ein Baum ist genau dann ein Suchbaum, wenn seine Schlüssel in Inorder streng steigen.
+- **Infixnotation:** Ein Ausdrucksbaum in Inorder liest sich `3 + 4 * 5` (mit Klammern, wo nötig).
+
+## Vorsicht
+
+- Bei einem Baum, der kein Suchbaum ist, ist Inorder nur eine Reihenfolge; sortiert wird nichts.
+- Eine Kette (Schlüssel schon sortiert eingefügt) ist so tief wie lang: Der Stapel wächst auf `n`.
+
+<TryIt preset="bst" />

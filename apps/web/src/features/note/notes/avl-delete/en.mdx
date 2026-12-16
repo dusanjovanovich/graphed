@@ -1,0 +1,30 @@
+Deleting from an AVL tree is a search-tree delete followed by the same walk back up as an insert: every node on the way gets its balance checked, and any that reaches `±2` is rotated back.
+
+## The idea
+
+Taking a node out can shorten one side of every node above it. The **balance** of each of those nodes (right height minus left, shown as a badge) can drop to `±2`, which breaks the AVL rule. Rotations fix it, as after an insert, with one difference: a rotation after a delete can make that subtree shorter, so the node above may now be out of balance too. A delete can rotate at **several** places on its way up.
+
+## How it works
+
+For each key:
+
+1. **Delete** it as in a search tree: a leaf goes, a lone child moves up, and a node with two children takes the next larger key, whose own node goes instead.
+2. **Walk back up** from where a node left the tree to the root, working out each balance.
+3. **A balance of ±2:** rotate toward the lighter side; if the heavy child leans the other way, rotate it first. Then keep going up.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The tree is `O(log n)` tall, and each node on the way up needs at most two rotations.
+
+## When to use it
+
+- **Sets and maps that shrink as well as grow,** and must keep their lookups fast.
+
+## Watch out
+
+- With two children, the node that leaves is the **next larger key's** node, deeper down; rebalancing starts there, not where the key was.
+- A heavy child with a balance of `0` (possible only after a delete) needs just one rotation.
+
+<TryIt preset="avl" />

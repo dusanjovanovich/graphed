@@ -1,0 +1,32 @@
+Finding an element's set means climbing from it to its tree's root. Path compression makes the climb pay for itself: on the way back, every element passed is pointed straight at the root.
+
+## The idea
+
+The root names the set, so a find is a walk up the parents until one points nowhere. Nothing stops that walk from being long in a tall tree.
+
+But once the root is known, every element on the path can point straight at it. They stay in the same set; only their path gets shorter. The next find from any of them, or from anything below them, takes one step to reach the top.
+
+## How it works
+
+For each element `x`:
+
+1. **Climb** from `x` up its parents until one has no parent: that's the root.
+2. **Compress:** point every element on the way straight at the root.
+
+## Cost
+
+<Complexity time="O(α(n))" space="O(1)" />
+
+With union by rank, compression brings the cost per operation down to the inverse Ackermann function `α(n)`, which is at most 4 for any input that fits in the universe.
+
+## When to use it
+
+- **Every find** in a union-find: it costs nothing extra and keeps later finds short.
+- **Kruskal's algorithm** and other connectivity work with many queries.
+
+## Watch out
+
+- Compression changes parents, not sets: two elements are in one set exactly when they were before.
+- Done recursively, compression can overflow the stack on a very tall tree; the loop here doesn't.
+
+<TryIt preset="chain" />

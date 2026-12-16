@@ -1,0 +1,35 @@
+AVL stablo je stablo pretrage koje sámo ostaje nisko: posle svakog ubacivanja vraća se nagore, i gde god je jedna strana postala dva nivoa viša od druge, **rotira** stablo nazad u balans.
+
+## Ideja
+
+Stablo pretrage je brzo onoliko koliko je nisko, a ključevi koji stižu poređani prave lanac. AVL stabla dodaju jedno pravilo: u svakom čvoru visine dva podstabla razlikuju se **najviše za jedan**. Ta razlika (desna visina minus leva) je **balans** čvora, prikazan kao oznaka: `−1`, `0` ili `+1`.
+
+Ubacivanje menja visine samo na putu kojim je prošlo, pa samo ti čvorovi mogu prekršiti pravilo, i to samo tako što dođu do `±2`. **Rotacija** to popravlja: dete na težoj strani penje se na mesto čvora, a čvor postaje njegovo dete. Ključevi ostaju u redu; menja se samo oblik.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Ubaci** ga kao u stablo pretrage: siđi do praznog mesta.
+2. **Vrati se nagore** do korena. Kod svakog čvora izračunaj njegov balans.
+3. **Balans ±2:** rotiraj ka lakšoj strani.
+   - Teže dete je nagnuto **na istu stranu** (levo-levo, desno-desno): jedna rotacija.
+   - Nagnuto je **na drugu stranu** (levo-desno, desno-levo): prvo rotiraj dete, pa čvor.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Pravilo drži visinu ispod oko `1,44 log₂ n`, pa silazak, povratak i rotacije zajedno traju `O(log n)`. Posle ubacivanja treba rotirati najviše na jednom mestu (jednom ili dvaput).
+
+## Kada se koristi
+
+- **Pretrage koje moraju ostati brze,** kojim god redom ključevi stižu.
+- **Skupovi i mape koji se često čitaju:** AVL stabla su malo niža od crveno-crnih, pa su pretrage malo brže.
+
+## Pazi
+
+- Svaki čvor mora da čuva svoju visinu (ili balans); ovaj prikaz je računa usput.
+- Rotacije menjaju ko je čiji roditelj, nikad redosled ključeva: obilazak u redosledu (in-order) isti je pre i posle.
+
+<TryIt preset="avl" />

@@ -1,0 +1,97 @@
+You'll build a graph out of linked lists: a list of nodes, and for each node a list of the edges that leave it. Every node and edge is allocated by hand, with no STL containers, and the whole thing is a header-only template over the node's value and the edge's weight. This page shows the core and four of the algorithms; the rest are yours to write.
+
+<CopyStarter />
+
+## Nodes and edges
+
+A node holds its value, a pointer to the next node in the graph's list, and `adj`, the first of its own edges. `status` is scratch space for the algorithms: a "seen" mark in a search, an index into an array in Dijkstra.
+
+<Code file="linkedGraph.h" section="node" lines="10-17" />
+
+An edge points at the node it goes to and at the next edge of the same list. Its weight is any type with `+` and `<`.
+
+<Code file="linkedGraph.h" section="edge" lines="43-48" />
+
+## Adding an edge
+
+Both lists keep the order things were added in, so a new edge goes at the end of its node's list. That order matters: every algorithm visits a node's neighbours in it, which is why Graphed visits them in the order you drew the edges.
+
+<Code file="linkedGraph.h" section="add" lines="157-174" />
+
+`addNode` is the same walk along the node list. An undirected graph is stored as a directed one with each edge added both ways.
+
+## The algorithms
+
+The algorithms are free function templates in `graphAlgorithms.h`, apart from the class, the way the STL keeps its algorithms apart from its containers. They only use the graph's public side: the two lists, `findNode` and `numberOfNodes`.
+
+<AlgorithmHeading id="bfs" />
+
+A queue holds the nodes found but not yet explored. A node is marked when it goes into the queue, not when it comes out, so it goes in once.
+
+<Code file="graphAlgorithms.h" section="bfs" lines="47-63" />
+
+`Queue` is a plain array queue from `Queues.h`, sized to the number of nodes, since no node is queued twice.
+
+<RunLink id="bfs" />
+
+<AlgorithmHeading id="dijkstra" />
+
+Dijkstra settles nodes in order of distance from the start. Each node gets an index (its `status`), so distances live in arrays, and a priority queue hands out the closest unsettled node.
+
+<Code file="graphAlgorithms.h" section="dijkstra" lines="274-296" />
+
+The `if` inside the edge loop is the relaxation: a shorter way to `v` through `u` replaces the old one. Pushing `v` again lowers its priority in place; the queue's `push` does that (decrease-key).
+
+<RunLink id="dijkstra" />
+
+<AlgorithmHeading id="prim" />
+
+Prim is Dijkstra with one change: a node's priority is the weight of the lightest edge from the tree to it, not its distance from the start. `best` holds that weight and `parent` the tree node at the edge's other end.
+
+<Code file="graphAlgorithms.h" section="prim" lines="335-357" />
+
+A node joins the tree when it comes out of the queue, with the edge that brought it, in both directions, since the tree is undirected too.
+
+<RunLink id="prim" />
+
+<AlgorithmHeading id="kruskal" />
+
+Kruskal takes the edges lightest first and keeps each one that joins two different trees. Before this loop the function collects every edge once and sorts them by weight with a merge sort (`sortEdgesByWeight`), which is stable, so equal weights keep their order; `disjointSet` is union-find on the node indices.
+
+<Code file="graphAlgorithms.h" section="kruskal" lines="500-510" />
+
+`Union` returns `false` when both ends are in the same tree already, which is exactly the edge that would close a cycle.
+
+<RunLink id="kruskal" />
+
+## Your turn
+
+These are left for you in the starter, the collection's `starters/graphs/` (the button copies both files, each under a line naming its place). Fill them in, run `make check-starter-graphs` (or `ctest -L starters` for every starter), and compare with Graphed on the same graph.
+
+<CopyStarter />
+
+<AlgorithmHeading id="dfs" />
+
+Write `dfs`. Reset every `status` to 0, then from the start node: mark it, write it into `order`, and go on the same way from each neighbour that is still unmarked, in edge-list order. Return how many nodes you wrote, 0 when the start isn't in the graph.
+
+Hint: recursion is the stack, so write a helper that visits one node and calls itself. The order you write is preorder, the order nodes are first reached.
+
+<RunLink id="dfs" />
+
+<AlgorithmHeading id="topo" />
+
+Finish `topologicalSort`, Kahn's algorithm. The starter counts each node's incoming edges in `status` and queues the nodes with none. Write the loop: take a node out, write it into `order`, and lower the count of every node its edges point to, queueing each one that reaches 0.
+
+Hint: the count you return is the cycle report. Fewer than `numberOfNodes()` means a cycle: the nodes left out are on it or behind it.
+
+<RunLink id="topo" />
+
+### Delete a node
+
+Write `deleteNode`. Unlink the node from the node list, free its own edges, remove the edges that point at it, and return whether it was there.
+
+Hint: the first node of the list has no "previous" to relink, so handle it on its own. `deleteEdgeToNode` already removes the edges into a node. Check with `showAll()` before and after.
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. Graphed's own notes on each algorithm explain the idea behind the code.

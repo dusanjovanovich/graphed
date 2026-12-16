@@ -1,0 +1,8 @@
+{
+  "extends": "@graphed/config/tsconfig.node.json",
+  "include": ["vite.config.ts", "build", "scripts", "playwright.config.ts"],
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler"
+  }
+}

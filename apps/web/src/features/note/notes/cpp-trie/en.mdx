@@ -1,0 +1,57 @@
+You'll build a trie: a tree that keeps words letter by letter, so words that start the same share the start of their path. It is one header with no STL containers, and insert, search and the prefix query are member functions of the trie. This page shows the node, insert and search; listing words by prefix and removing a word are yours.
+
+<CopyStarter />
+
+## The node
+
+A node has one child pointer per letter, `a` to `z`, and a mark for "a word ends here". It doesn't store its own letter: the slot it hangs from in its parent is the letter.
+
+<Code file="trie.h" section="node" lines="12-15" />
+
+`children[c - 'a']` follows letter `c`. The root is an empty node that stands for the empty prefix, so the trie always has one.
+
+## The algorithms
+
+<AlgorithmHeading id="trie-insert" />
+
+Insert follows the word's letters down from the root, adding a node wherever one is missing, and marks the last node as the end of a word.
+
+<Code file="trie.h" section="trie-insert" />
+
+`child` is a reference to the slot in the array, so `child = new trieNode()` hangs the new node in its parent without a second lookup.
+
+<RunLink id="trie-insert" />
+
+<AlgorithmHeading id="trie-search" />
+
+`find` follows a prefix and gives back the node it leads to, or `nullptr` at the first letter with no child. A word is in the trie when its node exists and is marked.
+
+<Code file="trie.h" section="trie-search" />
+
+Without the `isEnd` check, "car" would be found in a trie that only holds "cart".
+
+<RunLink id="trie-search" />
+
+## Your turn
+
+These are left for you in the starter, the collection's `starters/tries/trie.h`. Fill it in, run `make check-starter-tries` (or `ctest -L starters` for every starter), and compare with Graphed on the same words.
+
+<CopyStarter />
+
+<AlgorithmHeading id="trie-prefix" />
+
+Write `wordsWithPrefix`: every word that starts with a prefix, in alphabetical order. Fill `words` with up to `capacity` of them and return how many there are in all, even past `capacity`. Find the prefix's node with `find`, then walk everything under it with a recursive helper of your own that writes a word wherever a node is marked.
+
+Hint: visit the children from `a` to `z`, and write a node's word before going into its children. Then a word comes before the longer words it starts, and the list comes out sorted with no sorting step. Push a letter onto the word on the way down and pop it on the way back.
+
+<RunLink id="trie-prefix" />
+
+### Remove a word
+
+Write `remove`, which the starter adds as a stub at the end of the search part: unmark the word's last node, free the nodes that no word needs any more, from the bottom up, and return whether the word was there.
+
+Hint: a node can go when it is not the end of a word and has no children. Recursion makes the bottom-up part easy: free a child after the call returns, then decide about the node itself. `numberOfWords` goes down by one. Check that the other words, including longer ones the removed word starts, are still found.
+
+## Where to go next
+
+The full implementation is in the C++ collection this page is taken from. Removing a word is only in its starter, with no solution beside it, so that one is all yours. Graphed's own notes on each algorithm explain the idea behind the code.

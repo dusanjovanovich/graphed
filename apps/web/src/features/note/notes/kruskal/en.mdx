@@ -1,0 +1,35 @@
+Kruskal's algorithm builds a minimum spanning tree by taking the cheapest edges first and skipping any edge that would close a cycle.
+
+## The idea
+
+Start with every node on its own: a forest of single-node trees. Go through the edges from lightest to heaviest. An edge between two different trees joins them, and it is the cheapest way to do so, so keep it. An edge inside one tree would close a cycle, so skip it.
+
+## How it works
+
+1. **Sort** the edges by weight, and put every node in a set of its own.
+2. **For each edge** `u`–`v`, lightest first:
+3. **If `u` and `v` are in different sets**, add the edge to the tree and **merge** the two sets.
+4. **Otherwise skip it**: `u` and `v` are already connected, so it would close a cycle.
+5. After the last edge, the kept edges form a minimum spanning forest: one tree per component.
+
+The sets are kept in a **union-find** structure, which answers "same set?" and merges sets in nearly constant time.
+
+## Cost
+
+<Complexity time="O(E log E)" space="O(V)" />
+
+Sorting the edges dominates; the union-find work is almost linear.
+
+## When to use it
+
+- **Sparse graphs**, or when the edges come as a list anyway.
+- **Disconnected graphs**: you get a spanning forest, one tree per component.
+- **Clustering**: stopping before the last few merges leaves groups of close nodes.
+
+## Watch out
+
+- It needs an **undirected** graph.
+- Self-loops and the heavier of two parallel edges are always skipped: they can't join two different trees.
+- Ties can be broken in either order. The total weight is the same either way.
+
+<TryIt preset="weighted" />

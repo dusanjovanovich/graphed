@@ -1,0 +1,35 @@
+Löschen aus einem Rot-Schwarz-Baum beginnt wie im Suchbaum. Einen roten Knoten zu entfernen verletzt keine Regel; einen schwarzen zu entfernen lässt jedem Pfad durch seine Stelle **ein Schwarz fehlen**, und der Rest des Algorithmus ersetzt dieses Schwarz.
+
+## Die Idee
+
+Die Stelle, der ein Schwarz fehlt (der Knoten, der an die Stelle gerückt ist, oder die leere Stelle selbst), heißt hier **kurz**. Ist sie rot, wird sie einfach schwarz, und nichts fehlt. Ist sie schwarz, muss das fehlende Schwarz von der Seite ihres **Geschwisterknotens** kommen, die auf jedem Pfad ein Schwarz mehr hat als die kurze Seite.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **Löschen** wie im Suchbaum. Bei zwei Kindern geht der Knoten des nächstgrößeren Schlüssels.
+2. **Ein roter Knoten ging:** fertig.
+3. **Ein schwarzer Knoten ging:** solange die kurze Stelle schwarz und nicht die Wurzel ist, den Geschwisterknoten ansehen:
+   - **Er ist rot:** hochrotieren und Farben mit dem Elternknoten tauschen. Die kurze Stelle hat nun einen schwarzen Geschwisterknoten; weiter.
+   - **Er ist schwarz, ohne rotes Kind:** ihn rot färben. Nun fehlt beiden Seiten des Elternknotens ein Schwarz, also ist der **Elternknoten** kurz: nach oben.
+   - **Nur der nahe Neffe ist rot** (das Kind des Geschwisterknotens auf der kurzen Seite): ihn an die Stelle des Geschwisterknotens rotieren und Farben tauschen, damit der ferne Neffe rot ist.
+   - **Der ferne Neffe ist rot:** den Geschwisterknoten an die Stelle des Elternknotens rotieren, ihm dessen Farbe geben und Elternknoten und fernen Neffen schwarz färben. Das Schwarz ist zurück; fertig.
+4. **Eine rote kurze Stelle** wird schwarz.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Die kurze Stelle wandert nur nach oben, die Schleife läuft also höchstens so oft, wie der Baum hoch ist; ein Löschen rotiert höchstens dreimal.
+
+## Wann man es nimmt
+
+- **Sortierte Maps und Mengen,** die schrumpfen wie wachsen, mit garantiert `O(log n)` je Änderung.
+
+## Vorsicht
+
+- Nur der Fall „schwarzer Geschwisterknoten mit schwarzen Kindern“ wiederholt sich; jeder andere endet nach höchstens zwei weiteren Schritten.
+- Eine leere Stelle zählt als schwarz: Geht ein Blatt, ist seine eigene leere Stelle die kurze.
+
+<TryIt preset="red-black" />

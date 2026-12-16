@@ -1,0 +1,28 @@
+{
+  "$schema": "https://inlang.com/schema/project-settings",
+  "baseLocale": "en",
+  "locales": ["en", "de", "sr-Latn", "sr-Cyrl"],
+  "modules": ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
+  "plugin.inlang.messageFormat": {
+    "pathPattern": [
+      "./messages/{locale}.json",
+      "../../packages/engine/src/core/messages/{locale}.json",
+      "../../packages/engine/src/structures/graph/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/graph/messages/{locale}.json",
+      "../../packages/engine/src/structures/tree/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/tree/messages/{locale}.json",
+      "../../packages/engine/src/structures/heap/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/heap/messages/{locale}.json",
+      "../../packages/engine/src/structures/btree/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/btree/messages/{locale}.json",
+      "../../packages/engine/src/structures/trie/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/trie/messages/{locale}.json",
+      "../../packages/engine/src/structures/huffman/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/huffman/messages/{locale}.json",
+      "../../packages/engine/src/structures/union-find/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/union-find/messages/{locale}.json",
+      "../../packages/engine/src/structures/segment-tree/messages/{locale}.json",
+      "../../packages/engine/src/algorithms/segment-tree/messages/{locale}.json"
+    ]
+  }
+}

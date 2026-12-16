@@ -1,0 +1,34 @@
+Obilazak inorder posećuje čvor između njegovih podstabala: celo levo podstablo, pa čvor, pa celo desno.
+
+## Ideja
+
+U svakom čvoru ima tri stvari: obići levo podstablo, ispisati čvor, obići desno. Inorder ispisuje čvor **u sredini**. U stablu pretrage, gde je levo sve manje a desno sve veće, ključevi tako izlaze **sortirani**.
+
+## Kako radi
+
+1. **Počni** od korena.
+2. **Idi levo** i završi celo levo podstablo.
+3. **Ispiši** čvor.
+4. **Idi desno** i završi desno podstablo.
+5. **Vrati se** roditelju.
+
+Stek poziva drži čvorove koji čekaju da im se levo podstablo završi.
+
+## Cena
+
+<Complexity time="O(n)" space="O(h)" />
+
+Svaki čvor se ispiše jednom; stek je dubok koliko je stablo visoko.
+
+## Kada se koristi
+
+- **Sortiran ispis** iz stabla pretrage, bez sortiranja.
+- **Provera stabla pretrage:** stablo je stablo pretrage tačno kada su mu ključevi u inorderu strogo rastući.
+- **Infiksni zapis:** stablo izraza u inorderu glasi `3 + 4 * 5` (sa zagradama gde treba).
+
+## Pazi
+
+- Na stablu koje nije stablo pretrage inorder je samo jedan redosled; ništa ne sortira.
+- Lanac (ključevi ubačeni već sortirani) dubok je koliko i dug: stek raste do `n`.
+
+<TryIt preset="bst" />

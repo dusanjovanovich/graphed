@@ -1,0 +1,29 @@
+Heapify pretvara bilo koji niz u hip na licu mesta, odozdo nagore: svaki roditelj, od poslednjeg nazad do korena, **tone** na svoje mesto. Treba mu samo `O(n)`, manje nego da se ključevi ubacuju jedan po jedan.
+
+## Ideja
+
+List je hip sam za sebe, a polovina niza (ili više) su listovi. Kreni unazad od poslednjeg roditelja: kad roditelj dođe na red, podstabla ispod njega su već hipovi, pa ga je dovoljno samog spustiti, kao posle vađenja korena, da celo njegovo podstablo postane hip. Kad prođe red korena, niz je jedan hip.
+
+## Kako radi
+
+Za svakog roditelja, od poslednjeg (`(n − 2) / d`) nazad do korena:
+
+1. **Dok** neko dete dolazi pre njega: zameni ga sa detetom koje dolazi prvo.
+
+## Cena
+
+<Complexity time="O(n)" space="O(1)" />
+
+Većina elemenata je pri dnu i tone tek malo: polovina su listovi i ne miču se, četvrtina tone najviše jedan nivo, osmina najviše dva. Kad se sabere, to je manje od `n` zamena za binarni hip. Ubacivanje ključeva jedan po jedan koštalo bi `O(n log n)`.
+
+## Kada se koristi
+
+- **Pravljenje reda sa prioritetom** od ključeva koje već imaš.
+- **Prva polovina hip sortiranja.**
+
+## Pazi
+
+- Unapred (prvo koren) ne radi: podstabla roditelja moraju biti hipovi pre nego što on potone.
+- Heapify zadržava svaki ključ, ali ne i njihov redosled: pomera samo koliko mora.
+
+<TryIt preset="shuffled" />

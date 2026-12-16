@@ -1,0 +1,9 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": { "source.fixAll.oxc": "explicit" },
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "tailwindCSS.experimental.configFile": "apps/web/src/index.css",
+  "files.associations": { "*.css": "tailwindcss" },
+  "search.exclude": { "**/coverage": true, "**/dist": true, "**/.turbo": true }
+}

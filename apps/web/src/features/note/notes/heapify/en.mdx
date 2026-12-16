@@ -1,0 +1,29 @@
+Heapify turns any array into a heap in place, bottom-up: every parent, from the last one back to the root, **sinks** into place. It takes only `O(n)`, less than inserting the keys one by one.
+
+## The idea
+
+A leaf is a heap on its own, and half the array (or more) is leaves. Work backwards from the last parent: by the time a parent's turn comes, the subtrees under it are heaps already, so sinking the parent alone, as after taking a heap's root out, makes its whole subtree a heap. When the root's turn has passed, the array is one heap.
+
+## How it works
+
+For each parent, from the last one (`(n − 2) / d`) back to the root:
+
+1. **While** a child comes before it: swap it with the child that comes first.
+
+## Cost
+
+<Complexity time="O(n)" space="O(1)" />
+
+Most items are near the bottom and sink only a little: half are leaves and don't move, a quarter sink at most one level, an eighth at most two. Added up, that is fewer than `n` swaps for a binary heap. Inserting the keys one at a time would cost `O(n log n)`.
+
+## When to use it
+
+- **Building a priority queue** from keys you already have.
+- **The first half of heap sort.**
+
+## Watch out
+
+- Going forwards (root first) doesn't work: a parent's subtrees must be heaps before it sinks.
+- Heapify keeps every key, but not their order: it moves as little as it needs to.
+
+<TryIt preset="shuffled" />

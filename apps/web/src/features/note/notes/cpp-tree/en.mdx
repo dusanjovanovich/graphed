@@ -1,0 +1,135 @@
+You'll build a binary search tree of linked nodes, then an AVL tree and a red-black tree that keep themselves balanced with rotations. Everything is written from scratch as header-only templates over the key type, with no STL containers. This page shows the node, search, insert, the traversals, and insert in the AVL and red-black trees; the three deletes are yours.
+
+<CopyStarter />
+
+## The node
+
+A node is a key and two child pointers. The tree itself only keeps the root and a count; everything else follows the pointers down.
+
+<Code file="binaryTree.h" section="node" lines="9-14" />
+
+The rule that makes it a search tree: every key in a node's left subtree is smaller than the node's key, and every key in its right subtree is not smaller.
+
+## The algorithms
+
+Insert and delete are members of `binaryTree`. Search and the traversals are free function templates in `treeAlgorithms.h`, so they work on any tree whose nodes have `key`, `left` and `right`: the plain tree, the AVL tree and the red-black tree.
+
+<AlgorithmHeading id="bst-search" />
+
+Each comparison sends the search into one subtree and rules out the other. It stops at the key or at an empty slot.
+
+<Code file="treeAlgorithms.h" section="bst-search" lines="98-107" />
+
+`auto*` lets the same function walk an AVL node or a red-black node.
+
+<RunLink id="bst-search" />
+
+<AlgorithmHeading id="bst-insert" />
+
+Insert walks down the way search does, but remembers the node it came from. When it falls off the tree, that node is the new key's parent.
+
+<Code file="binaryTree.h" section="bst-insert" />
+
+An equal key goes left (`isLower` is false), so duplicates are allowed here.
+
+<RunLink id="bst-insert" />
+
+<AlgorithmHeading id="inorder" />
+
+In-order visits the left subtree, then the node, then the right subtree. On a search tree that gives the keys in ascending order.
+
+<Code file="treeAlgorithms.h" section="inorder" lines="35-49" />
+
+`count` is passed by reference, so every call writes into the next free slot of `keys`.
+
+<RunLink id="inorder" />
+
+<AlgorithmHeading id="preorder" />
+
+`preOrderVisit` is `inOrderVisit` with one line moved: it writes the node's key before it goes into either subtree.
+
+<RunLink id="preorder" />
+
+<AlgorithmHeading id="postorder" />
+
+`postOrderVisit` writes the key after both subtrees. A tree is freed in this order, children before their parent.
+
+<RunLink id="postorder" />
+
+<AlgorithmHeading id="levelorder" />
+
+`levelOrderFrom` goes level by level instead, left to right, through the `Queue` from `Queues.h`: take a node out, write its key, queue its children. The queue is sized to the number of nodes, which `returnSize()` gives.
+
+<RunLink id="levelorder" />
+
+## An AVL tree
+
+A search tree is only as fast as it is tall, and keys that arrive in order make a chain. An AVL tree keeps the heights of every node's two subtrees within one of each other. Each node stores its height for that:
+
+<Code file="avlTree.h" section="node" lines="11-17" />
+
+When a node's two sides differ by two, a rotation moves the taller child up into the node's place. The keys stay in order; only the shape changes.
+
+<Code file="avlTree.h" section="rotations" lines="96-104" />
+
+`rotateRight` is the mirror image. `rebalance` picks the rotation: one when the heavy child leans the same way as its parent, two when it leans the other way.
+
+<Code file="avlTree.h" section="rebalance" />
+
+<AlgorithmHeading id="avl-insert" />
+
+Insert is the plain recursive insert, with one difference: on the way back up, every node on the path goes through `rebalance`, and the function returns whatever node now tops the subtree.
+
+<Code file="avlTree.h" section="avl-insert" lines="157-171" />
+
+The caller stores the returned node (`node->left = insert(...)`), which is how a rotation lower down reaches its parent.
+
+<RunLink id="avl-insert" />
+
+## A red-black tree
+
+A red-black tree balances with a colour on each node instead of a height: no red node has a red child, and every path from a node down to an empty slot passes the same number of black nodes. Its nodes also keep a `parent` pointer, so its repairs walk up in a loop instead of recursing.
+
+<AlgorithmHeading id="rb-insert" />
+
+Insert puts the new node in red, where a search tree would, then `insertFixup` repairs a red child under a red parent. Under a red uncle it recolours and moves the problem two levels up; under a black one it rotates at the grandparent and recolours, which ends it.
+
+<Code file="redBlackTree.h" section="rb-insert" lines="164-181" />
+
+When the parent is a right child, the same happens mirrored. Last, the root turns black.
+
+<RunLink id="rb-insert" />
+
+## Your turn
+
+The three deletes are left for you in the starter, the collection's `starters/trees/` (the button copies the three files, each under a line naming its place). Fill them in, run `make check-starter-trees` (or `ctest -L starters` for every starter), and compare your output with Graphed on the same keys. That check also runs the heap's and the B-tree's starters, which live in `trees/` too, so read the results of `test_binaryTree`, `test_avlTree` and `test_redBlackTree`.
+
+<CopyStarter />
+
+<AlgorithmHeading id="bst-delete" />
+
+Write `deleteByCopyingSuccessor`. A node with no child or one child is replaced by that child. A node with two children takes the key of its in-order successor, the leftmost node of its right subtree, and that node is removed instead.
+
+Hint: `deleteByCopying`, just above it, does the same with the predecessor. Keep a pointer to the parent as you walk down, since that is the link you change; the root has none.
+
+<RunLink id="bst-delete" />
+
+<AlgorithmHeading id="avl-delete" />
+
+Write the AVL `remove`, the recursive one that returns the subtree's new top. It deletes as the plain tree does and returns `rebalance(node)` on the way back up, like insert.
+
+Hint: unlike insert, a delete can need rotations at several levels, so don't stop after the first.
+
+<RunLink id="avl-delete" />
+
+<AlgorithmHeading id="rb-delete" />
+
+Write `removeFixup`, the red-black delete's repair. The starter's `remove` deletes as a search tree does and calls it when the node that went was black, which leaves the paths through its place one black node short. Look at the sibling and recolour or rotate until the count is even again.
+
+Hint: the two sides mirror each other, so write the case where the node is a left child, then swap sides. This is the longest exercise on the page; test it on Graphed's red-black example step by step.
+
+<RunLink id="rb-delete" />
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. Graphed's own notes on each algorithm explain the idea behind the code.

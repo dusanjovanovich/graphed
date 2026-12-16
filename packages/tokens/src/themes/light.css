@@ -1,0 +1,56 @@
+/*
+ * Light theme: lavender-white surfaces and the same hues as dark at
+ * contrast-safe lightness. The top bar is part of the frame, as in dark.
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* behind a modal dialog or sheet: dims what it covers */
+  --scrim: oklch(0 0 0 / 10%);
+  --surface-1: var(--ink-50);
+  --canvas: var(--ink-25);
+  --canvas-dot: var(--ink-200);
+  --surface-2: var(--ink-0);
+  --surface-3: var(--ink-0);
+  --topbar: var(--ink-50);
+  --topbar-foreground: var(--ink-900);
+  --topbar-hover: color-mix(in oklch, var(--ink-900) 6%, transparent);
+
+  --foreground: var(--ink-900);
+  --muted-foreground: var(--ink-600);
+  --border-subtle: var(--ink-150);
+  --border-strong: var(--ink-500);
+
+  /* state layers, as in dark */
+  --hover: color-mix(in oklch, var(--ink-900) 6%, transparent);
+  --pressed: color-mix(in oklch, var(--ink-900) 10%, transparent);
+  --selected: var(--violet-100);
+  --selected-foreground: var(--violet-700);
+  --indicator: var(--violet-600);
+
+  --primary: var(--flame-500);
+  --primary-hover: var(--flame-400);
+  --primary-pressed: var(--flame-600);
+  --primary-foreground: var(--ink-1000);
+  --ring: var(--violet-600);
+
+  /* accents for display text (the landing page's headings) */
+  --accent-violet: var(--violet-700);
+  --accent-flame: var(--flame-700);
+  --accent-amber: var(--amber-800);
+  --accent-pink: var(--pink-600);
+
+  /* code: the same roles as dark, deep enough to read on white */
+  --code-keyword: var(--violet-700);
+  --code-type: var(--amber-800);
+  --code-function: var(--green-700);
+  --code-string: var(--pink-600);
+  --code-number: var(--pink-600);
+  --code-comment: var(--ink-600);
+  --code-preprocessor: var(--violet-800);
+  --code-operator: var(--ink-700);
+
+  --destructive: var(--red-600);
+  --success: var(--green-600);
+  --warning: var(--amber-700);
+}

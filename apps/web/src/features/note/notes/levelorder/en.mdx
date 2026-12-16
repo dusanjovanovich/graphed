@@ -1,0 +1,32 @@
+A level-order traversal visits a tree level by level: the root, then its children, then their children, each level from left to right.
+
+## The idea
+
+It's breadth-first search on a tree. A **queue** holds the nodes still to visit: take the oldest, output it, and add its children at the back. Because children always join behind everything already waiting, a level is finished before the next one starts.
+
+## How it works
+
+1. **Enqueue** the root.
+2. **While** the queue isn't empty:
+   1. **Dequeue** a node and output it.
+   2. **Enqueue** its left child, if it has one.
+   3. **Enqueue** its right child, if it has one.
+
+## Cost
+
+<Complexity time="O(n)" space="O(w)" />
+
+Each node is queued and output once. The queue holds at most a level and a bit, so its size is the tree's width `w`: up to about `n / 2` at the bottom of a full tree.
+
+## When to use it
+
+- **Levels:** the depth of each node, or the nodes at one depth.
+- **The nearest something:** the first node found going down is the shallowest one.
+- **Storing a heap or a complete tree** in an array: level order is the array's order.
+
+## Watch out
+
+- The queue can hold half the tree at once on a wide, full tree.
+- No recursion, so no depth limit; but it needs the queue's memory instead.
+
+<TryIt preset="bst" />

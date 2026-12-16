@@ -1,0 +1,35 @@
+Upit nad opsegom pita stablo segmenata za zbir, minimum ili maksimum indeksa od `lo` do `hi`. Nikad ne sabira vrednost po vrednost: uzima cele čvorove čiji opsezi staju unutra, a deli samo one na ivicama.
+
+## Ideja
+
+Kreni od korena. Za ovo pitanje svaki čvor je jedne od tri vrste:
+
+- **Van** opsega: ne doprinosi ništa.
+- **U** opsegu: njegova sačuvana vrednost je tačno njegov deo, pa je uzmi celu.
+- **Delom unutra:** pitaj obe polovine i spoji šta daju.
+
+Dele se samo čvorovi duž dve ivice opsega. Sve između pokriva nekoliko velikih čvorova.
+
+## Kako radi
+
+1. **Pitaj koren** za `lo..hi`.
+2. **Čvor van opsega** ne daje ništa; **čvor u opsegu** daje svoju vrednost.
+3. **Čvor delom unutra** pita svoje dvoje dece i spaja njihove odgovore.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(log n)" />
+
+Na svakom nivou dele se najviše dva čvora, pa se obiđe oko `4 log n` čvorova, ma koliko opseg bio dug.
+
+## Kada se koristi
+
+- **Klizni zbirovi, minimumi i maksimumi** nad podacima koji se menjaju.
+- **Pitanja o intervalima** u igrama, rasporedima i geometriji.
+
+## Pazi
+
+- Opsezi ovde uključuju oba kraja i počinju od 0, kako ih niz prikazuje.
+- Minimum i maksimum rade jer spajanje dva odgovora daje odgovor njihove unije; prosek ne radi (umesto njega čuvaj zbirove i brojeve).
+
+<TryIt preset="six" />

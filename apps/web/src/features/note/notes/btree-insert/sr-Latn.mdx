@@ -1,0 +1,33 @@
+Ubacivanje u B-stablo uvek se dešava u listu. Kad se čvor napuni preko granice, **deli se** na dva, a njegov srednji ključ ide gore u roditelja: stablo raste na vrhu, nikad na dnu, pa svaki list ostaje na istoj dubini.
+
+## Ideja
+
+Čvor B-stabla reda `m` drži najviše `m − 1` ključeva. Novi ključ ide redom u list u kome se završava pretraga za njim. Ako taj list sada drži `m` ključeva, deli se oko srednjeg ključa: ključevi pre njega ostaju, ključevi posle njega prelaze u novi čvor pored, a srednji ključ ide gore u roditelja, između njih dvoje.
+
+Roditelj tada može da se prepuni i podeli, i tako naviše. Kad se koren podeli, njegov srednji ključ postaje novi koren iznad njega: samo tako B-stablo postaje više.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Siđi** do lista kome ključ pripada. Već je tu: preskoči ga.
+2. **Stavi ga** redom u taj list.
+3. **Dok čvor drži `m` ključeva:** podeli ga oko srednjeg ključa; srednji ključ ide gore u roditelja (novi koren ako ga nema).
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Silazak i deljenja na povratku su oba `O(log_m n)` nivoa.
+
+## Kada se koristi
+
+- **Baze podataka i sistemi datoteka:** ubacivanje dira nekoliko blokova, a stablu nikad ne treba prolaz za balansiranje.
+- **Masovno učitavanje** sortiranih podataka: ključevi koji stižu redom pune krajnje desne listove i uredno ih dele.
+
+## Pazi
+
+- Deljenja guraju ključeve **naviše**: B-stablo raste od korena, za razliku od stabla pretrage koje raste na listovima.
+- Kod parnog broja ključeva, koja polovina zadržava višak je izbor; ovde leva.
+
+<TryIt preset="two-three" />

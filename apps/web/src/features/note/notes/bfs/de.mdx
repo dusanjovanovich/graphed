@@ -1,0 +1,34 @@
+Die Breitensuche erkundet einen Graphen in Ringen: zuerst den Startknoten, dann jeden Knoten eine Kante entfernt, dann jeden Knoten zwei Kanten entfernt und so weiter.
+
+## Die Idee
+
+BFS hält eine **Warteschlange** der Knoten, die sie gefunden, aber noch nicht erkundet hat. Weil eine Warteschlange in der Reihenfolge des Eintreffens abarbeitet, werden Knoten in der Reihenfolge erkundet, in der sie gefunden wurden, und nähere Knoten kommen immer vor ferneren.
+
+## So funktioniert es
+
+1. **Den Start einreihen** und als besucht markieren.
+2. **Solange die Warteschlange nicht leer ist**, den vordersten Knoten `u` entnehmen.
+3. **Für jeden Nachbarn** `v` von `u`: Ist `v` schon besucht, überspringen. Sonst als besucht markieren, `u` als Vorgänger merken und `v` einreihen.
+4. Ist die Warteschlange leer, wurde jeder vom Start erreichbare Knoten besucht.
+
+Einen Knoten beim _Einreihen_ zu markieren, nicht erst beim Entnehmen, verhindert, dass er zweimal in die Warteschlange kommt.
+
+## Aufwand
+
+<Complexity time="O(V + E)" space="O(V)" />
+
+Jeder erreichbare Knoten wird einmal eingereiht, und jede Kante wird von jedem Ende einmal betrachtet.
+
+## Wann sie passt
+
+- **Wenigste Kanten.** In einem ungewichteten Graphen bilden die Vorgänger, die BFS festhält, kürzeste Wege: Ihnen von einem Knoten zurück zu folgen ergibt einen Weg mit so wenigen Kanten wie möglich.
+- **Ebenen.** Alles, was in Schichten aufgebaut ist: Freunde von Freunden, die kleinste Zahl an Zügen in einem Rätsel, die Knoten höchstens `k` Schritte entfernt.
+- **Zusammenhang.** Welche Knoten überhaupt erreichbar sind und ob der Graph aus einem Stück besteht.
+
+## Vorsicht
+
+- In einem **gewichteten** Graphen ist der Weg mit den wenigsten Kanten nicht der günstigste. Nimm dann Dijkstra.
+- BFS sieht nur die Komponente des Starts. Nie erreichte Knoten bleiben unbesucht; starte sie erneut von einem davon aus, um den Rest zu erkunden.
+- Bei breiten Graphen kann die Warteschlange einen großen Teil des Graphen gleichzeitig halten.
+
+<TryIt />

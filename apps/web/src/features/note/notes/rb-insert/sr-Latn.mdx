@@ -1,0 +1,41 @@
+Crveno-crno stablo je stablo pretrage čiji su čvorovi obojeni u crveno ili crno, sa pravilima koja svaku putanju od korena do lista drže najviše dvostruko dužom od bilo koje druge. Ubacivanje dodaje crveni čvor, pa popravlja jedino pravilo koje može da prekrši.
+
+## Ideja
+
+Pravila:
+
+- koren je **crn**;
+- crveni čvor nema crveno dete;
+- svaka putanja od čvora naniže do praznog mesta prolazi kroz **isti broj crnih čvorova**.
+
+Zajedno to znači da je najduža putanja (naizmenično crveno i crno) najviše dvostruko duža od najkraće (sve crno), pa visina ostaje ispod `2 log₂(n + 1)`.
+
+Novi čvor je **crven**: to nijednoj putanji ne dodaje crnu, pa treće pravilo važi. Može da se prekrši samo drugo, kad je i roditelj novog čvora crven.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Ubaci** ga kao u stablo pretrage, obojenog u crveno.
+2. **Dok** mu je roditelj crven, pogledaj **ujaka** (roditeljevog brata):
+   - **Crveni ujak:** roditelj i ujak postaju crni, deda crven. Svaka putanja i dalje prolazi kroz isto toliko crnih, ali deda sad može biti ispod crvenog čvora: nastavi od njega, dva nivoa više.
+   - **Crni ujak:** rotiraj roditelja na dedino mesto i zameni im boje. Ako je novi čvor **unutrašnji** unuk (desno ispod levog roditelja, ili obrnuto), prvo ga rotiraj napolje. Sukob je nestao.
+3. **Oboji koren u crno** (prebojavanje je moglo da stigne do njega).
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Silazak i prebojavanja naviše su svaki `O(log n)`; ubacivanje rotira najviše dvaput.
+
+## Kada se koristi
+
+- **Sortirane mape i skupovi** u standardnim bibliotekama: Javin `TreeMap`, `std::map` u C++ i raspoređivač u Linuxu koriste crveno-crna stabla.
+- **Mnogo ubacivanja i brisanja:** rotiraju ređe od AVL stabala, a zauzvrat su malo viša.
+
+## Pazi
+
+- Boje su knjigovodstvo, ne podaci: dva crveno-crna stabla sa istim ključevima mogu biti različito obojena.
+- Crveno i crno se ovde razlikuju i oblikom: crni čvor je pun, crveni ima dvostruki prsten.
+
+<TryIt preset="red-black" />

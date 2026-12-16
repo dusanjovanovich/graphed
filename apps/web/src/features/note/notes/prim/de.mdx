@@ -1,0 +1,31 @@
+Der Algorithmus von Prim baut einen minimalen Spannbaum: die günstigste Menge an Kanten, die jeden Knoten verbindet, ohne Zyklen.
+
+## Die Idee
+
+Lass einen Baum von einem Startknoten aus wachsen. Füge in jedem Schritt die günstigste Kante hinzu, die den Baum mit einem Knoten außerhalb verbindet. Diese Kante ist immer sicher: Jeder Spannbaum muss irgendwo vom Baum zum Rest übergehen, und der Übergang über die günstigste Kante kann nicht mehr kosten.
+
+## So funktioniert es
+
+1. **Start**: Der Schlüssel jedes Knotens (seine günstigste bekannte Verbindung zum Baum) ist `∞`, der des Starts `0`, und der Start kommt in eine Prioritätswarteschlange.
+2. **Solange die Warteschlange nicht leer ist**, den Knoten `u` mit dem kleinsten Schlüssel entnehmen und ihn mit der Kante, die ihm diesen Schlüssel gab, zum Baum hinzufügen.
+3. **Für jeden Nachbarn** `v` von `u` mit Kantengewicht `w`: Ist `v` schon im Baum, überspringen. Ist `w` kleiner als `key[v]`, ist diese Kante die neue günstigste Verbindung von `v`. Halte sie fest und aktualisiere `v` in der Warteschlange.
+4. Ist die Warteschlange leer, bilden die festgehaltenen Kanten den Baum.
+
+Er sieht aus wie Dijkstra, mit einem Unterschied: Der Schlüssel ist das Gewicht einer einzelnen Kante, keine Distanz vom Start.
+
+## Aufwand
+
+<Complexity time="O((V + E) log V)" space="O(V)" />
+
+## Wann er passt
+
+- **Netze zu den geringsten Kosten**: Kabel, Leitungen, Straßen, die jeden Ort verbinden.
+- Dichte Graphen, auf denen die einfache Variante mit einem Array (`O(V²)`) gut abschneidet.
+
+## Vorsicht
+
+- Er braucht einen **ungerichteten** Graphen. Für gerichtete Graphen ist das Problem ein anderes (eine minimale Arboreszenz).
+- Er deckt nur die Komponente des Starts ab. In einem nicht zusammenhängenden Graphen entsteht ein Baum, kein Wald; Kruskal baut den ganzen Wald.
+- Bei gleichen Gewichten kann es mehrere minimale Bäume geben. Sie haben alle dasselbe Gesamtgewicht.
+
+<TryIt preset="weighted" />

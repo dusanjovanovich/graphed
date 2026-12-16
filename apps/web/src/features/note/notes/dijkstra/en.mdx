@@ -1,0 +1,33 @@
+Dijkstra's algorithm finds the cheapest path from a start node to every other node, when no edge has a negative weight.
+
+## The idea
+
+Keep a tentative distance for every node, `∞` at first and `0` for the start. Repeatedly take the closest node that isn't settled yet: no cheaper way to it can exist, because every other route would pass through a node that is at least as far away. Then use it to improve its neighbours' distances.
+
+## How it works
+
+1. **Start**: every distance is `∞`, the start's is `0`, and the start goes into a priority queue.
+2. **While the queue isn't empty**, extract the node `u` with the smallest distance. It is now **settled**.
+3. **For each neighbour** `v` of `u`, with edge weight `w`: skip `v` if it is settled. Otherwise **relax** the edge: if `dist[u] + w` is less than `dist[v]`, that is a better way to `v`. Record it, make `u` its predecessor, and update `v` in the queue.
+4. When the queue is empty, `dist` holds every shortest distance, and following the predecessors back gives the paths.
+
+In the player, the best edge found so far into each node is drawn dashed (a candidate). It becomes part of the tree when its node is settled.
+
+## Cost
+
+<Complexity time="O((V + E) log V)" space="O(V)" />
+
+That is with a binary heap. Each node is extracted once, and each edge can lower a distance once.
+
+## When to use it
+
+- **Road maps, networks, costs**: anything where edges have a non-negative length, price or time.
+- On an unweighted graph it gives the same answer as BFS, more slowly.
+
+## Watch out
+
+- **Negative weights break it.** A settled node could later be reached more cheaply through a negative edge, and Dijkstra would never notice. Use Bellman–Ford for those graphs. Graphed refuses to run Dijkstra on them.
+- Nodes the start can't reach keep the distance `∞`.
+- To get only one target's path, you can stop as soon as that node is settled.
+
+<TryIt preset="weighted" />

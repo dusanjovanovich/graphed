@@ -1,0 +1,32 @@
+Eine Levelorder-Traversierung besucht einen Baum Ebene für Ebene: die Wurzel, dann ihre Kinder, dann deren Kinder, jede Ebene von links nach rechts.
+
+## Die Idee
+
+Es ist Breitensuche auf einem Baum. Eine **Warteschlange** hält die Knoten, die noch dran sind: den ältesten nehmen, ausgeben und seine Kinder hinten anstellen. Weil Kinder immer hinter allem landen, was schon wartet, ist eine Ebene fertig, bevor die nächste beginnt.
+
+## So funktioniert es
+
+1. **Reihe** die Wurzel **ein**.
+2. **Solange** die Warteschlange nicht leer ist:
+   1. **Entnimm** einen Knoten und gib ihn aus.
+   2. **Reihe** sein linkes Kind **ein**, falls es eines hat.
+   3. **Reihe** sein rechtes Kind **ein**, falls es eines hat.
+
+## Kosten
+
+<Complexity time="O(n)" space="O(w)" />
+
+Jeder Knoten wird einmal eingereiht und ausgegeben. Die Warteschlange hält höchstens etwa eine Ebene, ihre Größe ist also die Breite `w` des Baums: bis zu rund `n / 2` in der untersten Ebene eines vollen Baums.
+
+## Wann man es nimmt
+
+- **Ebenen:** die Tiefe jedes Knotens oder die Knoten einer Tiefe.
+- **Das Nächstgelegene:** Der erste passende Knoten von oben ist der flachste.
+- **Einen Heap oder vollständigen Baum** in einem Array speichern: Levelorder ist die Reihenfolge des Arrays.
+
+## Vorsicht
+
+- In einem breiten, vollen Baum hält die Warteschlange die halbe Menge auf einmal.
+- Keine Rekursion, also keine Tiefengrenze; dafür braucht die Warteschlange Speicher.
+
+<TryIt preset="bst" />

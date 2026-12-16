@@ -1,0 +1,35 @@
+Deleting from a red-black tree starts as a search-tree delete. Taking out a red node breaks no rule; taking out a black one leaves every path through its slot **short one black**, and the rest of the algorithm makes that black up.
+
+## The idea
+
+Call the spot that lost a black (the node that moved up into the slot, or the empty slot itself) **short**. If it is red, it simply turns black and nothing is missing. If it is black, the extra black has to come from its **sibling's** side, which has one more black on every path than the short side does.
+
+## How it works
+
+For each key:
+
+1. **Delete** it as in a search tree. With two children, the next larger key's node is the one that leaves.
+2. **A red node left:** done.
+3. **A black node left:** while the short spot is black and not the root, look at its sibling:
+   - **The sibling is red:** rotate it up and swap colours with the parent. The short spot now has a black sibling; carry on.
+   - **The sibling is black, with no red child:** make the sibling red. Both sides of the parent are now short, so the **parent** is short instead: move up.
+   - **Only the near nephew is red** (the sibling's child on the short side): rotate it up into the sibling's place and swap their colours, so the far nephew is red.
+   - **The far nephew is red:** rotate the sibling up into the parent's place, give it the parent's colour, and make the parent and the far nephew black. The black is back; done.
+4. **A red short spot** turns black.
+
+## Cost
+
+<Complexity time="O(log n)" space="O(1)" />
+
+The short spot only moves up, so the loop runs at most the height; a delete rotates at most three times.
+
+## When to use it
+
+- **Sorted maps and sets** that shrink as well as grow, with a guaranteed `O(log n)` per change.
+
+## Watch out
+
+- Only the black-sibling-with-black-children case loops; every other case ends within two more steps.
+- An empty slot counts as black, so a leaf that leaves makes its own empty slot the short spot.
+
+<TryIt preset="red-black" />

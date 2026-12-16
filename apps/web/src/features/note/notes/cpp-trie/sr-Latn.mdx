@@ -1,0 +1,57 @@
+Napravićeš prefiksno stablo (trie): stablo koje čuva reči slovo po slovo, pa reči sa istim početkom dele početak svog puta. To je jedno zaglavlje bez STL kontejnera, a ubacivanje, pretraga i upit po prefiksu su metode stabla. Ova strana pokazuje čvor, ubacivanje i pretragu; nabrajanje reči po prefiksu i uklanjanje reči su tvoji.
+
+<CopyStarter />
+
+## Čvor
+
+Čvor ima po jedan pokazivač za svako slovo, od `a` do `z`, i oznaku „ovde se završava reč“. Svoje slovo ne čuva: mesto na kom visi u roditelju jeste to slovo.
+
+<Code file="trie.h" section="node" lines="12-15" />
+
+`children[c - 'a']` prati slovo `c`. Koren je prazan čvor za prazan prefiks, pa stablo uvek ima jedan.
+
+## Algoritmi
+
+<AlgorithmHeading id="trie-insert" />
+
+Ubacivanje prati slova reči od korena nadole, dodaje čvor gde god nedostaje i označava poslednji čvor kao kraj reči.
+
+<Code file="trie.h" section="trie-insert" />
+
+`child` je referenca na mesto u nizu, pa `child = new trieNode()` kači nov čvor u roditelja bez drugog traženja.
+
+<RunLink id="trie-insert" />
+
+<AlgorithmHeading id="trie-search" />
+
+`find` prati prefiks i vraća čvor do kog on vodi, ili `nullptr` kod prvog slova bez deteta. Reč je u stablu kad njen čvor postoji i označen je.
+
+<Code file="trie.h" section="trie-search" />
+
+Bez provere `isEnd`, „car“ bi bila pronađena u stablu koje drži samo „cart“.
+
+<RunLink id="trie-search" />
+
+## Na tebi je red
+
+Ovo ti početni kod ostavlja da napišeš, `starters/tries/trie.h` u zbirci. Popuni ga, pokreni `make check-starter-tries` (ili `ctest -L starters` za sve početne kodove) i uporedi sa Graphed-om za iste reči.
+
+<CopyStarter />
+
+<AlgorithmHeading id="trie-prefix" />
+
+Napiši `wordsWithPrefix`: svaku reč koja počinje prefiksom, abecednim redom. Upiši ih u `words` najviše `capacity` i vrati koliko ih ima ukupno, i preko `capacity`. Nađi čvor prefiksa sa `find`, pa sve ispod njega prođi svojom rekurzivnom pomoćnom funkcijom, koja upiše reč gde god je čvor označen.
+
+Savet: obilazi decu od `a` do `z` i upiši reč čvora pre nego što uđeš u njegovu decu. Tada reč dolazi pre dužih reči koje njome počinju, i spisak ispada sortiran bez posebnog sortiranja. Na putu nadole dodaj slovo na reč, a na povratku ga skini.
+
+<RunLink id="trie-prefix" />
+
+### Uklanjanje reči
+
+Napiši `remove`, koji početni kod dodaje kao prazno telo na kraju dela za pretragu: skini oznaku sa poslednjeg čvora reči, oslobodi čvorove koji više nijednoj reči ne trebaju, odozdo nagore, i vrati da li je reči bilo.
+
+Savet: čvor može da ode kad nije kraj reči i nema dece. Uz rekurziju je „odozdo nagore“ lako: oslobodi dete kad se poziv vrati, pa onda odluči o samom čvoru. `numberOfWords` se smanjuje za jedan. Proveri da se ostale reči i dalje nalaze, i duže koje počinju uklonjenom.
+
+## Kuda dalje
+
+Cela implementacija nalazi se u C++ zbirci iz koje je ova strana uzeta. Uklanjanje reči u njoj postoji samo u početnom kodu, bez rešenja pored, pa je to sasvim tvoje. Beleške o svakom algoritmu ovde u Graphed-u objašnjavaju ideju iza koda.

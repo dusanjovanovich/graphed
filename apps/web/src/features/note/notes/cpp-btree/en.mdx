@@ -1,0 +1,71 @@
+You'll build a B-tree of order `m`: nodes that hold several sorted keys and one more child than keys. It is a header-only template over the key type, with no STL containers, and search, insert and delete are member functions of the tree. This page shows the node, search and insert with its split; delete is yours.
+
+<CopyStarter />
+
+## The node
+
+A node keeps its keys in a sorted array and its children in another. `children[i]` holds the keys between `keys[i - 1]` and `keys[i]`.
+
+<Code file="bTree.h" section="node" lines="12-18" />
+
+A node holds at most `m - 1` keys, but the arrays have room for one more. Insert puts the extra key in first and splits the node afterwards, which keeps the code simple.
+
+Every lookup in a node starts with the same question: where does this key go? `findIndex` answers it with the first key not smaller than the one asked for.
+
+<Code file="bTree.h" section="node" lines="37-43" />
+
+A linear scan is fine here: a node has a handful of keys. A binary search would also work.
+
+## The algorithms
+
+<AlgorithmHeading id="btree-search" />
+
+Search asks each node `findIndex`. Either the key is right there, or it can only be under the child just before the first larger key.
+
+<Code file="bTree.h" section="btree-search" lines="105-118" />
+
+<RunLink id="btree-search" />
+
+<AlgorithmHeading id="btree-insert" />
+
+A new key always goes into a leaf. If that leaf now has `m` keys, it splits: the middle key moves up into the parent, and the keys after it move into a new right node.
+
+<Code file="bTree.h" section="split" />
+
+The middle key comes back through `middle`, a reference, and the new node is the return value. Insert itself recurses down to the leaf and handles a split on the way back up, which may in turn fill the parent and split it too.
+
+<Code file="bTree.h" section="btree-insert" />
+
+When the split reaches the root, a new root goes on top with the two halves under it. That is the only way a B-tree grows taller, which is why every leaf stays on the same level.
+
+<RunLink id="btree-insert" />
+
+## Your turn
+
+Delete is left for you in the starter, the collection's `starters/trees/bTree.h`, in three steps. Fill it in, run `make check-starter-trees` (or `ctest -L starters` for every starter), and print the tree after each delete with `print()` to compare with Graphed. That check also runs the other starters in `trees/`, the binary trees' and the heap's, so read the result of `test_bTree`.
+
+<CopyStarter />
+
+### Borrow from a sibling
+
+Write `borrowFromLeft` and `borrowFromRight`. A child with too few keys takes the separator from the parent above it, and the sibling's nearest key moves up to replace the separator.
+
+Hint: in an inner node, the sibling's nearest child moves across with its key.
+
+### Merge two children
+
+Write `merge`: the child at `i + 1` joins the child at `i`, with the separator between them coming down from the parent.
+
+Hint: `removeAt` on the parent takes out the separator and the pointer to the right child together. Free that child afterwards.
+
+<AlgorithmHeading id="btree-delete" />
+
+Write `deleteFrom` and `fixChild`. A key in a leaf is just removed. A key in an inner node is replaced by its predecessor, the largest key under the child before it, which is then removed from there. On the way back up, `fixChild` borrows or merges wherever a child was left with fewer than `minKeys()` keys.
+
+Hint: after each recursive call, `fixChild(node, i)` repairs the child it went through. `deleteKey`, which the starter keeps, makes the root's only child the new root when the root is left with no keys: that is how the tree gets shorter.
+
+<RunLink id="btree-delete" />
+
+## Where to go next
+
+The full implementation, with every function filled in, is in the C++ collection this page is taken from. Graphed's own notes on each algorithm explain the idea behind the code.

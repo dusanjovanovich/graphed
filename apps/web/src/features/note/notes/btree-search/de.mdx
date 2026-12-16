@@ -1,0 +1,34 @@
+Ein B-Baum hält viele Schlüssel in jedem Knoten, ist also niedrig und breit: Darin zu suchen heißt, wenige Schritte hinabzugehen, jeder wählt das richtige Kind anhand der sortierten Schlüssel eines Knotens.
+
+## Die Idee
+
+Ein Knoten eines B-Baums der Ordnung `m` hält bis zu `m − 1` Schlüssel der Reihe nach und, wenn er kein Blatt ist, ein Kind mehr als Schlüssel. Das Kind zwischen zwei Schlüsseln hält alles dazwischen. Im Knoten ist also der erste Schlüssel, der nicht kleiner als `k` ist, entweder `k`, oder `k` kann nur unter dem Kind direkt davor liegen.
+
+Jedes Blatt liegt auf derselben Tiefe, und jeder Knoten (außer der Wurzel) ist mindestens halb voll. Das hält die Höhe nahe `log_m n`: Mit 100 Schlüsseln pro Knoten fassen drei Ebenen eine Million Schlüssel. Datenbanken und Dateisysteme nutzen B-Bäume, weil jeder Knoten ein Lesezugriff auf die Platte ist.
+
+## So funktioniert es
+
+Für jeden Schlüssel:
+
+1. **An der Wurzel** beginnen.
+2. **Im Knoten** den ersten Schlüssel suchen, der nicht kleiner als `k` ist. Ist er `k`: gefunden.
+3. **Ein Blatt** ohne `k`: Er ist nicht im Baum.
+4. **Sonst** zum Kind direkt vor diesem Schlüssel hinab und wiederholen.
+
+## Aufwand
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Etwa `log_m n` Ebenen, jede mit bis zu `m − 1` Vergleichen (oder `log m` mit binärer Suche im Knoten).
+
+## Wann man es nimmt
+
+- **Indizes** in Datenbanken und Dateisystemen, wo ein Knoten ein gelesener Block ist.
+- **Sortierte Mengen und Maps** im Speicher, wo breite Knoten den Cache gut nutzen.
+
+## Vorsicht
+
+- Ein B-Baum der Ordnung 3 ist ein 2-3-Baum: Jeder Knoten hat zwei oder drei Kinder.
+- Suchen ändert den Baum nie; Einfügen und Löschen halten ihn mit Teilen, Leihen und Verschmelzen ausgeglichen.
+
+<TryIt preset="two-three" />

@@ -1,0 +1,97 @@
+Du baust einen Graphen aus verketteten Listen: eine Liste der Knoten und zu jedem Knoten eine Liste der Kanten, die von ihm ausgehen. Jeder Knoten und jede Kante wird von Hand angelegt, ohne Container der STL, und das Ganze ist ein reines Header-Template über den Wert der Knoten und das Gewicht der Kanten. Diese Seite zeigt den Kern und vier der Algorithmen; den Rest schreibst du.
+
+<CopyStarter />
+
+## Knoten und Kanten
+
+Ein Knoten hält seinen Wert, einen Zeiger auf den nächsten Knoten in der Liste des Graphen und `adj`, die erste seiner eigenen Kanten. `status` ist Notizplatz für die Algorithmen: eine Markierung „gesehen“ bei einer Suche, ein Index in ein Array bei Dijkstra.
+
+<Code file="linkedGraph.h" section="node" lines="10-17" />
+
+Eine Kante zeigt auf den Knoten, zu dem sie führt, und auf die nächste Kante derselben Liste. Ihr Gewicht ist ein beliebiger Typ mit `+` und `<`.
+
+<Code file="linkedGraph.h" section="edge" lines="43-48" />
+
+## Eine Kante hinzufügen
+
+Beide Listen behalten die Reihenfolge, in der etwas hinzugefügt wurde, also kommt eine neue Kante ans Ende der Liste ihres Knotens. Die Reihenfolge zählt: Jeder Algorithmus besucht die Nachbarn eines Knotens in ihr, und deshalb besucht Graphed sie in der Reihenfolge, in der du die Kanten gezeichnet hast.
+
+<Code file="linkedGraph.h" section="add" lines="157-174" />
+
+`addNode` ist derselbe Gang entlang der Knotenliste. Ein ungerichteter Graph wird als gerichteter gespeichert, jede Kante in beide Richtungen.
+
+## Die Algorithmen
+
+Die Algorithmen sind freie Funktions-Templates in `graphAlgorithms.h`, getrennt von der Klasse, so wie die STL ihre Algorithmen von ihren Containern trennt. Sie benutzen nur die öffentliche Seite des Graphen: die beiden Listen, `findNode` und `numberOfNodes`.
+
+<AlgorithmHeading id="bfs" />
+
+Eine Warteschlange hält die Knoten, die gefunden, aber noch nicht erkundet sind. Ein Knoten wird markiert, wenn er in die Warteschlange kommt, nicht wenn er sie verlässt, also kommt er nur einmal hinein.
+
+<Code file="graphAlgorithms.h" section="bfs" lines="47-63" />
+
+`Queue` ist eine einfache Array-Warteschlange aus `Queues.h`, so groß wie die Zahl der Knoten, denn kein Knoten kommt zweimal hinein.
+
+<RunLink id="bfs" />
+
+<AlgorithmHeading id="dijkstra" />
+
+Dijkstra legt die Knoten in der Reihenfolge ihres Abstands vom Start fest. Jeder Knoten bekommt einen Index (seinen `status`), also liegen die Abstände in Arrays, und eine Prioritätswarteschlange gibt den nächsten noch offenen Knoten heraus.
+
+<Code file="graphAlgorithms.h" section="dijkstra" lines="274-296" />
+
+Das `if` in der Schleife über die Kanten ist die Relaxierung: Ein kürzerer Weg zu `v` über `u` ersetzt den alten. Ein erneutes `push` von `v` senkt seine Priorität an Ort und Stelle; das erledigt die Warteschlange (decrease-key).
+
+<RunLink id="dijkstra" />
+
+<AlgorithmHeading id="prim" />
+
+Prim ist Dijkstra mit einer Änderung: Die Priorität eines Knotens ist das Gewicht der leichtesten Kante vom Baum zu ihm, nicht sein Abstand vom Start. `best` hält dieses Gewicht und `parent` den Baumknoten am anderen Ende der Kante.
+
+<Code file="graphAlgorithms.h" section="prim" lines="335-357" />
+
+Ein Knoten kommt in den Baum, wenn er aus der Warteschlange kommt, mit der Kante, die ihn gebracht hat, in beide Richtungen, denn auch der Baum ist ungerichtet.
+
+<RunLink id="prim" />
+
+<AlgorithmHeading id="kruskal" />
+
+Kruskal nimmt die Kanten, die leichteste zuerst, und behält jede, die zwei verschiedene Bäume verbindet. Vor dieser Schleife sammelt die Funktion jede Kante einmal und sortiert sie mit einem Mergesort nach Gewicht (`sortEdgesByWeight`); der ist stabil, also behalten gleiche Gewichte ihre Reihenfolge. `disjointSet` ist Union-Find über die Indizes der Knoten.
+
+<Code file="graphAlgorithms.h" section="kruskal" lines="500-510" />
+
+`Union` gibt `false` zurück, wenn beide Enden schon im selben Baum liegen, und genau das ist die Kante, die einen Kreis schließen würde.
+
+<RunLink id="kruskal" />
+
+## Du bist dran
+
+Diese Teile lässt die Vorlage für dich offen, `starters/graphs/` in der Sammlung (der Knopf kopiert beide Dateien, jede unter einer Zeile, die ihren Platz nennt). Fülle sie aus, führe `make check-starter-graphs` aus (oder `ctest -L starters` für alle Vorlagen) und vergleiche mit Graphed auf demselben Graphen.
+
+<CopyStarter />
+
+<AlgorithmHeading id="dfs" />
+
+Schreibe `dfs`. Setze jeden `status` auf 0, dann vom Startknoten aus: markiere ihn, schreibe ihn in `order` und mach von jedem noch unmarkierten Nachbarn aus genauso weiter, in der Reihenfolge der Kantenliste. Gib zurück, wie viele Knoten du geschrieben hast, 0, wenn der Start nicht im Graphen ist.
+
+Tipp: Die Rekursion ist der Stapel, also schreibe eine Hilfsfunktion, die einen Knoten besucht und sich selbst aufruft. Die Reihenfolge, die du schreibst, ist Preorder, die Reihenfolge, in der die Knoten zuerst erreicht werden.
+
+<RunLink id="dfs" />
+
+<AlgorithmHeading id="topo" />
+
+Vervollständige `topologicalSort`, Kahns Algorithmus. Die Vorlage zählt in `status` die eingehenden Kanten jedes Knotens und stellt die Knoten ohne welche in die Warteschlange. Schreibe die Schleife: Nimm einen Knoten heraus, schreibe ihn in `order` und senke den Zähler jedes Knotens, auf den seine Kanten zeigen; wer 0 erreicht, kommt in die Warteschlange.
+
+Tipp: Die Zahl, die du zurückgibst, ist die Meldung eines Kreises. Weniger als `numberOfNodes()` heißt, es gibt einen Kreis: Die ausgelassenen Knoten liegen auf ihm oder dahinter.
+
+<RunLink id="topo" />
+
+### Einen Knoten löschen
+
+Schreibe `deleteNode`. Löse den Knoten aus der Knotenliste, gib seine eigenen Kanten frei, entferne die Kanten, die auf ihn zeigen, und gib zurück, ob es ihn gab.
+
+Tipp: Der erste Knoten der Liste hat keinen Vorgänger, den man umhängen könnte, also behandle ihn gesondert. `deleteEdgeToNode` entfernt die Kanten zu einem Knoten schon. Prüfe mit `showAll()` vorher und nachher.
+
+## Wie es weitergeht
+
+Die ganze Implementierung, jede Funktion ausgefüllt, steht in der C++-Sammlung, aus der diese Seite stammt. Die Notizen zu jedem Algorithmus hier in Graphed erklären die Idee hinter dem Code.

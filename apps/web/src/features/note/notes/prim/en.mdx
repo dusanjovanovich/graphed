@@ -1,0 +1,31 @@
+Prim's algorithm builds a minimum spanning tree: the cheapest set of edges that connects every node, without cycles.
+
+## The idea
+
+Grow one tree from a start node. At each step, add the cheapest edge that connects the tree to a node outside it. That edge is always safe: any spanning tree must cross from the tree to the rest somewhere, and crossing on the cheapest edge can't cost more.
+
+## How it works
+
+1. **Start**: every node's key (its cheapest known connection to the tree) is `∞`, the start's is `0`, and the start goes into a priority queue.
+2. **While the queue isn't empty**, extract the node `u` with the smallest key, and add it to the tree together with the edge that gave it that key.
+3. **For each neighbour** `v` of `u`, with edge weight `w`: skip `v` if it is already in the tree. If `w` is less than `key[v]`, this edge is `v`'s new cheapest connection. Record it, and update `v` in the queue.
+4. When the queue is empty, the recorded edges form the tree.
+
+It looks like Dijkstra, with one difference: the key is the weight of a single edge, not a distance from the start.
+
+## Cost
+
+<Complexity time="O((V + E) log V)" space="O(V)" />
+
+## When to use it
+
+- **Networks at the lowest cost**: cables, pipes, roads that connect every place.
+- Dense graphs, where it does well with the simple array version (`O(V²)`).
+
+## Watch out
+
+- It needs an **undirected** graph. For directed graphs the problem is different (a minimum arborescence).
+- It covers only the start's component. On a disconnected graph you get one tree, not a forest; Kruskal builds the whole forest.
+- With equal weights there can be several minimum trees. They all have the same total.
+
+<TryIt preset="weighted" />

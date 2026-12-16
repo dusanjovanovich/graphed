@@ -1,0 +1,32 @@
+Pretraga stabla pretrage poredi ključ sa po jednim čvorom na svakom nivou: manji ide levo, veći desno, dok se ključ ne pojavi ili putanja ne završi.
+
+## Ideja
+
+**Stablo pretrage** u svakom čvoru poštuje jedno pravilo: svaki ključ u levom podstablu je manji, svaki u desnom veći. Jedno poređenje zato kaže u kojoj polovini ključ mora biti, a drugu polovinu ne treba ni gledati.
+
+## Kako radi
+
+Za svaki ključ:
+
+1. **Počni** od korena.
+2. **Uporedi** ključ sa čvorom. Manji: idi levo. Veći: idi desno.
+3. **Jednak:** nađen.
+4. **Prazno mesto:** ključ nije u stablu, a baš tu bi išao.
+
+## Cena
+
+<Complexity time="O(h)" space="O(1)" />
+
+Po jedan čvor na nivou, pa je cena visina stabla `h`. Uravnoteženo stablo sa `n` ključeva visoko je oko `log n` (milion ključeva u 20 koraka); stablo napravljeno od sortiranih ključeva je lanac, visok `n`.
+
+## Kada se koristi
+
+- **Traženje u sortiranom skupu ili mapi** koja se menja: ubacivanje i brisanje čuvaju poredak bez ponovnog sortiranja.
+- **Najbliži ključ:** gde pretraga ne uspe, najbliži ključevi su s obe strane.
+
+## Pazi
+
+- Brzina zavisi od oblika. Ključevi ubačeni po redu daju lanac, i pretraga postaje prolaz kroz listu; uravnotežena stabla (AVL, crveno-crna) to sprečavaju.
+- Ovako se može pretraživati samo stablo pretrage; u svakom drugom stablu jedno poređenje ništa ne govori.
+
+<TryIt preset="bst" />

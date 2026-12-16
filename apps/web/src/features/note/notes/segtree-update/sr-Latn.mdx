@@ -1,0 +1,31 @@
+Kad se promeni jedna vrednost niza, stablo segmenata se ne gradi ponovo: mogu se promeniti samo čvorovi čiji opsezi sadrže taj indeks, a oni leže na jednom putu od njegovog lista do korena.
+
+## Ideja
+
+Svaki čvor pokriva opseg, i samo opsezi koji sadrže indeks `i` drže nešto što od njega zavisi: njegov list, roditelj tog lista, i tako dalje nagore. To je jedan čvor po nivou.
+
+Zato postavi novu vrednost u list, pa se vrati nagore i preračunaj svaki čvor iz njegovo dvoje dece. Svi ostali čvorovi zadržavaju vrednost.
+
+## Kako radi
+
+1. **Postavi** vrednost u list indeksa `i`.
+2. **Penji se:** preračunaj svaki čvor na putu iz njegove dve polovine.
+3. **U korenu** je odgovor za ceo niz ažuran.
+
+## Cena
+
+<Complexity time="O(log n)" space="O(1)" />
+
+Jedan čvor po nivou, `log n` nivoa.
+
+## Kada se koristi
+
+- **Živi podaci:** cene, poeni ili brojevi koji se menjaju dok pitanja stižu.
+- **Zajedno sa upitima nad opsegom,** oba u `O(log n)`, gde sam niz sporo odgovara na upite, a prefiksni zbirovi se sporo menjaju.
+
+## Pazi
+
+- Menjanje celog opsega odjednom traži lenjo prosleđivanje: čvorovi čuvaju izmenu na čekanju za svoju decu.
+- Izmena i upiti moraju koristiti istu operaciju: stablo zbirova ne može odgovarati na pitanja o minimumu.
+
+<TryIt preset="six" />

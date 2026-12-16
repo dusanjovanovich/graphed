@@ -1,0 +1,32 @@
+Inserting into a search tree is a search that fails on purpose: walk down as if looking for the key, and put it in the empty slot where the walk ends.
+
+## The idea
+
+The empty slot a search ends in is the one place where the new key keeps the **search-tree rule**: everything on the way down was larger (and it went left) or smaller (and it went right). So a new key always becomes a **leaf**; nothing already in the tree moves.
+
+## How it works
+
+For each key:
+
+1. **Start** at the root. An empty tree: the key becomes the root.
+2. **Compare** the key with the node. Smaller: go left. Larger: go right.
+3. **Equal:** the key is already there; skip it (a set holds each key once).
+4. **An empty slot:** put the key there as a new leaf.
+
+## Cost
+
+<Complexity time="O(h)" space="O(1)" />
+
+As much as a search: the tree's height. Building a tree of `n` keys takes `O(n log n)` on average, `O(n²)` for keys that arrive sorted.
+
+## When to use it
+
+- **Building a sorted collection** one key at a time, with lookups in between.
+- **Seeing what order does:** insert the same keys in two orders and compare the shapes.
+
+## Watch out
+
+- The order of the keys decides the shape. `1 2 3 4 5` makes a chain; `3 1 4 2 5` a bushy tree with the same keys.
+- Nothing rebalances here: AVL and red-black trees add rotations on top of this insert to keep the height near `log n`.
+
+<TryIt preset="bst" />
