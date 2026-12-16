@@ -1,13 +1,12 @@
 {
   "name": "graphed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
     "analyze": "ANALYZE=1 pnpm --filter @graphed/web build",
-    "audit": "pnpm audit --prod --audit-level high",
-    "audit:dev": "pnpm audit --audit-level high || true",
+    "audit": "pnpm audit --audit-level high",
     "build": "turbo run build",
     "build-storybook": "turbo run build-storybook",
     "bundle:report": "node scripts/bundle-report.mjs",
@@ -25,7 +24,6 @@
     "gates": "pnpm -s format:check && pnpm -s lint && pnpm -s check:classes && pnpm -s check:plugins && pnpm -s lint:workflows && pnpm -s test:scripts && pnpm -s knip",
     "i18n": "pnpm --filter @graphed/web i18n",
     "knip": "knip --cache",
-    "lhci": "lhci autorun",
     "lint": "oxlint --type-aware --deny-warnings",
     "lint:fix": "oxlint --type-aware --fix",
     "lint:workflows": "node scripts/lint-workflows.mjs",
@@ -53,23 +51,20 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
-    "@lhci/cli": "0.17.0",
     "@size-limit/file": "14.3.0",
-    "actionlint": "2.0.6",
     "commit-and-tag-version": "13.6.0",
     "knip": "6.55.0",
     "lefthook": "2.3.2",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
-    "prettier-plugin-packagejson": "3.1.0",
     "prettier-plugin-tailwindcss": "0.8.1",
     "size-limit": "14.3.0",
     "turbo": "2.11.14",
     "typescript": "catalog:",
     "wrangler": "4.173.1"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.16.1+sha512.091d1dee7927575661b25dab3c2ae31cafc1c54d6b71ed6a6600cf0c1cb10434a447eae14015f1b23e2e6bedeed79df94a932e2164d2832280dce3fb32f656d1",
   "engines": {
     "node": ">=26"
   }

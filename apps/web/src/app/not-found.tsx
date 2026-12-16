@@ -14,7 +14,7 @@ export function NotFound() {
     <EmptyState
       icon={<MapPinOff aria-hidden />}
       title={m.notFound_title()}
-      level={2}
+      level={1}
       // centered in the space the view would take
       className="m-auto items-center p-6 text-center"
       action={

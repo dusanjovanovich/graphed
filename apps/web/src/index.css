@@ -2,7 +2,7 @@
  * @source makes Tailwind see the classes used inside workspace packages. */
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+@import '@graphed/ui/shadcn.css';
 @import '@graphed/tokens/tokens.css';
 
 @source '../../../packages/ui/src';

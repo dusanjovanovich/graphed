@@ -132,6 +132,9 @@ const check = spawnSync(
     join(root, 'scripts/site-check.mjs'),
     live,
     `--expect-version=${version}`,
+    // the headers this build declares, not today's source: an older
+    // release (a rollback) is checked against its own
+    `--headers=${join(site, '_headers')}`,
     ...(target === 'production' ? [`--pages-dev=${pagesDev}`] : ['--noindex']),
   ],
   { stdio: 'inherit', env: checkEnv },

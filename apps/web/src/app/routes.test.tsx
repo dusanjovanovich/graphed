@@ -66,7 +66,7 @@ describe('routes', () => {
 
   it('shows a not-found page inside the shell for an unknown path', async () => {
     const { router, user } = renderApp('/nowhere')
-    expect(screen.getByRole('heading', { level: 2, name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument()
     expect(rail()).toBeInTheDocument()
     await user.click(screen.getByRole('link', { name: 'Go to Build' }))
     expect(router.state.location.pathname).toBe('/graph/build')

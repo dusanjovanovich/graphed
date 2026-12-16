@@ -10,7 +10,6 @@ export function cspHash(script: string): string {
 const PERMISSIONS = [
   'accelerometer',
   'bluetooth',
-  'browsing-topics',
   'camera',
   'display-capture',
   'geolocation',

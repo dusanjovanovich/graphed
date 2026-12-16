@@ -46,10 +46,8 @@ if (!dryRun) {
   if (read('git', ['status', '--porcelain']) !== '')
     throw new Error('commit or stash your changes first')
 
+  // verify:full includes the audit of every dependency, dev tools too
   run('pnpm', ['verify:full'])
-  // dev tools run where the deploy credentials are: report their advisories,
-  // without failing the release
-  run('pnpm', ['run', 'audit:dev'])
   const gitleaks = spawnSync('gitleaks', ['git', '--no-banner', '--redact', '.'], {
     cwd: root,
     stdio: 'inherit',

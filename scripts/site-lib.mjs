@@ -72,6 +72,21 @@ const withoutHashes = (csp) =>
 // exactly, so a header dropped or weakened on the way is caught. And the
 // page says noindex exactly when `noindex` (a preview such as staging):
 // production that says it would vanish from search engines.
+// The headers a build's `_headers` file gives every page: its `/*` block,
+// as [name, value] pairs.
+export function pageHeaders(file) {
+  const pairs = []
+  let inBlock = false
+  for (const line of file.split('\n')) {
+    if (!/^\s/.test(line)) inBlock = line.trim() === '/*'
+    else if (inBlock && line.includes(':')) {
+      const at = line.indexOf(':')
+      pairs.push([line.slice(0, at).trim(), line.slice(at + 1).trim()])
+    }
+  }
+  return pairs
+}
+
 export function headerSetProblems(headers, expected, noindex = false) {
   const problems = []
   for (const [name, value] of expected) {

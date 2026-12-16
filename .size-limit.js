@@ -13,8 +13,9 @@ export default [
   // every other structure's document loads with its views)
   { name: 'app: initial JS', path: measured.initial, limit: '171.5 kB' },
   // the landing page on top of it: the graph world (its camera, discs and
-  // map), each node's text, the menus and the display type
-  { name: 'app: landing route', path: measured.landing, limit: '56.75 kB' },
+  // map), each node's text, the menus and the display type (the menus' Radix
+  // is the one copy the command palette shares too: 11 B more than its own)
+  { name: 'app: landing route', path: measured.landing, limit: '56.85 kB' },
   // the page itself: its head, the first frame painted before any script
   // (the landing's header and opening in four languages), and the line it
   // shows when the app doesn't start

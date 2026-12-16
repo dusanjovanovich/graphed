@@ -1,4 +1,4 @@
-// pnpm site:check [address] [--pages-dev=<host>] [--expect-version=<id>] [--noindex]:
+// pnpm site:check [address] [--pages-dev=<host>] [--expect-version=<id>] [--noindex] [--headers=<file>]:
 // does the site, as served, work as the build made it? Reads only.
 //
 // - every address in the sitemap answers 200, with no redirect, and its
@@ -8,8 +8,10 @@
 //   Rocket Loader, email obfuscation)
 // - the service worker, the manifest, robots.txt and an asset answer, with
 //   their caching rules
-// - every security header is exactly as build/headers.ts declares it, and
-//   noindex is sent only with --noindex (a preview such as staging)
+// - every security header is exactly as the build made it: the `_headers`
+//   file given with --headers (a deploy passes its own build's), or else as
+//   build/headers.ts declares it now; noindex is sent only with --noindex
+//   (a preview such as staging)
 // - an address that isn't a page answers 404 and still opens the app
 // - security.txt answers
 // - --pages-dev: the project's pages.dev address, which says noindex when
@@ -31,6 +33,7 @@ import {
   canonicalOf,
   headerProblems,
   headerSetProblems,
+  pageHeaders,
   injected,
   sitemapAddresses,
 } from './site-lib.mjs'
@@ -41,6 +44,7 @@ const { values, positionals } = parseArgs({
     'pages-dev': { type: 'string' },
     'expect-version': { type: 'string' },
     noindex: { type: 'boolean', default: false },
+    headers: { type: 'string' },
   },
   allowPositionals: true,
 })
@@ -81,6 +85,21 @@ async function waitForVersion(version) {
   fail(`after a minute the site still serves another build than ${version}`)
 }
 
+// The sitemap's addresses. Right after a deploy an edge can answer before
+// it has the new files, so an empty or failed answer is asked again for
+// up to half a minute.
+async function sitemap() {
+  for (let tries = 1; ; tries++) {
+    // oxlint-disable-next-line no-await-in-loop -- polling: each try waits for the last
+    const response = await get('/sitemap.xml', { cache: 'no-store' })
+    // oxlint-disable-next-line no-await-in-loop -- the body of this try
+    const addresses = response.status === 200 ? sitemapAddresses(await response.text()) : []
+    if (addresses.length > 0 || tries === 15) return { addresses, response }
+    // oxlint-disable-next-line no-await-in-loop -- polling: a pause between tries
+    await new Promise((done) => setTimeout(done, 2000))
+  }
+}
+
 // A page: 200 with no redirect, its own canonical address, its scripts
 // allowed, nothing added.
 async function page(address, csp) {
@@ -103,7 +122,9 @@ async function pages() {
   const home = await get('/')
   if (home.status !== 200) return fail(`/: ${where(home)}`)
   for (const problem of headerProblems('page', home.headers, secure)) fail(`/: ${problem}`)
-  const expected = securityPolicy([], secure ? 'https' : 'http')
+  const expected = values.headers
+    ? pageHeaders(readFileSync(values.headers, 'utf8'))
+    : securityPolicy([], secure ? 'https' : 'http')
   const set = headerSetProblems(home.headers, expected, values.noindex)
   for (const problem of set) fail(`/: ${problem}`)
   if (set.length === 0)
@@ -111,8 +132,8 @@ async function pages() {
       `/: all ${expected.length} security headers as built${values.noindex ? ', and noindex' : ''}`,
     )
   const csp = home.headers.get('content-security-policy') ?? ''
-  const addresses = sitemapAddresses(await (await get('/sitemap.xml')).text())
-  if (addresses.length === 0) return fail('/sitemap.xml lists no address')
+  const { addresses, response } = await sitemap()
+  if (addresses.length === 0) return fail(`/sitemap.xml lists no address (${where(response)})`)
   let passed = 0
   // a few at a time, so a small host isn't flooded
   for (let i = 0; i < addresses.length; i += 8) {

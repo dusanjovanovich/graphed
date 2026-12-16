@@ -4,10 +4,8 @@ pnpm-lock.yaml
 **/coverage
 **/storybook-static
 .turbo
-.lighthouseci
 test-results
 playwright-report
-
 
 # compiled by pnpm i18n
 apps/web/src/paraglide
@@ -23,3 +21,4 @@ packages/tokens/palette
 
 # vendored third-party files, kept as upstream wrote them so their diffs stay readable
 .*/skills/
+packages/ui/src/shadcn.css

@@ -158,7 +158,7 @@ Graphed is a static single-page app, served as plain files from a CDN, with no b
 - **[Vite](https://vite.dev)** builds it; **[Tailwind CSS 4](https://tailwindcss.com)** styles it, from design tokens only.
 - **[Paraglide](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)** compiles the translations into tree-shaken functions; **[Shiki](https://shiki.style)** highlights every code listing at build time, so no highlighter ships to the browser.
 - Tests: **[Vitest](https://vitest.dev)** for units and components, **[fast-check](https://fast-check.dev)** for properties, **[Playwright](https://playwright.dev)** with **axe** for end-to-end flows and accessibility on desktop, phone and WebKit.
-- Tooling: TypeScript in strict mode, oxlint, Prettier, knip for dead code, size budgets per route, and Lighthouse.
+- Tooling: TypeScript in strict mode, oxlint, Prettier, knip for dead code, size budgets per route, and load budgets (largest paint, layout shift, blocking time) on a slowed CPU.
 
 ## Architecture
 
@@ -302,7 +302,7 @@ When the browser refuses storage (private mode, blocked site data, a full quota)
 unit and component   Vitest + Testing Library + fast-check     every package, 70% coverage floor
 end to end           Playwright + axe, on the production build  desktop, phone, WebKit, iPhone
 build checks         what a build may publish (no source maps, local paths or secrets),
-                     class names against the tokens, per-route size budgets, Lighthouse
+                     class names against the tokens, per-route size and load budgets
 ```
 
 ## What's in this repository

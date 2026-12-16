@@ -27,7 +27,6 @@ dist-ssr
 # monorepo
 .turbo
 coverage
-.lighthouseci
 storybook-static
 
 # Playwright

@@ -20,7 +20,6 @@ const packages = ['apps', 'packages'].flatMap((group) =>
 for (const dir of [root, ...packages]) {
   for (const output of outputs) rmSync(join(dir, output), { recursive: true, force: true })
 }
-rmSync(join(root, '.lighthouseci'), { recursive: true, force: true })
 // generated i18n output: compiled messages and the Serbian Cyrillic copies
 rmSync(join(root, 'apps/web/src/paraglide'), { recursive: true, force: true })
 const generated = globSync(
